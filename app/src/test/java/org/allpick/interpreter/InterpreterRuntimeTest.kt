@@ -161,15 +161,25 @@ class InterpreterRuntimeTest {
         assertTrue(single.contains("안녕하세요"))
         assertTrue(single.contains("Здравствуйте"))
 
-        val full = ConversationShareFormatter.formatConversation(
+        val fullKo = ConversationShareFormatter.formatConversation(
             "Allpick 동시 통역기",
             SupportedLanguage.DEFAULT_A,
             SupportedLanguage.DEFAULT_B,
-            listOf(m1, m2)
+            listOf(m1, m2),
+            uiLangCode = "ko"
         )
-        assertTrue(full.contains("한국어 ↔ 러시아어"))
-        assertTrue(full.contains("Здравствуйте"))
-        assertTrue(full.contains("감사합니다"))
+        assertTrue(fullKo.contains("한국어 ↔ 러시아어"))
+        assertTrue(fullKo.contains("Здравствуйте"))
+        assertTrue(fullKo.contains("감사합니다"))
+
+        val fullEn = ConversationShareFormatter.formatConversation(
+            "Allpick Interpreter",
+            SupportedLanguage.DEFAULT_A,
+            SupportedLanguage.DEFAULT_B,
+            listOf(m1, m2),
+            uiLangCode = "en"
+        )
+        assertTrue(fullEn.contains("한국어 ↔ Русский"))
     }
 
     @Test

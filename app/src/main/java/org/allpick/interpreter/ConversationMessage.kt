@@ -27,11 +27,12 @@ object ConversationShareFormatter {
         appTitle: String,
         langA: SupportedLanguage,
         langB: SupportedLanguage,
-        messages: List<ConversationMessage>
+        messages: List<ConversationMessage>,
+        uiLangCode: String = java.util.Locale.getDefault().language
     ): String {
         if (messages.isEmpty()) return ""
         return buildString {
-            append("[$appTitle | ${langA.labelForUi()} ↔ ${langB.labelForUi()}]\n\n")
+            append("[$appTitle | ${langA.labelForUi(uiLangCode)} ↔ ${langB.labelForUi(uiLangCode)}]\n\n")
             messages.forEachIndexed { index, msg ->
                 append("${msg.sourceLang.flag} ${msg.originalText.trim()}\n")
                 append("${msg.targetLang.flag} ${msg.translatedText.trim()}")
