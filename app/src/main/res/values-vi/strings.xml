@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Allpick Phiên dịch</string>
+    <string name="btn_pro">PRO</string>
+    <string name="btn_pro_lifetime_active">Không QC ✓</string>
+    <string name="btn_pro_ai_active">AI PRO ✓</string>
+
+    <string name="cd_ui_language">Ngôn ngữ ứng dụng</string>
+    <string name="cd_face_to_face">Chế độ đối diện 180°</string>
+    <string name="cd_share_all">Chia sẻ toàn bộ hội thoại</string>
+    <string name="cd_swap_languages">Đổi ngôn ngữ</string>
+    <string name="cd_clear_chat">Xóa hội thoại</string>
+    <string name="cd_replay">Nghe lại giọng nói</string>
+    <string name="cd_share_single">Chia sẻ câu dịch này</string>
+    <string name="pick_ui_language">Chọn ngôn ngữ giao diện</string>
+
+    <string name="empty_title">Chạm nút ngôn ngữ và nói</string>
+    <string name="empty_subtitle">Dịch và phát giọng nói tức thì.\nBật Ping-Pong để tự động luân phiên.</string>
+    <string name="face_prompt_tap">Chạm để nói %1$s</string>
+
+    <string name="mode_offline">Miễn phí Offline</string>
+    <string name="mode_ai_online">✨ AI Tự động</string>
+    <string name="label_ping_pong">Ping-Pong</string>
+
+    <string name="btn_speak_lang">%1$s %2$s</string>
+    <string name="btn_listening_stop">⏹ Đang nghe… Chạm để dừng</string>
+    <string name="btn_speak_ai_auto">✨ AI Tự động (%1$s ↔ %2$s)</string>
+
+    <string name="pick_lang_a">Chọn ngôn ngữ 1</string>
+    <string name="pick_lang_b">Chọn ngôn ngữ 2</string>
+    <string name="btn_close">Đóng</string>
+
+    <string name="status_downloading_pack">Đang tải gói ngôn ngữ offline (1 lần)…</string>
+    <string name="live_listening_prompt">%1$s Đang nghe %2$s…</string>
+
+    <string name="share_empty_toast">Chưa có nội dung hội thoại để chia sẻ.</string>
+    <string name="share_chooser_title">Chia sẻ bản dịch</string>
+    <string name="share_failed">Không thể mở menu chia sẻ.</string>
+    <string name="chat_cleared">Đã xóa lịch sử hội thoại.</string>
+    <string name="ai_online_proxy_pending">Máy chủ AI đang kết nối — đang dùng chế độ offline nhanh.</string>
+
+    <string name="err_speech_unavailable">Thiết bị này không hỗ trợ nhận dạng giọng nói.</string>
+    <string name="err_no_speech">Không nhận thấy giọng nói. Vui lòng nói lại rõ hơn.</string>
+    <string name="err_audio_mic">Đã xảy ra lỗi âm thanh micro.</string>
+    <string name="err_mic_permission">Cần quyền micro để phiên dịch giọng nói.</string>
+    <string name="err_network_speech">Kiểm tra mạng hoặc cài gói giọng nói offline.</string>
+    <string name="err_speech_generic">Nhận dạng giọng nói thất bại. Vui lòng thử lại.</string>
+    <string name="err_translate_failed">Dịch thất bại. Vui lòng thử lại.</string>
+    <string name="err_model_download_failed">Không thể tải gói ngôn ngữ. Kiểm tra kết nối mạng.</string>
+
+    <string name="pro_dialog_title">Allpick Phiên dịch PRO</string>
+    <string name="pro_dialog_subtitle">Xóa quảng cáo trọn đời hoặc mở khóa phiên dịch AI tự động.</string>
+    <string name="pro_status_lifetime_active">✅ Đã kích hoạt Không quảng cáo trọn đời</string>
+    <string name="pro_status_ai_active">✅ Đã kích hoạt gói Premium AI Online</string>
+
+    <string name="plan_lifetime_title">Không quảng cáo trọn đời</string>
+    <string name="plan_lifetime_badge">MUA 1 LẦN</string>
+    <string name="price_lifetime_default">₩9,900 Trọn đời</string>
+    <string name="plan_lifetime_desc">Dịch giọng nói không giới hạn, xóa vĩnh viễn quảng cáo biểu ngữ và toàn màn hình.</string>
+
+    <string name="plan_ai_title">Premium AI Online</string>
+    <string name="plan_ai_badge">TỐT NHẤT · TỰ ĐỘNG</string>
+    <string name="price_ai_monthly_default">₩9,900 / tháng</string>
+    <string name="plan_ai_desc">Tự nhận diện 2 ngôn ngữ không cần bấm nút + dịch AI tự nhiên + giọng AI + không quảng cáo.</string>
+
+    <string name="btn_restore_purchases">Khôi phục</string>
+    <string name="restore_success">Đã khôi phục giao dịch thành công!</string>
+    <string name="restore_empty">Không tìm thấy giao dịch đang hoạt động.</string>
+    <string name="btn_share_app">Chia sẻ app</string>
+    <string name="share_app_body">Dùng thử Allpick Phiên dịch — dịch giọng nói 2 chiều cực nhanh 20 ngôn ngữ https://tools.allpick.org/interpreter/</string>
+
+    <string name="billing_not_ready">Sản phẩm Google Play đang được chuẩn bị. Vui lòng thử lại sau.</string>
+    <string name="billing_launch_failed">Không thể mở trang thanh toán Google Play.</string>
+</resources>

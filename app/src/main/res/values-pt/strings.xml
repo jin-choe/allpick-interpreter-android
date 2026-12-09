@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Allpick Intérprete</string>
+    <string name="btn_pro">PRO</string>
+    <string name="btn_pro_lifetime_active">Sem anúncios ✓</string>
+    <string name="btn_pro_ai_active">AI PRO ✓</string>
+
+    <string name="cd_ui_language">Idioma do app</string>
+    <string name="cd_face_to_face">Modo frente a frente 180°</string>
+    <string name="cd_share_all">Compartilhar conversa</string>
+    <string name="cd_swap_languages">Trocar idiomas</string>
+    <string name="cd_clear_chat">Limpar conversa</string>
+    <string name="cd_replay">Ouvir novamente</string>
+    <string name="cd_share_single">Compartilhar esta tradução</string>
+    <string name="pick_ui_language">Idioma do aplicativo</string>
+
+    <string name="empty_title">Toque em um idioma e fale</string>
+    <string name="empty_subtitle">Tradução e voz instantâneas.\nAtive Ping-Pong para alternância automática.</string>
+    <string name="face_prompt_tap">Toque para falar %1$s</string>
+
+    <string name="mode_offline">Grátis Offline</string>
+    <string name="mode_ai_online">✨ IA Auto</string>
+    <string name="label_ping_pong">Ping-Pong</string>
+
+    <string name="btn_speak_lang">%1$s %2$s</string>
+    <string name="btn_listening_stop">⏹ Ouvindo… Toque para parar</string>
+    <string name="btn_speak_ai_auto">✨ Auto IA (%1$s ↔ %2$s)</string>
+
+    <string name="pick_lang_a">Selecionar idioma 1</string>
+    <string name="pick_lang_b">Selecionar idioma 2</string>
+    <string name="btn_close">Fechar</string>
+
+    <string name="status_downloading_pack">Baixando pacote de idioma offline (1 vez)…</string>
+    <string name="live_listening_prompt">%1$s Ouvindo %2$s…</string>
+
+    <string name="share_empty_toast">Ainda não há conversa para compartilhar.</string>
+    <string name="share_chooser_title">Compartilhar tradução</string>
+    <string name="share_failed">Não foi possível abrir o compartilhamento.</string>
+    <string name="chat_cleared">Conversa limpa.</string>
+    <string name="ai_online_proxy_pending">Servidor IA conectando — usando modo offline rápido.</string>
+
+    <string name="err_speech_unavailable">Reconhecimento de voz indisponível neste dispositivo.</string>
+    <string name="err_no_speech">Nenhuma voz detectada. Fale novamente.</string>
+    <string name="err_audio_mic">Erro no áudio do microfone.</string>
+    <string name="err_mic_permission">Permissão de microfone necessária para tradução por voz.</string>
+    <string name="err_network_speech">Verifique a rede ou instale o pacote de voz offline.</string>
+    <string name="err_speech_generic">Falha no reconhecimento de voz. Tente novamente.</string>
+    <string name="err_translate_failed">Falha na tradução. Tente novamente.</string>
+    <string name="err_model_download_failed">Falha ao baixar pacote de idioma. Verifique a internet.</string>
+
+    <string name="pro_dialog_title">Allpick Intérprete PRO</string>
+    <string name="pro_dialog_subtitle">Remova anúncios para sempre ou ative a tradução automática com IA.</string>
+    <string name="pro_status_lifetime_active">✅ Sem anúncios vitalício ativo</string>
+    <string name="pro_status_ai_active">✅ Assinatura Premium IA Online ativa</string>
+
+    <string name="plan_lifetime_title">Vitalício sem anúncios</string>
+    <string name="plan_lifetime_badge">PAGAMENTO ÚNICO</string>
+    <string name="price_lifetime_default">₩9,900 Vitalício</string>
+    <string name="plan_lifetime_desc">Tradução de voz ilimitada sem banners nem anúncios em tela cheia para sempre.</string>
+
+    <string name="plan_ai_title">Premium IA Online</string>
+    <string name="plan_ai_badge">MELHOR · AUTO</string>
+    <string name="price_ai_monthly_default">₩9,900 / mês</string>
+    <string name="plan_ai_desc">Detecção automática sem botões + tradução natural por IA + voz IA + sem anúncios.</string>
+
+    <string name="btn_restore_purchases">Restaurar</string>
+    <string name="restore_success">Compras restauradas com sucesso!</string>
+    <string name="restore_empty">Nenhuma compra ativa encontrada.</string>
+    <string name="btn_share_app">Compartilhar app</string>
+    <string name="share_app_body">Experimente Allpick Intérprete — tradução rápida de voz em 20 idiomas https://tools.allpick.org/interpreter/</string>
+
+    <string name="billing_not_ready">Produtos do Google Play em preparação. Tente novamente em breve.</string>
+    <string name="billing_launch_failed">Não foi possível abrir o checkout do Google Play.</string>
+</resources>

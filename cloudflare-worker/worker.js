@@ -11,7 +11,7 @@
  *   - POST /api/interpret  -> { detectedLang: "A" | "B" | "noise", originalText, translatedText, audioBase64?, audioMime? }
  */
 
-const GEMINI_MODEL = "gemini-2.5-flash-lite";
+const GEMINI_MODEL = "gemini-3.5-flash-lite";
 
 function corsHeaders() {
   return {
@@ -80,19 +80,23 @@ export default {
         `Text: ${cleanText}`,
       ].join("\n");
 
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(
-        env.GEMINI_API_KEY
-      )}`;
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
       try {
         const gRes = await fetch(endpoint, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": env.GEMINI_API_KEY,
+          },
           body: JSON.stringify({
             contents: [{ role: "user", parts: [{ text: tPrompt }] }],
-            generationConfig: { temperature: 0.1, thinkingConfig: { thinkingBudget: 0 } },
+            generationConfig: { temperature: 0.1 },
           }),
         });
-        if (!gRes.ok) return jsonResponse({ error: `Gemini ${gRes.status}` }, 502);
+        if (!gRes.ok) {
+          const detail = await gRes.text();
+          return jsonResponse({ error: `Gemini ${gRes.status}`, detail: detail.slice(0, 300) }, 502);
+        }
         const gJson = await gRes.json();
         const translatedText =
           gJson?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || "";
@@ -150,21 +154,22 @@ export default {
       `4. Return ONLY valid JSON with keys: detectedLang ("A"|"B"|"noise"), originalText (string), translatedText (string).`,
     ].join("\n");
 
-    const geminiEndpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(
-      env.GEMINI_API_KEY
-    )}`;
+    const geminiEndpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
 
     let parsed;
     try {
       const geminiRes = await fetch(geminiEndpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": env.GEMINI_API_KEY,
+        },
         body: JSON.stringify({
           contents: [
             {
               role: "user",
               parts: [
-                { inline_data: { mime_type: mimeType, data: audioBase64 } },
+                { inlineData: { mimeType, data: audioBase64 } },
                 { text: prompt },
               ],
             },
@@ -172,7 +177,6 @@ export default {
           generationConfig: {
             temperature: 0.0,
             responseMimeType: "application/json",
-            thinkingConfig: { thinkingBudget: 0 },
           },
         }),
       });

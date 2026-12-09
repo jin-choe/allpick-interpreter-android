@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Allpick ล่ามแปลภาษา</string>
+    <string name="btn_pro">PRO</string>
+    <string name="btn_pro_lifetime_active">ไร้โฆษณา ✓</string>
+    <string name="btn_pro_ai_active">AI PRO ✓</string>
+
+    <string name="cd_ui_language">ภาษาแอป</string>
+    <string name="cd_face_to_face">โหมดหันหน้า 180°</string>
+    <string name="cd_share_all">แชร์บทสนทนาทั้งหมด</string>
+    <string name="cd_swap_languages">สลับภาษา</string>
+    <string name="cd_clear_chat">ล้างบทสนทนา</string>
+    <string name="cd_replay">ฟังเสียงอีกครั้ง</string>
+    <string name="cd_share_single">แชร์คำแปลนี้</string>
+    <string name="pick_ui_language">เลือกภาษาแสดงผลแอป</string>
+
+    <string name="empty_title">แตะปุ่มภาษาแล้วเริ่มพูด</string>
+    <string name="empty_subtitle">แปลและออกเสียงทันที\nเปิดปิงปองเพื่อสลับพูดอัตโนมัติ</string>
+    <string name="face_prompt_tap">แตะเพื่อพูดภาษา%1$s</string>
+
+    <string name="mode_offline">ฟรี ออฟไลน์</string>
+    <string name="mode_ai_online">✨ AI อัตโนมัติ</string>
+    <string name="label_ping_pong">ปิงปอง</string>
+
+    <string name="btn_speak_lang">%1$s %2$s</string>
+    <string name="btn_listening_stop">⏹ กำลังฟัง… แตะเพื่อหยุด</string>
+    <string name="btn_speak_ai_auto">✨ AI แปลอัตโนมัติ (%1$s ↔ %2$s)</string>
+
+    <string name="pick_lang_a">เลือกภาษาที่ 1</string>
+    <string name="pick_lang_b">เลือกภาษาที่ 2</string>
+    <string name="btn_close">ปิด</string>
+
+    <string name="status_downloading_pack">กำลังดาวน์โหลดชุดภาษาออฟไลน์ (ครั้งเดียว)…</string>
+    <string name="live_listening_prompt">%1$s กำลังฟัง %2$s…</string>
+
+    <string name="share_empty_toast">ยังไม่มีบทสนทนาสำหรับแชร์</string>
+    <string name="share_chooser_title">แชร์คำแปล</string>
+    <string name="share_failed">ไม่สามารถเปิดเมนูแชร์ได้</string>
+    <string name="chat_cleared">ล้างประวัติการสนทนาแล้ว</string>
+    <string name="ai_online_proxy_pending">กำลังเชื่อมต่อเซิร์ฟเวอร์ AI — ใช้งานโหมดออฟไลน์ความเร็วสูง</string>
+
+    <string name="err_speech_unavailable">อุปกรณ์นี้ไม่รองรับการรู้จำเสียงพูด</string>
+    <string name="err_no_speech">ไม่พบเสียงพูด กรุณาพูดใหม่อีกครั้ง</string>
+    <string name="err_audio_mic">เกิดข้อผิดพลาดของไมโครโฟน</string>
+    <string name="err_mic_permission">ต้องอนุญาตสิทธิ์ไมโครโฟนเพื่อแปลเสียง</string>
+    <string name="err_network_speech">ตรวจสอบอินเทอร์เน็ตหรือติดตั้งชุดเสียงออฟไลน์</string>
+    <string name="err_speech_generic">รู้จำเสียงไม่สำเร็จ กรุณาลองใหม่</string>
+    <string name="err_translate_failed">แปลไม่สำเร็จ กรุณาลองใหม่</string>
+    <string name="err_model_download_failed">ดาวน์โหลดชุดภาษาไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ต</string>
+
+    <string name="pro_dialog_title">Allpick ล่ามแปลภาษา PRO</string>
+    <string name="pro_dialog_subtitle">ลบโฆษณาถาวร หรือปลดล็อกล่าม AI อัตโนมัติแบบไม่ต้องกดสลับภาษา</string>
+    <string name="pro_status_lifetime_active">✅ ใช้งานแพ็กเกจไร้โฆษณาตลอดชีพแล้ว</string>
+    <string name="pro_status_ai_active">✅ ใช้งานแพ็กเกจ Premium AI Online แล้ว</string>
+
+    <string name="plan_lifetime_title">ไร้โฆษณาตลอดชีพ</string>
+    <string name="plan_lifetime_badge">จ่ายครั้งเดียว</string>
+    <string name="price_lifetime_default">₩9,900 ตลอดชีพ</string>
+    <string name="plan_lifetime_desc">แปลเสียงไม่จำกัด ลบโฆษณาแบนเนอร์และเต็มจอทั้งหมดถาวร</string>
+
+    <string name="plan_ai_title">Premium AI Online</string>
+    <string name="plan_ai_badge">แนะนำ · อัตโนมัติ</string>
+    <string name="price_ai_monthly_default">₩9,900 / เดือน</string>
+    <string name="plan_ai_desc">ตรวจจับ 2 ภาษาอัตโนมัติไม่ต้องกดปุ่ม + แปล AI เป็นธรรมชาติ + เสียง AI + ไร้โฆษณา</string>
+
+    <string name="btn_restore_purchases">กู้คืนการซื้อ</string>
+    <string name="restore_success">กู้คืนการซื้อเรียบร้อยแล้ว!</string>
+    <string name="restore_empty">ไม่พบรายการซื้อที่ใช้งานอยู่</string>
+    <string name="btn_share_app">แชร์แอป</string>
+    <string name="share_app_body">ลองใช้ Allpick ล่ามแปลภาษา — แปลเสียงสองทางรวดเร็ว 20 ภาษา https://tools.allpick.org/interpreter/</string>
+
+    <string name="billing_not_ready">กำลังเตรียมรายการชำระเงิน Google Play กรุณาลองใหม่ภายหลัง</string>
+    <string name="billing_launch_failed">ไม่สามารถเปิดหน้าชำระเงิน Google Play ได้</string>
+</resources>

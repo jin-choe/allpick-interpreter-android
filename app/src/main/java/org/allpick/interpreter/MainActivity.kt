@@ -165,8 +165,22 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
 
     private fun restoreUserPrefs() {
         val prefs = getSharedPreferences(PREFS_UI, MODE_PRIVATE)
-        langA = SupportedLanguage.findByCode(prefs.getString(KEY_LANG_A, null), SupportedLanguage.DEFAULT_A)
-        langB = SupportedLanguage.findByCode(prefs.getString(KEY_LANG_B, null), SupportedLanguage.DEFAULT_B)
+        val savedA = prefs.getString(KEY_LANG_A, null)
+        val savedB = prefs.getString(KEY_LANG_B, null)
+        if (savedA == null && savedB == null) {
+            // Auto-pick speaker A from the user's phone language on first launch!
+            val sysCode = currentUiLangCode()
+            val detectedA = SupportedLanguage.findByCode(sysCode, SupportedLanguage.DEFAULT_A)
+            langA = detectedA
+            langB = when (detectedA.code) {
+                "ko" -> SupportedLanguage.DEFAULT_B // Korean phone -> Korean <-> Russian
+                "en" -> SupportedLanguage.DEFAULT_A // English phone -> English <-> Korean
+                else -> SupportedLanguage.findByCode("en", SupportedLanguage.DEFAULT_B) // Global -> Native <-> English
+            }
+        } else {
+            langA = SupportedLanguage.findByCode(savedA, SupportedLanguage.DEFAULT_A)
+            langB = SupportedLanguage.findByCode(savedB, SupportedLanguage.DEFAULT_B)
+        }
         pingPongEnabled = prefs.getBoolean(KEY_PING_PONG, true)
         switchPingPong.isChecked = pingPongEnabled
     }
@@ -318,10 +332,14 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
         val options = listOf(
             "ko" to "🇰🇷 한국어",
             "en" to "🇺🇸 English",
-            "ru" to "🇷🇺 Русский",
             "zh" to "🇨🇳 中文 (简体)",
             "ja" to "🇯🇵 日本語",
-            "hi" to "🇮🇳 हिन्दी"
+            "hi" to "🇮🇳 हिन्दी",
+            "ru" to "🇷🇺 Русский",
+            "es" to "🇪🇸 Español",
+            "pt" to "🇧🇷 Português",
+            "vi" to "🇻🇳 Tiếng Việt",
+            "th" to "🇹🇭 ไทย"
         )
         val current = currentUiLangCode()
         val checked = options.indexOfFirst { it.first.equals(current, ignoreCase = true) }.coerceAtLeast(0)
