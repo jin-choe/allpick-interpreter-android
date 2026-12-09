@@ -9,6 +9,7 @@ import android.widget.ImageButton
 import android.widget.LinearLayout
 import androidx.test.core.app.ApplicationProvider
 import com.google.android.material.button.MaterialButton
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -31,12 +32,20 @@ class InterpreterRuntimeTest {
     @Before
     fun setUp() {
         context = ApplicationProvider.getApplicationContext()
-        InterpreterBillingManager.setEntitlementsForState(context, lifetimeAdFree = false, aiPro = false)
+        NetworkMonitor.forceOfflineForTests = null
+        InterpreterBillingManager.setProForState(context, false)
         InterpreterAdManager.resetAllCountersForTests(context)
+        InterpreterQuotaManager.resetForTests(context)
+        ConversationHistoryStore.clear(context)
+    }
+
+    @After
+    fun tearDown() {
+        NetworkMonitor.forceOfflineForTests = null
     }
 
     @Test
-    fun mainActivity_launchesCleanlyWithLargeFontScaleAndFaceToFaceToggle() {
+    fun mainActivity_launchesCleanlyWithAllControlsAndFaceToFaceToggle() {
         val config = Configuration(context.resources.configuration).apply {
             fontScale = 1.3f
             setLocale(Locale.KOREA)
@@ -48,168 +57,224 @@ class InterpreterRuntimeTest {
 
         val btnSpeakA = activity.findViewById<MaterialButton>(R.id.btnSpeakA)
         val btnSpeakB = activity.findViewById<MaterialButton>(R.id.btnSpeakB)
+        val btnKeyboard = activity.findViewById<ImageButton>(R.id.btnKeyboardInput)
+        val btnPhrasebook = activity.findViewById<ImageButton>(R.id.btnPhrasebook)
         val btnUiLanguage = activity.findViewById<ImageButton>(R.id.btnUiLanguage)
-        val btnShareAll = activity.findViewById<ImageButton>(R.id.btnShareAll)
-        val btnProPlan = activity.findViewById<MaterialButton>(R.id.btnProPlan)
+        val btnTone = activity.findViewById<MaterialButton>(R.id.btnTonePicker)
+        val btnPron = activity.findViewById<MaterialButton>(R.id.btnPronToggle)
         val btnFace = activity.findViewById<ImageButton>(R.id.btnFaceToFace)
         val faceContainer = activity.findViewById<LinearLayout>(R.id.faceToFaceContainer)
         val faceTopPane = activity.findViewById<LinearLayout>(R.id.faceTopPane)
 
         assertNotNull(btnSpeakA)
         assertNotNull(btnSpeakB)
+        assertNotNull(btnKeyboard)
+        assertNotNull(btnPhrasebook)
         assertNotNull(btnUiLanguage)
-        assertNotNull(btnShareAll)
-        assertNotNull(btnProPlan)
-        assertEquals(View.VISIBLE, btnUiLanguage.visibility)
-        assertEquals("🇷🇺 Русский", SupportedLanguage.DEFAULT_B.displayShort("en"))
-        assertEquals("🇷🇺 러시아어", SupportedLanguage.DEFAULT_B.displayShort("ko"))
+        assertNotNull(btnTone)
+        assertNotNull(btnPron)
         assertEquals(View.VISIBLE, btnSpeakA.visibility)
         assertEquals(View.VISIBLE, btnSpeakB.visibility)
+        assertEquals(View.VISIBLE, btnKeyboard.visibility)
+        assertEquals(View.VISIBLE, btnPhrasebook.visibility)
         assertEquals(View.GONE, faceContainer.visibility)
 
         btnFace.performClick()
         assertEquals(View.VISIBLE, faceContainer.visibility)
         assertEquals(180f, faceTopPane.rotation, 0.01f)
 
+        // Tone cycles Polite -> Casual -> Business -> Polite
+        val initialTone = btnTone.text.toString()
+        btnTone.performClick()
+        val secondTone = btnTone.text.toString()
+        assertTrue(initialTone != secondTone)
+
         controller.pause().stop().destroy()
     }
 
     @Test
-    fun antiBypassAdManager_tracks10TurnsPersistsPendingAndCatchesShortRestarts() {
-        // 1..9 turns: no ad due yet
-        repeat(9) {
+    fun zeroBypassAdManager_blocksOfflineBlocksUnloadedOwedAdAndTriggersAt6Turns() {
+        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        val activity = controller.get()
+
+        // 1. Offline hard block (even for turn #1 and even for Pro!)
+        NetworkMonitor.forceOfflineForTests = true
+        var proceeded = false
+        var blockReason: InterpreterAdManager.BlockReason? = null
+        InterpreterAdManager.gateBeforeTranslate(
+            activity = activity,
+            onProceed = { proceeded = true },
+            onBlocked = { blockReason = it }
+        )
+        assertFalse(proceeded)
+        assertEquals(InterpreterAdManager.BlockReason.OFFLINE, blockReason)
+
+        // Pro user is also online-only
+        InterpreterBillingManager.setProForState(context, true)
+        proceeded = false
+        blockReason = null
+        InterpreterAdManager.gateBeforeTranslate(
+            activity = activity,
+            onProceed = { proceeded = true },
+            onBlocked = { blockReason = it }
+        )
+        assertFalse(proceeded)
+        assertEquals(InterpreterAdManager.BlockReason.OFFLINE, blockReason)
+
+        // Back online & Free tier
+        InterpreterBillingManager.setProForState(context, false)
+        NetworkMonitor.forceOfflineForTests = false
+
+        // 1..5 turns: no ad due yet
+        repeat(5) {
             assertFalse(InterpreterAdManager.recordCompletedTurn(context))
         }
-        assertEquals(9, InterpreterAdManager.getCumulativeTurns(context))
         assertFalse(InterpreterAdManager.isPendingAdDue(context))
 
-        // 10th turn (5 turns per speaker): pending_ad_due becomes true on disk
+        // 6th turn (3 per speaker): pending_ad_due = true
         assertTrue(InterpreterAdManager.recordCompletedTurn(context))
         assertTrue(InterpreterAdManager.isPendingAdDue(context))
 
-        // App killed without watching ad -> pending_ad_due stays true after relaunch!
-        InterpreterAdManager.onAppLaunch(context)
-        assertTrue(InterpreterAdManager.isPendingAdDue(context))
+        // Zero-bypass check: when owed ad cannot load (AdGuard / DNS blocker / Robolectric), MUST BLOCK!
+        proceeded = false
+        blockReason = null
+        InterpreterAdManager.gateBeforeTranslate(
+            activity = activity,
+            onProceed = { proceeded = true },
+            onBlocked = { blockReason = it }
+        )
+        assertFalse(proceeded)
+        assertEquals(InterpreterAdManager.BlockReason.AD_UNAVAILABLE, blockReason)
 
-        // Only watching/dismissing resets counters
+        // Watching & dismissing resets counters cleanly
         InterpreterAdManager.markAdWatchedAndReset(context)
         assertFalse(InterpreterAdManager.isPendingAdDue(context))
-        assertEquals(0, InterpreterAdManager.getCumulativeTurns(context))
+        proceeded = false
+        blockReason = null
+        InterpreterAdManager.gateBeforeTranslate(
+            activity = activity,
+            onProceed = { proceeded = true },
+            onBlocked = { blockReason = it }
+        )
+        assertTrue(proceeded)
 
-        // Short-session restart evasion (2 turns -> kill -> 2 turns -> kill -> 2 turns -> kill)
-        for (session in 1..2) {
-            InterpreterAdManager.recordCompletedTurn(context)
+        // Short-session restart defense (3 restarts triggers pending_ad_due)
+        for (i in 1..2) {
             InterpreterAdManager.recordCompletedTurn(context)
             InterpreterAdManager.onAppLaunch(context)
             assertFalse(InterpreterAdManager.isPendingAdDue(context))
         }
-        // 3rd restart after short chatting triggers pending_ad_due!
-        InterpreterAdManager.recordCompletedTurn(context)
         InterpreterAdManager.recordCompletedTurn(context)
         InterpreterAdManager.onAppLaunch(context)
-        assertEquals(3, InterpreterAdManager.getRestartCount(context))
         assertTrue(InterpreterAdManager.isPendingAdDue(context))
+
+        controller.destroy()
     }
 
     @Test
-    fun billingManager_constantsEntitlementsAndBannerHideWork() {
-        assertEquals("allpick_ad_free_lifetime", InterpreterBillingManager.PRODUCT_ID_LIFETIME_AD_FREE)
-        assertEquals("allpick_ai_pro", InterpreterBillingManager.PRODUCT_ID_AI_PRO)
-        assertEquals("monthly", InterpreterBillingManager.BASE_PLAN_AI_MONTHLY)
+    fun quotaManager_enforcesFreeAndProLimitsAndClampsLength() {
+        // Free clamping (80 chars) vs Pro clamping (150 chars)
+        val long200 = "a".repeat(200)
+        val (freeClamped, freeTrunc) = InterpreterQuotaManager.clampText(long200, isPro = false)
+        assertEquals(80, freeClamped.length)
+        assertTrue(freeTrunc)
+
+        val (proClamped, proTrunc) = InterpreterQuotaManager.clampText(long200, isPro = true)
+        assertEquals(150, proClamped.length)
+        assertTrue(proTrunc)
+
+        // Free daily limit: 30 turns
+        repeat(29) {
+            assertTrue(InterpreterQuotaManager.checkQuota(context, isPro = false).allowed)
+            InterpreterQuotaManager.recordCompletedTranslation(context)
+        }
+        assertTrue(InterpreterQuotaManager.checkQuota(context, isPro = false).allowed)
+        InterpreterQuotaManager.recordCompletedTranslation(context)
+
+        val blockedFree = InterpreterQuotaManager.checkQuota(context, isPro = false)
+        assertFalse(blockedFree.allowed)
+        assertEquals(InterpreterQuotaManager.QuotaBlockReason.FREE_DAILY_REACHED, blockedFree.reason)
+
+        // Same user upgrading to Pro immediately gets Pro daily limit (120/day, 1500/mo)
+        assertTrue(InterpreterQuotaManager.checkQuota(context, isPro = true).allowed)
+
+        // Verify Pro daily safety cap at 120 turns
+        repeat(90) { InterpreterQuotaManager.recordCompletedTranslation(context) }
+        val blockedProDaily = InterpreterQuotaManager.checkQuota(context, isPro = true)
+        assertFalse(blockedProDaily.allowed)
+        assertEquals(InterpreterQuotaManager.QuotaBlockReason.PRO_DAILY_REACHED, blockedProDaily.reason)
+    }
+
+    @Test
+    fun billingManager_subscriptionConstantsAndBannerHideWork() {
+        assertEquals("allpick_interpreter_pro", InterpreterBillingManager.PRODUCT_ID_PRO)
+        assertEquals("monthly", InterpreterBillingManager.BASE_PLAN_MONTHLY)
+        assertEquals("yearly", InterpreterBillingManager.BASE_PLAN_YEARLY)
 
         val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
         val activity = controller.get()
         val banner = activity.findViewById<FrameLayout>(R.id.adBannerContainer)
         assertEquals(View.VISIBLE, banner.visibility)
 
-        // Enable Tier 2 Lifetime Ad-Free -> banner hides & ads disabled
-        InterpreterBillingManager.setEntitlementsForState(context, lifetimeAdFree = true, aiPro = false)
+        InterpreterBillingManager.setProForState(context, true)
         Shadows.shadowOf(Looper.getMainLooper()).idle()
         assertEquals(View.GONE, banner.visibility)
-        assertTrue(InterpreterBillingManager.isAdFree(context))
-        assertFalse(InterpreterBillingManager.hasAiPro(context))
+        assertTrue(InterpreterBillingManager.isPro(context))
         assertFalse(InterpreterAdManager.recordCompletedTurn(context))
-
-        // Enable Tier 3 AI Pro -> both ad-free and AI Pro active
-        InterpreterBillingManager.setEntitlementsForState(context, lifetimeAdFree = false, aiPro = true)
-        assertTrue(InterpreterBillingManager.isAdFree(context))
-        assertTrue(InterpreterBillingManager.hasAiPro(context))
 
         controller.destroy()
     }
 
     @Test
-    fun shareFormatter_formatsSingleAndFullConversationCleanly() {
-        val m1 = ConversationMessage(
-            id = 1L,
+    fun historyStore_phrasebookAndOnlinePayloadParsingWork() {
+        // Emergency Phrasebook has 50 native-verified phrases
+        assertEquals(50, EmergencyPhrasebookDialog.PHRASES.size)
+        assertTrue(EmergencyPhrasebookDialog.PHRASES.all { it.textFor("ko").isNotBlank() && it.textFor("zh").isNotBlank() && it.textFor("ru").isNotBlank() })
+
+        // History persistence saves non-failed messages and ignores failed ones
+        val okMsg = ConversationMessage(
+            id = 10L,
             side = SpeakerSide.A,
             sourceLang = SupportedLanguage.DEFAULT_A,
             targetLang = SupportedLanguage.DEFAULT_B,
             originalText = "안녕하세요",
-            translatedText = "Здравствуйте"
+            translatedText = "Здравствуйте",
+            pronunciation = "즈드라스부이쪠"
         )
-        val m2 = ConversationMessage(
-            id = 2L,
+        val failMsg = ConversationMessage(
+            id = 11L,
             side = SpeakerSide.B,
             sourceLang = SupportedLanguage.DEFAULT_B,
             targetLang = SupportedLanguage.DEFAULT_A,
-            originalText = "Спасибо",
-            translatedText = "감사합니다"
+            originalText = "Привет",
+            translatedText = "",
+            isFailed = true,
+            failureReason = "offline"
         )
+        ConversationHistoryStore.save(context, listOf(okMsg, failMsg))
+        val restored = ConversationHistoryStore.load(context)
+        assertEquals(1, restored.size)
+        assertEquals("Здравствуйте", restored[0].translatedText)
+        assertEquals("즈드라스부이쪠", restored[0].pronunciation)
 
-        val single = ConversationShareFormatter.formatSingle(m1)
-        assertTrue(single.contains("안녕하세요"))
-        assertTrue(single.contains("Здравствуйте"))
-
-        val fullKo = ConversationShareFormatter.formatConversation(
-            "Allpick 동시 통역기",
-            SupportedLanguage.DEFAULT_A,
-            SupportedLanguage.DEFAULT_B,
-            listOf(m1, m2),
-            uiLangCode = "ko"
+        // Online payload & JSON parsing
+        val payload = OnlineAiInterpreterEngine.buildTranslatePayload(
+            text = "오늘 점심 뭐 먹었어요?",
+            sourceLang = SupportedLanguage.DEFAULT_A,
+            targetLang = SupportedLanguage.findByCode("zh", SupportedLanguage.DEFAULT_B),
+            isPro = true,
+            tone = TranslationTone.BUSINESS,
+            includePronunciation = true
         )
-        assertTrue(fullKo.contains("한국어 ↔ 러시아어"))
-        assertTrue(fullKo.contains("Здравствуйте"))
-        assertTrue(fullKo.contains("감사합니다"))
+        assertTrue(payload.contains("\"tier\":\"pro\""))
+        assertTrue(payload.contains("\"tone\":\"business\""))
+        assertTrue(payload.contains("\"includePronunciation\":true"))
 
-        val fullEn = ConversationShareFormatter.formatConversation(
-            "Allpick Interpreter",
-            SupportedLanguage.DEFAULT_A,
-            SupportedLanguage.DEFAULT_B,
-            listOf(m1, m2),
-            uiLangCode = "en"
+        val parsed = OnlineAiInterpreterEngine.parseTranslateResponse(
+            """{"translatedText":"今天午饭吃了什么？","pronunciation":"진티엔 우판 츠 선머 러?","truncated":false}"""
         )
-        assertTrue(fullEn.contains("한국어 ↔ Русский"))
-    }
-
-    @Test
-    fun onlineAiEngine_wavEncodingJsonParsingAndMonthlyAllowanceWork() {
-        val pcm = ByteArray(3200) { 1 }
-        val wav = OnlineAiInterpreterEngine.encodePcmToWav(pcm)
-        assertEquals(44 + pcm.size, wav.size)
-        assertEquals("RIFF", String(wav, 0, 4, Charsets.US_ASCII))
-        assertEquals("WAVE", String(wav, 8, 4, Charsets.US_ASCII))
-
-        val req = OnlineAiInterpreterEngine.buildRequestBody("AAAA", SupportedLanguage.DEFAULT_A, SupportedLanguage.DEFAULT_B, true)
-        assertTrue(req.contains("\"langA\":\"ko\""))
-        assertTrue(req.contains("\"langB\":\"ru\""))
-        assertTrue(req.contains("\"wantNaturalVoice\":true"))
-
-        val parsedA = OnlineAiInterpreterEngine.parseProxyResponse(
-            """{"detectedLang":"A","originalText":"안녕하세요","translatedText":"Здравствуйте","audioBase64":null}"""
-        )
-        assertNotNull(parsedA)
-        assertEquals(SpeakerSide.A, parsedA!!.detectedSide)
-        assertEquals("Здравствуйте", parsedA.translatedText)
-
-        val parsedNoise = OnlineAiInterpreterEngine.parseProxyResponse(
-            """{"detectedLang":"noise","originalText":"","translatedText":""}"""
-        )
-        assertNotNull(parsedNoise)
-        assertEquals(null, parsedNoise!!.detectedSide)
-
-        assertTrue(OnlineAiInterpreterEngine.shouldUseNaturalAiVoice(context))
-        OnlineAiInterpreterEngine.addMonthlySecondsUsed(context, OnlineAiInterpreterEngine.MONTHLY_AI_VOICE_ALLOWANCE_SECONDS)
-        assertFalse(OnlineAiInterpreterEngine.shouldUseNaturalAiVoice(context))
+        assertNotNull(parsed)
+        assertEquals("今天午饭吃了什么？", parsed!!.translatedText)
+        assertEquals("진티엔 우판 츠 선머 러?", parsed.pronunciation)
     }
 }

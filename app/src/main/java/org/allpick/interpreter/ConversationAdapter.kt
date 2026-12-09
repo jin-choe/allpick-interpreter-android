@@ -9,10 +9,15 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.button.MaterialButton
 
 class ConversationAdapter(
-    private val onSpeakClick: (ConversationMessage) -> Unit,
-    private val onShareClick: (ConversationMessage) -> Unit
+    private val onSpeakNormalClick: (ConversationMessage) -> Unit,
+    private val onSpeakSlowClick: (ConversationMessage) -> Unit,
+    private val onFullscreenClick: (ConversationMessage) -> Unit,
+    private val onShareClick: (ConversationMessage) -> Unit,
+    private val onEditOriginalClick: (ConversationMessage) -> Unit,
+    private val onRetryFailedClick: (ConversationMessage) -> Unit
 ) : RecyclerView.Adapter<ConversationAdapter.MessageViewHolder>() {
 
     private val items = mutableListOf<ConversationMessage>()
@@ -23,7 +28,15 @@ class ConversationAdapter(
         notifyDataSetChanged()
     }
 
-    fun addMessage(message: ConversationMessage) {
+    fun addOrReplaceMessage(message: ConversationMessage, replaceId: Long? = null) {
+        if (replaceId != null) {
+            val idx = items.indexOfFirst { it.id == replaceId }
+            if (idx >= 0) {
+                items[idx] = message
+                notifyItemChanged(idx)
+                return
+            }
+        }
         items.add(message)
         notifyItemInserted(items.lastIndex)
     }
@@ -53,8 +66,12 @@ class ConversationAdapter(
         private val tvLangTag: TextView = itemView.findViewById(R.id.tvBubbleLangTag)
         private val tvOriginal: TextView = itemView.findViewById(R.id.tvBubbleOriginal)
         private val tvTranslated: TextView = itemView.findViewById(R.id.tvBubbleTranslated)
+        private val tvPronunciation: TextView = itemView.findViewById(R.id.tvBubblePronunciation)
         private val btnReplay: ImageButton = itemView.findViewById(R.id.btnBubbleReplay)
+        private val btnSlow: TextView = itemView.findViewById(R.id.btnBubbleSlow)
+        private val btnExpand: ImageButton = itemView.findViewById(R.id.btnBubbleExpand)
         private val btnShare: ImageButton = itemView.findViewById(R.id.btnBubbleShare)
+        private val btnRetry: MaterialButton = itemView.findViewById(R.id.btnBubbleRetry)
 
         fun bind(msg: ConversationMessage) {
             val isSideA = msg.side == SpeakerSide.A
@@ -69,11 +86,41 @@ class ConversationAdapter(
                     if (isSideA) R.color.side_a_primary else R.color.side_b_primary
                 )
             )
-            tvOriginal.text = msg.originalText
-            tvTranslated.text = msg.translatedText
+            tvOriginal.text = "${msg.originalText} ✏️"
+            tvOriginal.setOnClickListener { onEditOriginalClick(msg) }
 
-            btnReplay.setOnClickListener { onSpeakClick(msg) }
-            btnShare.setOnClickListener { onShareClick(msg) }
+            if (msg.isFailed) {
+                tvTranslated.text = msg.failureReason.ifBlank {
+                    itemView.context.getString(R.string.err_translate_failed)
+                }
+                tvTranslated.setTextColor(ContextCompat.getColor(itemView.context, R.color.recording_red))
+                tvPronunciation.visibility = View.GONE
+                btnReplay.visibility = View.GONE
+                btnSlow.visibility = View.GONE
+                btnExpand.visibility = View.GONE
+                btnShare.visibility = View.GONE
+                btnRetry.visibility = View.VISIBLE
+                btnRetry.setOnClickListener { onRetryFailedClick(msg) }
+            } else {
+                tvTranslated.text = msg.translatedText
+                tvTranslated.setTextColor(ContextCompat.getColor(itemView.context, R.color.text_primary))
+                if (msg.pronunciation.isNotBlank()) {
+                    tvPronunciation.visibility = View.VISIBLE
+                    tvPronunciation.text = "🔤 ${msg.pronunciation}"
+                } else {
+                    tvPronunciation.visibility = View.GONE
+                }
+                btnReplay.visibility = View.VISIBLE
+                btnSlow.visibility = View.VISIBLE
+                btnExpand.visibility = View.VISIBLE
+                btnShare.visibility = View.VISIBLE
+                btnRetry.visibility = View.GONE
+
+                btnReplay.setOnClickListener { onSpeakNormalClick(msg) }
+                btnSlow.setOnClickListener { onSpeakSlowClick(msg) }
+                btnExpand.setOnClickListener { onFullscreenClick(msg) }
+                btnShare.setOnClickListener { onShareClick(msg) }
+            }
         }
     }
 }

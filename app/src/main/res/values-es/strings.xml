@@ -1,74 +1,118 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Allpick Intérprete</string>
+    <string name="app_name">Allpick AI Intérprete</string>
     <string name="btn_pro">PRO</string>
-    <string name="btn_pro_lifetime_active">Sin anuncios ✓</string>
-    <string name="btn_pro_ai_active">AI PRO ✓</string>
+    <string name="btn_pro_active">PRO ✓</string>
 
+    <string name="cd_phrasebook">Frases de emergencia sin conexión (50)</string>
     <string name="cd_ui_language">Idioma de la app</string>
     <string name="cd_face_to_face">Modo cara a cara 180°</string>
     <string name="cd_share_all">Compartir toda la conversación</string>
     <string name="cd_swap_languages">Intercambiar idiomas</string>
-    <string name="cd_clear_chat">Borrar conversación</string>
-    <string name="cd_replay">Volver a escuchar</string>
-    <string name="cd_share_single">Compartir esta traducción</string>
-    <string name="pick_ui_language">Idioma de la aplicación</string>
+    <string name="cd_clear_chat">Borrar historial</string>
+    <string name="cd_keyboard_input">Traducir con teclado</string>
+    <string name="cd_replay">Reproducir voz</string>
+    <string name="cd_replay_slow">Lento (0.7x)</string>
+    <string name="cd_fullscreen_card">Mostrar texto gigante</string>
+    <string name="cd_share_single">Compartir frase</string>
+    <string name="pick_ui_language">Idioma de pantalla</string>
 
-    <string name="empty_title">Toca un idioma y empieza a hablar</string>
-    <string name="empty_subtitle">Traducción y voz al instante.\nActiva Ping-Pong para turnos automáticos.</string>
-    <string name="face_prompt_tap">Toca para hablar en %1$s</string>
+    <string name="empty_title">Toca un idioma y habla</string>
+    <string name="empty_subtitle">Traducción de voz IA en línea en 20 idiomas.\nActiva Ping-Pong para turnos automáticos.</string>
+    <string name="face_prompt_tap">Toca para hablar %1$s</string>
 
-    <string name="mode_offline">Gratis Offline</string>
-    <string name="mode_ai_online">✨ IA Auto</string>
+    <string name="tone_polite">🎭 Cortés</string>
+    <string name="tone_casual">🎭 Casual</string>
+    <string name="tone_business">🎭 Formal</string>
+    <string name="pron_toggle_on">🔤 Pron ON</string>
+    <string name="pron_toggle_off">🔤 Pron OFF</string>
+    <string name="pron_toggle_pro">🔤 Pron PRO</string>
+    <string name="pronunciation_pro_only">La guía de pronunciación es exclusiva de PRO.</string>
     <string name="label_ping_pong">Ping-Pong</string>
 
     <string name="btn_speak_lang">%1$s %2$s</string>
-    <string name="btn_listening_stop">⏹ Escuchando… Toca para detener</string>
-    <string name="btn_speak_ai_auto">✨ Auto IA (%1$s ↔ %2$s)</string>
+    <string name="btn_listening_stop">⏹ Escuchando… Toca para parar</string>
+    <string name="btn_speak_normal">Oír</string>
+    <string name="btn_speak_slow">0.7x Lento</string>
+    <string name="btn_retry_translate">🔄 Reintentar</string>
 
-    <string name="pick_lang_a">Seleccionar idioma 1</string>
-    <string name="pick_lang_b">Seleccionar idioma 2</string>
+    <string name="pick_lang_a">Seleccionar idioma A</string>
+    <string name="pick_lang_b">Seleccionar idioma B</string>
     <string name="btn_close">Cerrar</string>
 
-    <string name="status_downloading_pack">Descargando paquete de idioma (1 sola vez)…</string>
-    <string name="live_listening_prompt">%1$s Escuchando en %2$s…</string>
+    <string name="banner_quota_free">IA en línea · Hoy %1$d/%2$d · Máx %3$d car.</string>
+    <string name="banner_quota_pro">PRO IA · Mes %1$d/%2$d · Sin anuncios</string>
+    <string name="status_translating_ai">✨ Traduciendo con IA…</string>
+    <string name="live_listening_prompt">%1$s Escuchando %2$s…</string>
+    <string name="toast_text_clamped">Texto recortado a %1$d caracteres.</string>
 
-    <string name="share_empty_toast">Todavía no hay mensajes para compartir.</string>
+    <string name="keyboard_dialog_title">Escribir para traducir</string>
+    <string name="keyboard_input_hint">Escribe hasta %1$d caracteres…</string>
+    <string name="btn_translate_now">Traducir</string>
+    <string name="edit_bubble_title">Editar y volver a traducir</string>
+    <string name="btn_retranslate">Retraducir</string>
+
+    <string name="offline_blocked_title">Requiere conexión a internet</string>
+    <string name="offline_blocked_message">Allpick AI Intérprete necesita internet para traducción IA precisa.\n\nSi no tienes señal ahora, usa las 50 frases de emergencia sin conexión.</string>
+    <string name="btn_open_phrasebook">✈️ Frases sin conexión</string>
+
+    <string name="ad_blocked_title">No se pudo cargar el anuncio</string>
+    <string name="ad_blocked_message">Revisa tu internet o desactiva bloqueadores de anuncios / DNS privado y reintenta.\n\nO suscríbete a PRO (₩4,900/mes) sin anuncios.</string>
+    <string name="btn_retry_ad">Reintentar</string>
+    <string name="btn_pro_upgrade">Ver PRO</string>
+    <string name="ad_reloading_toast">Recargando anuncio… intenta de nuevo en un momento.</string>
+
+    <string name="quota_free_title">Límite diario gratuito alcanzado</string>
+    <string name="quota_free_message">Has usado tus %1$d traducciones gratuitas de hoy.\nActualiza a PRO (₩4,900/mes): 1,500/mes, 150 car., sin anuncios y pronunciación.</string>
+    <string name="quota_pro_title">Límite de uso alcanzado</string>
+    <string name="quota_pro_daily_message">Límite diario PRO (%1$d) alcanzado. Se reinicia mañana.</string>
+    <string name="quota_pro_monthly_message">Límite mensual PRO (%1$d) alcanzado. Se reinicia el día 1.</string>
+
+    <string name="phrasebook_title">✈️ Frases de emergencia (50)</string>
+    <string name="phrasebook_subtitle">100% sin conexión · %1$s → %2$s</string>
+    <string name="cat_basic">Básico</string>
+    <string name="cat_airport">Aeropuerto</string>
+    <string name="cat_taxi">Taxi</string>
+    <string name="cat_food">Comida</string>
+    <string name="cat_hotel">Hotel</string>
+    <string name="cat_emergency">Urgencias</string>
+
+    <string name="share_empty_toast">Aún no hay conversación para compartir.</string>
     <string name="share_chooser_title">Compartir traducción</string>
     <string name="share_failed">No se pudo abrir el menú de compartir.</string>
-    <string name="chat_cleared">Conversación borrada.</string>
-    <string name="ai_online_proxy_pending">Conectando servidor IA — usando modo offline rápido.</string>
+    <string name="chat_cleared">Historial borrado.</string>
 
-    <string name="err_speech_unavailable">El reconocimiento de voz no está disponible en este dispositivo.</string>
+    <string name="err_speech_unavailable">El reconocimiento de voz no está disponible.</string>
     <string name="err_no_speech">No se detectó voz. Habla con claridad.</string>
     <string name="err_audio_mic">Error de audio del micrófono.</string>
-    <string name="err_mic_permission">Se necesita permiso de micrófono para interpretar.</string>
-    <string name="err_network_speech">Comprueba la red o instala el paquete de voz sin conexión.</string>
-    <string name="err_speech_generic">Error de reconocimiento de voz. Inténtalo de nuevo.</string>
-    <string name="err_translate_failed">Error al traducir. Inténtalo de nuevo.</string>
-    <string name="err_model_download_failed">No se pudo descargar el paquete de idioma. Revisa tu conexión.</string>
+    <string name="err_mic_permission">Se requiere permiso de micrófono.</string>
+    <string name="err_network_flaky">Red inestable. Toca Reintentar cuando vuelva la señal.</string>
+    <string name="err_rate_limited">Demasiadas solicitudes. Espera unos segundos.</string>
+    <string name="err_speech_generic">Error al reconocer voz. Inténtalo de nuevo.</string>
+    <string name="err_translate_failed">Error al traducir. Toca Reintentar.</string>
 
-    <string name="pro_dialog_title">Allpick Intérprete PRO</string>
-    <string name="pro_dialog_subtitle">Elimina los anuncios para siempre o activa la detección automática IA.</string>
-    <string name="pro_status_lifetime_active">✅ Sin anuncios de por vida activo</string>
-    <string name="pro_status_ai_active">✅ Suscripción Premium IA Online activa</string>
+    <string name="pro_dialog_title">Allpick AI Intérprete PRO</string>
+    <string name="pro_dialog_subtitle">Sin anuncios, 1,500 traducciones/mes, 150 caracteres y guía de pronunciación.</string>
+    <string name="pro_status_active">✅ Suscripción PRO activa</string>
+    <string name="free_quota_status">Plan Gratis · Hoy %1$d / %2$d</string>
+    <string name="pro_quota_status">Mes %1$d / %2$d · Hoy %3$d / %4$d</string>
 
-    <string name="plan_lifetime_title">Sin anuncios de por vida</string>
-    <string name="plan_lifetime_badge">PAGO ÚNICO</string>
-    <string name="price_lifetime_default">₩9,900 De por vida</string>
-    <string name="plan_lifetime_desc">Traducción por voz ilimitada sin anuncios de banner ni pantalla completa para siempre.</string>
+    <string name="plan_pro_monthly_title">PRO Mensual</string>
+    <string name="plan_pro_monthly_badge">FLEXIBLE</string>
+    <string name="price_pro_monthly_default">₩4,900 / mes</string>
+    <string name="plan_pro_desc">• Cero anuncios\n• Hasta 1,500 traducciones IA/mes (120/día)\n• Frases más largas (150 caracteres)\n• Guía de pronunciación desbloqueada</string>
 
-    <string name="plan_ai_title">Premium IA Online</string>
-    <string name="plan_ai_badge">MEJOR · AUTO</string>
-    <string name="price_ai_monthly_default">₩9,900 / mes</string>
-    <string name="plan_ai_desc">Detección automática sin botones + traducción conversacional IA + voz natural + sin anuncios.</string>
+    <string name="plan_pro_yearly_title">PRO Anual</string>
+    <string name="plan_pro_yearly_badge">MEJOR · -50%</string>
+    <string name="price_pro_yearly_default">₩29,000 / año</string>
+    <string name="plan_pro_yearly_desc">Todos los beneficios PRO a mitad de precio. Cancela cuando quieras en Google Play.</string>
 
     <string name="btn_restore_purchases">Restaurar</string>
-    <string name="restore_success">¡Compras restauradas correctamente!</string>
-    <string name="restore_empty">No se encontraron compras activas.</string>
+    <string name="restore_success">¡Suscripción restaurada!</string>
+    <string name="restore_empty">No se encontraron suscripciones activas.</string>
     <string name="btn_share_app">Compartir app</string>
-    <string name="share_app_body">Prueba Allpick Intérprete: traducción de voz rápida en 20 idiomas https://tools.allpick.org/interpreter/</string>
+    <string name="share_app_body">Allpick AI Intérprete — traducción de voz IA en tiempo real en 20 idiomas. https://tools.allpick.org/interpreter/</string>
 
-    <string name="billing_not_ready">Los productos de Google Play se están preparando. Inténtalo pronto.</string>
-    <string name="billing_launch_failed">No se pudo abrir el pago de Google Play.</string>
+    <string name="billing_not_ready">Preparando pagos de Google Play. Inténtalo pronto.</string>
+    <string name="billing_launch_failed">No se pudo abrir Google Play.</string>
 </resources>

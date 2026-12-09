@@ -118,13 +118,14 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          name: Allpick 동시 통역기 Android ${{ github.ref_name }}
+          name: Allpick AI 동시 통역기 Android ${{ github.ref_name }}
           body: |
-            ## Allpick 동시 통역기 Android ${{ github.ref_name }}
-            - 초고속 양방향 대화 통역 (한국어 ↔ 러시아어 등 20개 핵심 언어 온디바이스 번역)
-            - 자동 교대(핑퐁) 모드 & 마주보기 180도 화면 분할
-            - 대화 전체 & 개별 문장 원터치 공유
-            - 3단 요금제: 무료(서로 5마디씩 체험) / 평생 광고 제거 ₩9,900 / 프리미엄 AI 온라인 월 ₩9,900
+            ## Allpick AI 동시 통역기 Android ${{ github.ref_name }}
+            - 20개 언어 초고속 온라인 AI 동시 통역 (Gemini 3.5 Flash-Lite · Cloudflare Worker)
+            - 말투 선택(정중/친근/비즈니스), 외국어 발음 표기(PRO), 초대형 글씨 카드, 0.7배속 느리게 듣기
+            - 키보드 입력 통역 & 말풍선 원문 터치 수정/재번역, 최근 대화 자동 저장
+            - 인터넷 끊김 시 자동 1회 재시도 + 말풍선 '다시 번역' & 원어민 검수 오프라인 비상 회화 50선 내장
+            - 지속 가능한 요금제: 무료(온라인·일 30회·80자·6마디 광고) / PRO 월 ₩4,900 · 연 ₩29,000 (광고 제거·월 1,500회·150자·발음 표기)
           files: |
             release-assets/*.apk
             release-assets/*.aab

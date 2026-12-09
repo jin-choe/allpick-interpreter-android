@@ -6,10 +6,14 @@ import android.content.pm.PackageManager
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.text.InputFilter
 import android.view.View
+import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.ImageButton
 import android.widget.LinearLayout
+import android.widget.RadioButton
+import android.widget.RadioGroup
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
@@ -18,25 +22,28 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.ContextCompat
 import androidx.core.os.LocaleListCompat
 import androidx.recyclerview.widget.LinearLayoutManager
-import java.util.Locale
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.gms.ads.AdView
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.switchmaterial.SwitchMaterial
+import java.util.Locale
 
-class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, OnlineAiInterpreterEngine.Listener {
+class MainActivity : AppCompatActivity(), LiveSpeechEngine.Callback {
 
     companion object {
         private const val PREFS_UI = "allpick_interpreter_ui"
         private const val KEY_LANG_A = "lang_a"
         private const val KEY_LANG_B = "lang_b"
         private const val KEY_PING_PONG = "ping_pong"
+        private const val KEY_TONE = "translation_tone"
+        private const val KEY_PRONUNCIATION = "show_pronunciation"
     }
 
     private lateinit var btnLangA: MaterialButton
     private lateinit var btnLangB: MaterialButton
     private lateinit var btnSwapLangs: ImageButton
+    private lateinit var btnPhrasebook: ImageButton
     private lateinit var btnUiLanguage: ImageButton
     private lateinit var btnFaceToFace: ImageButton
     private lateinit var btnShareAll: ImageButton
@@ -57,26 +64,26 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
     private lateinit var tvFaceBottomMain: TextView
     private lateinit var tvFaceBottomSub: TextView
 
-    private lateinit var btnModeOffline: MaterialButton
-    private lateinit var btnModeAi: MaterialButton
+    private lateinit var btnTonePicker: MaterialButton
+    private lateinit var btnPronToggle: MaterialButton
     private lateinit var switchPingPong: SwitchMaterial
     private lateinit var btnClearChat: ImageButton
 
-    private lateinit var twoButtonRow: LinearLayout
     private lateinit var btnSpeakA: MaterialButton
+    private lateinit var btnKeyboardInput: ImageButton
     private lateinit var btnSpeakB: MaterialButton
-    private lateinit var btnSpeakAiAuto: MaterialButton
     private lateinit var adBannerContainer: FrameLayout
 
     private lateinit var adapter: ConversationAdapter
-    private lateinit var engine: OfflineInterpreterEngine
+    private lateinit var engine: LiveSpeechEngine
     private var bannerAdView: AdView? = null
 
     private var langA: SupportedLanguage = SupportedLanguage.DEFAULT_A
     private var langB: SupportedLanguage = SupportedLanguage.DEFAULT_B
     private var faceToFaceEnabled: Boolean = false
     private var pingPongEnabled: Boolean = true
-    private var aiModeSelected: Boolean = false
+    private var selectedTone: TranslationTone = TranslationTone.POLITE
+    private var pronunciationEnabled: Boolean = false
     private var pendingSpeakSideAfterPermission: SpeakerSide? = null
 
     private val mainHandler = Handler(Looper.getMainLooper())
@@ -91,7 +98,7 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
         val pendingSide = pendingSpeakSideAfterPermission
         pendingSpeakSideAfterPermission = null
         if (granted && pendingSide != null) {
-            beginSpeakWithAdGate(pendingSide)
+            beginSpeakWithGuards(pendingSide)
         } else if (!granted) {
             Toast.makeText(this, R.string.err_mic_permission, Toast.LENGTH_LONG).show()
         }
@@ -105,25 +112,48 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
         restoreUserPrefs()
 
         adapter = ConversationAdapter(
-            onSpeakClick = { msg -> engine.speak(msg.translatedText, msg.targetLang, null) },
-            onShareClick = { msg -> shareText(ConversationShareFormatter.formatSingle(msg)) }
+            onSpeakNormalClick = { msg -> engine.speak(msg.translatedText, msg.targetLang, rate = 1.0f, triggerSideForPingPong = null) },
+            onSpeakSlowClick = { msg -> engine.speak(msg.translatedText, msg.targetLang, rate = 0.7f, triggerSideForPingPong = null) },
+            onFullscreenClick = { msg ->
+                FullscreenCardDialog.show(
+                    activity = this,
+                    langLabel = msg.targetLang.displayShort(currentUiLangCode()),
+                    translatedText = msg.translatedText,
+                    pronunciation = msg.pronunciation,
+                    originalText = msg.originalText,
+                    onSpeakNormal = { engine.speak(msg.translatedText, msg.targetLang, rate = 1.0f, triggerSideForPingPong = null) },
+                    onSpeakSlow = { engine.speak(msg.translatedText, msg.targetLang, rate = 0.7f, triggerSideForPingPong = null) }
+                )
+            },
+            onShareClick = { msg -> shareText(ConversationShareFormatter.formatSingle(msg)) },
+            onEditOriginalClick = { msg -> showEditOriginalDialog(msg) },
+            onRetryFailedClick = { msg -> retryFailedMessage(msg) }
         )
         rvMessages.layoutManager = LinearLayoutManager(this).apply {
             stackFromEnd = true
         }
         rvMessages.adapter = adapter
 
-        engine = OfflineInterpreterEngine(this, this)
+        // Restore recent local conversation history automatically
+        val savedHistory = ConversationHistoryStore.load(this)
+        if (savedHistory.isNotEmpty()) {
+            adapter.submitList(savedHistory)
+            emptyStateView.visibility = View.GONE
+            rvMessages.scrollToPosition(savedHistory.lastIndex)
+        }
+
+        engine = LiveSpeechEngine(this, this)
+        engine.setLanguagePair(langA, langB)
+
         setupListeners()
         refreshLanguageLabels()
-        refreshModeUi()
+        refreshToneAndPronUi()
         refreshFaceToFaceUi()
 
         InterpreterBillingManager.init(this)
         InterpreterBillingManager.addListener(billingListener)
         applyEntitlementsUi(InterpreterBillingManager.getEntitlements(this))
 
-        engine.prepareLanguagePair(langA, langB)
         InterpreterAdManager.preloadInterstitial(this)
     }
 
@@ -131,6 +161,7 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
         btnLangA = findViewById(R.id.btnLangA)
         btnLangB = findViewById(R.id.btnLangB)
         btnSwapLangs = findViewById(R.id.btnSwapLangs)
+        btnPhrasebook = findViewById(R.id.btnPhrasebook)
         btnUiLanguage = findViewById(R.id.btnUiLanguage)
         btnFaceToFace = findViewById(R.id.btnFaceToFace)
         btnShareAll = findViewById(R.id.btnShareAll)
@@ -151,15 +182,14 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
         tvFaceBottomMain = findViewById(R.id.tvFaceBottomMain)
         tvFaceBottomSub = findViewById(R.id.tvFaceBottomSub)
 
-        btnModeOffline = findViewById(R.id.btnModeOffline)
-        btnModeAi = findViewById(R.id.btnModeAi)
+        btnTonePicker = findViewById(R.id.btnTonePicker)
+        btnPronToggle = findViewById(R.id.btnPronToggle)
         switchPingPong = findViewById(R.id.switchPingPong)
         btnClearChat = findViewById(R.id.btnClearChat)
 
-        twoButtonRow = findViewById(R.id.twoButtonRow)
         btnSpeakA = findViewById(R.id.btnSpeakA)
+        btnKeyboardInput = findViewById(R.id.btnKeyboardInput)
         btnSpeakB = findViewById(R.id.btnSpeakB)
-        btnSpeakAiAuto = findViewById(R.id.btnSpeakAiAuto)
         adBannerContainer = findViewById(R.id.adBannerContainer)
     }
 
@@ -168,14 +198,13 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
         val savedA = prefs.getString(KEY_LANG_A, null)
         val savedB = prefs.getString(KEY_LANG_B, null)
         if (savedA == null && savedB == null) {
-            // Auto-pick speaker A from the user's phone language on first launch!
             val sysCode = currentUiLangCode()
             val detectedA = SupportedLanguage.findByCode(sysCode, SupportedLanguage.DEFAULT_A)
             langA = detectedA
             langB = when (detectedA.code) {
-                "ko" -> SupportedLanguage.DEFAULT_B // Korean phone -> Korean <-> Russian
-                "en" -> SupportedLanguage.DEFAULT_A // English phone -> English <-> Korean
-                else -> SupportedLanguage.findByCode("en", SupportedLanguage.DEFAULT_B) // Global -> Native <-> English
+                "ko" -> SupportedLanguage.DEFAULT_B
+                "en" -> SupportedLanguage.DEFAULT_A
+                else -> SupportedLanguage.findByCode("en", SupportedLanguage.DEFAULT_B)
             }
         } else {
             langA = SupportedLanguage.findByCode(savedA, SupportedLanguage.DEFAULT_A)
@@ -183,6 +212,8 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
         }
         pingPongEnabled = prefs.getBoolean(KEY_PING_PONG, true)
         switchPingPong.isChecked = pingPongEnabled
+        selectedTone = TranslationTone.fromApiValue(prefs.getString(KEY_TONE, TranslationTone.POLITE.apiValue))
+        pronunciationEnabled = prefs.getBoolean(KEY_PRONUNCIATION, false)
     }
 
     private fun saveUserPrefs() {
@@ -190,6 +221,8 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
             .putString(KEY_LANG_A, langA.code)
             .putString(KEY_LANG_B, langB.code)
             .putBoolean(KEY_PING_PONG, pingPongEnabled)
+            .putString(KEY_TONE, selectedTone.apiValue)
+            .putBoolean(KEY_PRONUNCIATION, pronunciationEnabled)
             .apply()
     }
 
@@ -203,9 +236,10 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
             langB = prevA
             saveUserPrefs()
             refreshLanguageLabels()
-            engine.prepareLanguagePair(langA, langB)
+            engine.setLanguagePair(langA, langB)
         }
 
+        btnPhrasebook.setOnClickListener { openEmergencyPhrasebook() }
         btnUiLanguage.setOnClickListener { showUiLanguagePicker() }
 
         btnFaceToFace.setOnClickListener {
@@ -218,7 +252,8 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
                 appTitle = getString(R.string.app_name),
                 langA = langA,
                 langB = langB,
-                messages = adapter.currentItems()
+                messages = adapter.currentItems(),
+                uiLangCode = currentUiLangCode()
             )
             if (formatted.isBlank()) {
                 Toast.makeText(this, R.string.share_empty_toast, Toast.LENGTH_SHORT).show()
@@ -229,18 +264,25 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
 
         btnProPlan.setOnClickListener { ProPlanDialog.show(this) }
 
-        btnModeOffline.setOnClickListener {
-            aiModeSelected = false
-            refreshModeUi()
+        btnTonePicker.setOnClickListener {
+            selectedTone = when (selectedTone) {
+                TranslationTone.POLITE -> TranslationTone.CASUAL
+                TranslationTone.CASUAL -> TranslationTone.BUSINESS
+                TranslationTone.BUSINESS -> TranslationTone.POLITE
+            }
+            saveUserPrefs()
+            refreshToneAndPronUi()
         }
 
-        btnModeAi.setOnClickListener {
-            if (!InterpreterBillingManager.hasAiPro(this)) {
+        btnPronToggle.setOnClickListener {
+            if (!InterpreterBillingManager.isPro(this)) {
+                Toast.makeText(this, R.string.pronunciation_pro_only, Toast.LENGTH_SHORT).show()
                 ProPlanDialog.show(this)
                 return@setOnClickListener
             }
-            aiModeSelected = true
-            refreshModeUi()
+            pronunciationEnabled = !pronunciationEnabled
+            saveUserPrefs()
+            refreshToneAndPronUi()
         }
 
         switchPingPong.setOnCheckedChangeListener { _, isChecked ->
@@ -251,9 +293,8 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
         btnClearChat.setOnClickListener {
             engine.stopListening()
             engine.stopSpeaking()
-            OnlineAiInterpreterEngine.stopListening()
-            OnlineAiInterpreterEngine.stopPlayback()
             adapter.clearAll()
+            ConversationHistoryStore.clear(this)
             emptyStateView.visibility = View.VISIBLE
             tvLiveTranscript.visibility = View.GONE
             resetFaceToFaceSubtitles()
@@ -262,36 +303,20 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
 
         btnSpeakA.setOnClickListener { handleSpeakTap(SpeakerSide.A) }
         btnSpeakB.setOnClickListener { handleSpeakTap(SpeakerSide.B) }
-        btnSpeakAiAuto.setOnClickListener {
-            if (!InterpreterBillingManager.hasAiPro(this)) {
-                ProPlanDialog.show(this)
-                return@setOnClickListener
-            }
-            if (OnlineAiInterpreterEngine.isRecordingNow()) {
-                OnlineAiInterpreterEngine.stopListening()
-                return@setOnClickListener
-            }
-            if (!OnlineAiInterpreterEngine.isProxyConfigured()) {
-                Toast.makeText(this, R.string.ai_online_proxy_pending, Toast.LENGTH_SHORT).show()
-                handleSpeakTap(SpeakerSide.A)
-                return@setOnClickListener
-            }
-            val granted = ContextCompat.checkSelfPermission(
-                this,
-                Manifest.permission.RECORD_AUDIO
-            ) == PackageManager.PERMISSION_GRANTED
-            if (!granted) {
-                pendingSpeakSideAfterPermission = SpeakerSide.A
-                micPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
-                return@setOnClickListener
-            }
-            engine.stopListening()
-            engine.stopSpeaking()
-            OnlineAiInterpreterEngine.startAutoDetectCapture(this, langA, langB, this)
-        }
-
-        // In Face-to-Face mode, tapping top or bottom half also starts that speaker's mic!
+        btnKeyboardInput.setOnClickListener { showKeyboardTranslateDialog() }
         faceTopPane.setOnClickListener { handleSpeakTap(SpeakerSide.B) }
+    }
+
+    private fun openEmergencyPhrasebook() {
+        EmergencyPhrasebookDialog.show(
+            activity = this,
+            sourceLang = langA,
+            targetLang = langB,
+            uiLangCode = currentUiLangCode(),
+            onSpeak = { text, lang, rate ->
+                engine.speak(text, lang, rate = rate, triggerSideForPingPong = null)
+            }
+        )
     }
 
     private fun handleSpeakTap(side: SpeakerSide) {
@@ -308,15 +333,217 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
             micPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
             return
         }
-        beginSpeakWithAdGate(side)
+        beginSpeakWithGuards(side)
     }
 
-    private fun beginSpeakWithAdGate(side: SpeakerSide) {
-        // Anti-bypass gate: Normal turns (1..9) start immediately; owed/dodged ads play first!
-        InterpreterAdManager.gateBeforeSpeak(this) {
-            if (!isFinishing && !isDestroyed) {
-                engine.startListening(side)
+    private fun runWithOnlineQuotaAndAdGuards(onAllowed: () -> Unit) {
+        val isPro = InterpreterBillingManager.isPro(this)
+
+        // 1. Strict Quota Guard (Free: 30/day, Pro: 120/day & 1,500/month)
+        val quota = InterpreterQuotaManager.checkQuota(this, isPro)
+        if (!quota.allowed) {
+            showQuotaBlockedDialog(quota)
+            return
+        }
+
+        // 2. Strict Online + Zero-Bypass Ad Guard
+        InterpreterAdManager.gateBeforeTranslate(
+            activity = this,
+            onProceed = {
+                if (!isFinishing && !isDestroyed) {
+                    onAllowed()
+                }
+            },
+            onBlocked = { reason ->
+                if (!isFinishing && !isDestroyed) {
+                    showBlockedDialog(reason)
+                }
             }
+        )
+    }
+
+    private fun beginSpeakWithGuards(side: SpeakerSide) {
+        runWithOnlineQuotaAndAdGuards {
+            val isPro = InterpreterBillingManager.isPro(this)
+            engine.startListening(
+                side = side,
+                isPro = isPro,
+                tone = selectedTone,
+                includePronunciation = isPro && pronunciationEnabled
+            )
+        }
+    }
+
+    private fun showBlockedDialog(reason: InterpreterAdManager.BlockReason) {
+        if (reason == InterpreterAdManager.BlockReason.OFFLINE) {
+            MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.offline_blocked_title)
+                .setMessage(R.string.offline_blocked_message)
+                .setPositiveButton(R.string.btn_open_phrasebook) { _, _ ->
+                    openEmergencyPhrasebook()
+                }
+                .setNegativeButton(R.string.btn_close, null)
+                .show()
+        } else {
+            MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.ad_blocked_title)
+                .setMessage(R.string.ad_blocked_message)
+                .setPositiveButton(R.string.btn_pro_upgrade) { _, _ ->
+                    ProPlanDialog.show(this)
+                }
+                .setNeutralButton(R.string.btn_retry_ad) { _, _ ->
+                    InterpreterAdManager.preloadInterstitial(this)
+                    Toast.makeText(this, R.string.ad_reloading_toast, Toast.LENGTH_SHORT).show()
+                }
+                .setNegativeButton(R.string.btn_close, null)
+                .show()
+        }
+    }
+
+    private fun showQuotaBlockedDialog(quota: InterpreterQuotaManager.QuotaCheck) {
+        when (quota.reason) {
+            InterpreterQuotaManager.QuotaBlockReason.FREE_DAILY_REACHED -> {
+                MaterialAlertDialogBuilder(this)
+                    .setTitle(R.string.quota_free_title)
+                    .setMessage(getString(R.string.quota_free_message, quota.dailyLimit))
+                    .setPositiveButton(R.string.btn_pro_upgrade) { _, _ ->
+                        ProPlanDialog.show(this)
+                    }
+                    .setNegativeButton(R.string.btn_close, null)
+                    .show()
+            }
+            InterpreterQuotaManager.QuotaBlockReason.PRO_DAILY_REACHED -> {
+                MaterialAlertDialogBuilder(this)
+                    .setTitle(R.string.quota_pro_title)
+                    .setMessage(getString(R.string.quota_pro_daily_message, quota.dailyLimit))
+                    .setPositiveButton(R.string.btn_close, null)
+                    .show()
+            }
+            InterpreterQuotaManager.QuotaBlockReason.PRO_MONTHLY_REACHED -> {
+                MaterialAlertDialogBuilder(this)
+                    .setTitle(R.string.quota_pro_title)
+                    .setMessage(getString(R.string.quota_pro_monthly_message, quota.monthlyLimit))
+                    .setPositiveButton(R.string.btn_close, null)
+                    .show()
+            }
+            null -> Unit
+        }
+    }
+
+    private fun showKeyboardTranslateDialog() {
+        val isPro = InterpreterBillingManager.isPro(this)
+        val maxChars = InterpreterQuotaManager.maxChars(isPro)
+        val uiLang = currentUiLangCode()
+        val density = resources.displayMetrics.density
+        fun dp(v: Int) = (v * density).toInt()
+
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(20), dp(12), dp(20), dp(4))
+        }
+
+        val radioGroup = RadioGroup(this).apply {
+            orientation = RadioGroup.HORIZONTAL
+        }
+        val rbA = RadioButton(this).apply {
+            id = View.generateViewId()
+            text = langA.displayShort(uiLang)
+            isChecked = true
+        }
+        val rbB = RadioButton(this).apply {
+            id = View.generateViewId()
+            text = langB.displayShort(uiLang)
+        }
+        radioGroup.addView(rbA)
+        radioGroup.addView(rbB)
+        root.addView(radioGroup)
+
+        val editText = EditText(this).apply {
+            hint = getString(R.string.keyboard_input_hint, maxChars)
+            filters = arrayOf(InputFilter.LengthFilter(maxChars))
+            minLines = 2
+            maxLines = 4
+        }
+        root.addView(editText)
+
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.keyboard_dialog_title)
+            .setView(root)
+            .setPositiveButton(R.string.btn_translate_now) { _, _ ->
+                val text = editText.text.toString().trim()
+                if (text.isBlank()) return@setPositiveButton
+                val side = if (rbB.isChecked) SpeakerSide.B else SpeakerSide.A
+                runWithOnlineQuotaAndAdGuards {
+                    val proNow = InterpreterBillingManager.isPro(this)
+                    engine.translateAndSpeak(
+                        side = side,
+                        rawText = text,
+                        isPro = proNow,
+                        tone = selectedTone,
+                        includePronunciation = proNow && pronunciationEnabled
+                    )
+                }
+            }
+            .setNegativeButton(R.string.btn_close, null)
+            .show()
+    }
+
+    private fun showEditOriginalDialog(msg: ConversationMessage) {
+        val isPro = InterpreterBillingManager.isPro(this)
+        val maxChars = InterpreterQuotaManager.maxChars(isPro)
+        val density = resources.displayMetrics.density
+        fun dp(v: Int) = (v * density).toInt()
+
+        val box = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(20), dp(12), dp(20), dp(4))
+        }
+        val editText = EditText(this).apply {
+            setText(msg.originalText)
+            setSelection(msg.originalText.length)
+            filters = arrayOf(InputFilter.LengthFilter(maxChars))
+            minLines = 2
+            maxLines = 4
+        }
+        box.addView(editText)
+
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.edit_bubble_title)
+            .setView(box)
+            .setPositiveButton(R.string.btn_retranslate) { _, _ ->
+                val edited = editText.text.toString().trim()
+                if (edited.isBlank()) return@setPositiveButton
+                runWithOnlineQuotaAndAdGuards {
+                    val proNow = InterpreterBillingManager.isPro(this)
+                    engine.translateAndSpeak(
+                        side = msg.side,
+                        rawText = edited,
+                        isPro = proNow,
+                        tone = selectedTone,
+                        includePronunciation = proNow && pronunciationEnabled,
+                        sourceOverride = msg.sourceLang,
+                        targetOverride = msg.targetLang,
+                        replaceMessageId = msg.id
+                    )
+                }
+            }
+            .setNegativeButton(R.string.btn_close, null)
+            .show()
+    }
+
+    private fun retryFailedMessage(msg: ConversationMessage) {
+        runWithOnlineQuotaAndAdGuards {
+            val proNow = InterpreterBillingManager.isPro(this)
+            engine.translateAndSpeak(
+                side = msg.side,
+                rawText = msg.originalText,
+                isPro = proNow,
+                tone = selectedTone,
+                includePronunciation = proNow && pronunciationEnabled,
+                sourceOverride = msg.sourceLang,
+                targetOverride = msg.targetLang,
+                replaceMessageId = msg.id
+            )
         }
     }
 
@@ -372,7 +599,7 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
                 }
                 saveUserPrefs()
                 refreshLanguageLabels()
-                engine.prepareLanguagePair(langA, langB)
+                engine.setLanguagePair(langA, langB)
                 dialog.dismiss()
             }
             .setNegativeButton(R.string.btn_close, null)
@@ -391,26 +618,32 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
         }
     }
 
-    private fun refreshModeUi() {
+    private fun refreshToneAndPronUi() {
+        val toneLabel = when (selectedTone) {
+            TranslationTone.POLITE -> getString(R.string.tone_polite)
+            TranslationTone.CASUAL -> getString(R.string.tone_casual)
+            TranslationTone.BUSINESS -> getString(R.string.tone_business)
+        }
+        btnTonePicker.text = toneLabel
+
+        val isPro = InterpreterBillingManager.isPro(this)
         val activeBg = ContextCompat.getColorStateList(this, R.color.side_a_primary)
         val idleBg = ContextCompat.getColorStateList(this, R.color.chip_idle_bg)
         val white = ContextCompat.getColor(this, android.R.color.white)
         val dark = ContextCompat.getColor(this, R.color.text_primary)
 
-        if (aiModeSelected) {
-            btnModeOffline.backgroundTintList = idleBg
-            btnModeOffline.setTextColor(dark)
-            btnModeAi.backgroundTintList = activeBg
-            btnModeAi.setTextColor(white)
-            twoButtonRow.visibility = View.GONE
-            btnSpeakAiAuto.visibility = View.VISIBLE
+        if (isPro && pronunciationEnabled) {
+            btnPronToggle.text = getString(R.string.pron_toggle_on)
+            btnPronToggle.backgroundTintList = activeBg
+            btnPronToggle.setTextColor(white)
         } else {
-            btnModeOffline.backgroundTintList = activeBg
-            btnModeOffline.setTextColor(white)
-            btnModeAi.backgroundTintList = idleBg
-            btnModeAi.setTextColor(dark)
-            twoButtonRow.visibility = View.VISIBLE
-            btnSpeakAiAuto.visibility = View.GONE
+            btnPronToggle.text = if (isPro) {
+                getString(R.string.pron_toggle_off)
+            } else {
+                getString(R.string.pron_toggle_pro)
+            }
+            btnPronToggle.backgroundTintList = idleBg
+            btnPronToggle.setTextColor(dark)
         }
     }
 
@@ -436,12 +669,8 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
     }
 
     private fun applyEntitlementsUi(ent: InterpreterBillingManager.Entitlements) {
-        if (ent.isAdFree) {
-            btnProPlan.text = if (ent.aiPro) {
-                getString(R.string.btn_pro_ai_active)
-            } else {
-                getString(R.string.btn_pro_lifetime_active)
-            }
+        if (ent.isPro) {
+            btnProPlan.text = getString(R.string.btn_pro_active)
             btnProPlan.backgroundTintList = ContextCompat.getColorStateList(this, R.color.side_b_primary)
             bannerAdView?.pause()
             bannerAdView?.destroy()
@@ -454,6 +683,19 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
             if (bannerAdView == null) {
                 bannerAdView = InterpreterAdManager.attachBanner(this, adBannerContainer)
             }
+        }
+        refreshToneAndPronUi()
+        refreshQuotaBanner()
+    }
+
+    private fun refreshQuotaBanner() {
+        val isPro = InterpreterBillingManager.isPro(this)
+        val q = InterpreterQuotaManager.checkQuota(this, isPro)
+        tvStatusBanner.visibility = View.VISIBLE
+        tvStatusBanner.text = if (isPro) {
+            getString(R.string.banner_quota_pro, q.monthlyUsed, q.monthlyLimit)
+        } else {
+            getString(R.string.banner_quota_free, q.dailyUsed, q.dailyLimit, InterpreterQuotaManager.FREE_MAX_CHARS)
         }
     }
 
@@ -478,12 +720,6 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
             btnSpeakB.backgroundTintList = green
             btnSpeakB.text = getString(R.string.btn_speak_lang, langB.flag, langB.labelForUi(uiLang))
         }
-
-        btnSpeakAiAuto.text = if (activeSide != null) {
-            getString(R.string.btn_listening_stop)
-        } else {
-            getString(R.string.btn_speak_ai_auto, langA.labelForUi(uiLang), langB.labelForUi(uiLang))
-        }
     }
 
     private fun shareText(text: String) {
@@ -498,23 +734,7 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
         }
     }
 
-    // --- OfflineInterpreterEngine.Callback ---
-
-    override fun onModelStatusChanged(ready: Boolean, downloading: Boolean, errorMessage: String?) {
-        when {
-            downloading -> {
-                tvStatusBanner.visibility = View.VISIBLE
-                tvStatusBanner.text = getString(R.string.status_downloading_pack)
-            }
-            !ready && !errorMessage.isNullOrBlank() -> {
-                tvStatusBanner.visibility = View.VISIBLE
-                tvStatusBanner.text = getString(R.string.err_model_download_failed)
-            }
-            else -> {
-                tvStatusBanner.visibility = View.GONE
-            }
-        }
-    }
+    // --- LiveSpeechEngine.Callback ---
 
     override fun onListeningStateChanged(activeSide: SpeakerSide?) {
         updateSpeakButtonsState(activeSide)
@@ -523,6 +743,15 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
             tvLiveTranscript.visibility = View.VISIBLE
             tvLiveTranscript.text = getString(R.string.live_listening_prompt, lang.flag, lang.labelForUi(currentUiLangCode()))
         } else {
+            tvLiveTranscript.visibility = View.GONE
+        }
+    }
+
+    override fun onTranslatingStateChanged(translating: Boolean) {
+        if (translating) {
+            tvLiveTranscript.visibility = View.VISIBLE
+            tvLiveTranscript.text = getString(R.string.status_translating_ai)
+        } else if (!engine.isListening()) {
             tvLiveTranscript.visibility = View.GONE
         }
     }
@@ -540,32 +769,45 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
         }
     }
 
-    override fun onTranslationCompleted(message: ConversationMessage) {
+    override fun onInputTruncated(maxChars: Int) {
+        Toast.makeText(this, getString(R.string.toast_text_clamped, maxChars), Toast.LENGTH_SHORT).show()
+    }
+
+    override fun onTranslationCompleted(message: ConversationMessage, replacedMessageId: Long?) {
         emptyStateView.visibility = View.GONE
         tvLiveTranscript.visibility = View.GONE
-        adapter.addMessage(message)
+        adapter.addOrReplaceMessage(message, replacedMessageId)
         rvMessages.scrollToPosition(adapter.itemCount - 1)
+        ConversationHistoryStore.save(this, adapter.currentItems())
 
-        // Update Face-to-Face giant readable panes
         if (message.side == SpeakerSide.A) {
             tvFaceBottomSub.text = message.originalText
             tvFaceBottomMain.text = message.originalText
             tvFaceTopMain.text = message.translatedText
-            tvFaceTopSub.text = message.originalText
+            tvFaceTopSub.text = message.pronunciation.ifBlank { message.originalText }
         } else {
             tvFaceTopSub.text = message.originalText
             tvFaceTopMain.text = message.originalText
             tvFaceBottomMain.text = message.translatedText
-            tvFaceBottomSub.text = message.originalText
+            tvFaceBottomSub.text = message.pronunciation.ifBlank { message.originalText }
         }
 
-        // Persist turn count immediately to disk (anti-bypass: survives force-kill!)
+        // Persist quota + turn counter immediately to disk
+        InterpreterQuotaManager.recordCompletedTranslation(this)
         InterpreterAdManager.recordCompletedTurn(this)
+        refreshQuotaBanner()
+    }
+
+    override fun onTranslationFailed(failedMessage: ConversationMessage, replacedMessageId: Long?) {
+        emptyStateView.visibility = View.GONE
+        tvLiveTranscript.visibility = View.GONE
+        adapter.addOrReplaceMessage(failedMessage, replacedMessageId)
+        rvMessages.scrollToPosition(adapter.itemCount - 1)
+        Toast.makeText(this, failedMessage.failureReason, Toast.LENGTH_SHORT).show()
     }
 
     override fun onSpeakingFinished(side: SpeakerSide) {
         if (isFinishing || isDestroyed) return
-        // If 10 cumulative turns reached, safely show interstitial right after TTS ends (never during!)
         if (InterpreterAdManager.isPendingAdDue(this)) {
             InterpreterAdManager.showAfterTurnIfDue(this) {
                 maybeTriggerPingPong(side)
@@ -577,18 +819,12 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
 
     private fun maybeTriggerPingPong(justSpokeSide: SpeakerSide) {
         if (!pingPongEnabled || isFinishing || isDestroyed) return
-        if (aiModeSelected && InterpreterBillingManager.hasAiPro(this) && OnlineAiInterpreterEngine.isProxyConfigured()) {
-            mainHandler.postDelayed({
-                if (!isFinishing && !isDestroyed && pingPongEnabled && !OnlineAiInterpreterEngine.isRecordingNow()) {
-                    val granted = ContextCompat.checkSelfPermission(
-                        this,
-                        Manifest.permission.RECORD_AUDIO
-                    ) == PackageManager.PERMISSION_GRANTED
-                    if (granted) {
-                        OnlineAiInterpreterEngine.startAutoDetectCapture(this, langA, langB, this)
-                    }
-                }
-            }, 350L)
+        // Do not auto-open mic if offline, quota reached, or owed ad is pending!
+        val isPro = InterpreterBillingManager.isPro(this)
+        if (!NetworkMonitor.isOnline(this) ||
+            !InterpreterQuotaManager.checkQuota(this, isPro).allowed ||
+            InterpreterAdManager.isPendingAdDue(this)
+        ) {
             return
         }
         val nextSide = if (justSpokeSide == SpeakerSide.A) SpeakerSide.B else SpeakerSide.A
@@ -598,73 +834,17 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
                     this,
                     Manifest.permission.RECORD_AUDIO
                 ) == PackageManager.PERMISSION_GRANTED
-                if (granted) {
-                    engine.startListening(nextSide)
+                if (granted && NetworkMonitor.isOnline(this)) {
+                    val proNow = InterpreterBillingManager.isPro(this)
+                    engine.startListening(
+                        side = nextSide,
+                        isPro = proNow,
+                        tone = selectedTone,
+                        includePronunciation = proNow && pronunciationEnabled
+                    )
                 }
             }
         }, 350L)
-    }
-
-    // --- OnlineAiInterpreterEngine.Listener (Phase 2 Premium AI Online) ---
-
-    override fun onAiListeningChanged(listening: Boolean) {
-        val uiLang = currentUiLangCode()
-        btnSpeakAiAuto.backgroundTintList = ContextCompat.getColorStateList(
-            this,
-            if (listening) R.color.recording_red else R.color.side_a_primary
-        )
-        btnSpeakAiAuto.text = if (listening) {
-            getString(R.string.btn_listening_stop)
-        } else {
-            getString(R.string.btn_speak_ai_auto, langA.labelForUi(uiLang), langB.labelForUi(uiLang))
-        }
-        if (listening) {
-            tvLiveTranscript.visibility = View.VISIBLE
-            tvLiveTranscript.text = getString(R.string.live_listening_prompt, "✨", "${langA.labelForUi(uiLang)} ↔ ${langB.labelForUi(uiLang)}")
-        } else {
-            tvLiveTranscript.visibility = View.GONE
-        }
-    }
-
-    override fun onAiProcessingChanged(processing: Boolean) {
-        if (processing) {
-            tvLiveTranscript.visibility = View.VISIBLE
-            tvLiveTranscript.text = "✨ AI..."
-        } else {
-            tvLiveTranscript.visibility = View.GONE
-        }
-    }
-
-    override fun onAiNoiseIgnored() {
-        tvLiveTranscript.visibility = View.GONE
-        Toast.makeText(this, R.string.err_no_speech, Toast.LENGTH_SHORT).show()
-    }
-
-    override fun onAiTranslationCompleted(
-        message: ConversationMessage,
-        aiAudioBase64: String?,
-        aiAudioMime: String?
-    ) {
-        onTranslationCompleted(message)
-        if (!aiAudioBase64.isNullOrBlank()) {
-            OnlineAiInterpreterEngine.playNaturalAiAudio(
-                context = this,
-                audioBase64 = aiAudioBase64,
-                side = message.side,
-                onFinished = { finishedSide -> onAiPlaybackFinished(finishedSide) },
-                onFallbackToTts = { engine.speak(message.translatedText, message.targetLang, message.side) }
-            )
-        } else {
-            engine.speak(message.translatedText, message.targetLang, message.side)
-        }
-    }
-
-    override fun onAiPlaybackFinished(side: SpeakerSide) {
-        onSpeakingFinished(side)
-    }
-
-    override fun onAiError(message: String) {
-        onError(message)
     }
 
     override fun onError(message: String) {
@@ -674,6 +854,7 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
     override fun onResume() {
         super.onResume()
         InterpreterBillingManager.refreshPurchases()
+        refreshQuotaBanner()
         bannerAdView?.resume()
     }
 
@@ -684,8 +865,6 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
 
     override fun onDestroy() {
         mainHandler.removeCallbacksAndMessages(null)
-        OnlineAiInterpreterEngine.stopListening()
-        OnlineAiInterpreterEngine.stopPlayback()
         InterpreterBillingManager.removeListener(billingListener)
         bannerAdView?.destroy()
         bannerAdView = null

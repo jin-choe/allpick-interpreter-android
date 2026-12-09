@@ -1,73 +1,117 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Allpick 동시 통역기</string>
-    <string name="btn_pro">광고제거·AI</string>
-    <string name="btn_pro_lifetime_active">평생 광고없음 ✓</string>
-    <string name="btn_pro_ai_active">AI PRO ✓</string>
+    <string name="app_name">Allpick AI 동시 통역기</string>
+    <string name="btn_pro">PRO</string>
+    <string name="btn_pro_active">PRO ✓</string>
 
+    <string name="cd_phrasebook">오프라인 비상 회화 50선</string>
     <string name="cd_ui_language">앱 화면 언어 변경</string>
     <string name="cd_face_to_face">마주보기 180도 화면 분할</string>
     <string name="cd_share_all">대화 전체 공유하기</string>
     <string name="cd_swap_languages">언어 서로 바꾸기</string>
-    <string name="cd_clear_chat">대화 내용 지우기</string>
+    <string name="cd_clear_chat">대화 기록 지우기</string>
+    <string name="cd_keyboard_input">키보드 입력 통역</string>
     <string name="cd_replay">번역 음성 다시 듣기</string>
+    <string name="cd_replay_slow">천천히 다시 듣기 (0.7배속)</string>
+    <string name="cd_fullscreen_card">초대형 글씨로 보여주기</string>
     <string name="cd_share_single">이 문장 공유하기</string>
     <string name="pick_ui_language">앱 UI 언어 선택</string>
 
     <string name="empty_title">아래 언어 버튼을 누르고 말씀하세요</string>
-    <string name="empty_subtitle">말이 끝나면 즉시 번역과 음성이 나옵니다.\n핑퐁을 켜면 서로 번갈아 자동으로 마이크가 켜집니다.</string>
+    <string name="empty_subtitle">20개 언어 초고속 온라인 AI 동시 통역.\n핑퐁을 켜면 서로 번갈아 자동으로 마이크가 켜집니다.</string>
     <string name="face_prompt_tap">눌러서 %1$s로 말하기</string>
 
-    <string name="mode_offline">무료 오프라인</string>
-    <string name="mode_ai_online">✨ AI 자동감지</string>
+    <string name="tone_polite">🎭 정중체</string>
+    <string name="tone_casual">🎭 친근체</string>
+    <string name="tone_business">🎭 비즈니스</string>
+    <string name="pron_toggle_on">🔤 발음 ON</string>
+    <string name="pron_toggle_off">🔤 발음 OFF</string>
+    <string name="pron_toggle_pro">🔤 발음 PRO</string>
+    <string name="pronunciation_pro_only">외국어 발음 한글 표기는 PRO 구독 전용 기능입니다.</string>
     <string name="label_ping_pong">핑퐁</string>
 
     <string name="btn_speak_lang">%1$s %2$s 말하기</string>
     <string name="btn_listening_stop">⏹ 듣는 중… 눌러서 중지</string>
-    <string name="btn_speak_ai_auto">✨ 자동 동시통역 (%1$s ↔ %2$s)</string>
+    <string name="btn_speak_normal">재생</string>
+    <string name="btn_speak_slow">0.7배속</string>
+    <string name="btn_retry_translate">🔄 다시 번역</string>
 
     <string name="pick_lang_a">언어 1 선택</string>
     <string name="pick_lang_b">언어 2 선택</string>
     <string name="btn_close">닫기</string>
 
-    <string name="status_downloading_pack">오프라인 언어팩을 최초 1회 다운로드 중입니다…</string>
+    <string name="banner_quota_free">온라인 AI · 오늘 %1$d/%2$d회 · 1회 최대 %3$d자</string>
+    <string name="banner_quota_pro">PRO AI · 이번 달 %1$d/%2$d회 · 광고 없음</string>
+    <string name="status_translating_ai">✨ AI 통역 중…</string>
     <string name="live_listening_prompt">%1$s %2$s 듣는 중…</string>
+    <string name="toast_text_clamped">빠른 통역을 위해 최대 %1$d자까지만 번역됩니다.</string>
+
+    <string name="keyboard_dialog_title">키보드 입력 통역</string>
+    <string name="keyboard_input_hint">최대 %1$d자까지 입력하세요…</string>
+    <string name="btn_translate_now">통역하기</string>
+    <string name="edit_bubble_title">원문 수정 후 다시 번역</string>
+    <string name="btn_retranslate">다시 번역</string>
+
+    <string name="offline_blocked_title">인터넷 연결이 필요합니다</string>
+    <string name="offline_blocked_message">Allpick AI 동시 통역기는 정확한 AI 번역을 위해 온라인 연결이 필수입니다.\n\n지금 인터넷이 끊긴 상황이라면 내장된 \'오프라인 비상 회화 50선\'을 이용해 보세요!</string>
+    <string name="btn_open_phrasebook">✈️ 비상 회화 50선 열기</string>
+
+    <string name="ad_blocked_title">광고를 불러올 수 없습니다</string>
+    <string name="ad_blocked_message">인터넷 연결 또는 광고 차단 앱(AdGuard)·사설 DNS 설정을 확인한 뒤 다시 시도해 주세요.\n\n월 ₩4,900 PRO 구독 시 광고 없이 바로 이용하실 수 있습니다.</string>
+    <string name="btn_retry_ad">광고 다시 시도</string>
+    <string name="btn_pro_upgrade">PRO 구독 보기</string>
+    <string name="ad_reloading_toast">광고를 다시 불러오는 중입니다. 잠시 후 다시 눌러주세요.</string>
+
+    <string name="quota_free_title">오늘 무료 한도에 도달했습니다</string>
+    <string name="quota_free_message">오늘 무료 AI 통역 %1$d회를 모두 사용하셨습니다.\n월 ₩4,900 PRO 구독으로 월 1,500회 · 최대 150자 · 광고 완전 제거 · 발음 표기를 이용해 보세요!</string>
+    <string name="quota_pro_title">안전 사용 한도에 도달했습니다</string>
+    <string name="quota_pro_daily_message">PRO 일일 한도(%1$d회)에 도달했습니다. 내일 자정에 자동으로 초기화됩니다.</string>
+    <string name="quota_pro_monthly_message">PRO 월간 한도(%1$d회)에 도달했습니다. 다음 달 1일에 자동으로 초기화됩니다.</string>
+
+    <string name="phrasebook_title">✈️ 오프라인 비상 회화 50선</string>
+    <string name="phrasebook_subtitle">인터넷 없이 100% 작동 · %1$s → %2$s (문장을 누르면 발음 재생)</string>
+    <string name="cat_basic">기본/쇼핑</string>
+    <string name="cat_airport">공항</string>
+    <string name="cat_taxi">택시/이동</string>
+    <string name="cat_food">식당</string>
+    <string name="cat_hotel">호텔</string>
+    <string name="cat_emergency">병원/응급</string>
 
     <string name="share_empty_toast">공유할 대화 내용이 아직 없습니다.</string>
     <string name="share_chooser_title">통역 내용 공유하기</string>
     <string name="share_failed">공유 창을 열지 못했습니다.</string>
     <string name="chat_cleared">대화 기록을 모두 지웠습니다.</string>
-    <string name="ai_online_proxy_pending">프리미엄 AI 온라인 서버 연결 준비 중입니다. 초고속 오프라인 모드로 실행합니다.</string>
 
     <string name="err_speech_unavailable">이 기기에서는 음성 인식을 사용할 수 없습니다.</string>
     <string name="err_no_speech">목소리가 인식되지 않았습니다. 다시 말씀해 주세요.</string>
     <string name="err_audio_mic">마이크 오디오 오류가 발생했습니다.</string>
     <string name="err_mic_permission">음성 통역을 위해 마이크 권한이 필요합니다.</string>
-    <string name="err_network_speech">네트워크를 확인하거나 기기 오프라인 음성팩을 설치해 주세요.</string>
+    <string name="err_network_flaky">인터넷 연결이 불안정합니다. 신호가 잡히면 \'다시 번역\'을 눌러주세요.</string>
+    <string name="err_rate_limited">요청이 너무 빠릅니다. 잠시 후 다시 시도해 주세요.</string>
     <string name="err_speech_generic">음성 인식 중 오류가 발생했습니다. 다시 시도해 주세요.</string>
-    <string name="err_translate_failed">번역에 실패했습니다. 다시 시도해 주세요.</string>
-    <string name="err_model_download_failed">언어팩 다운로드에 실패했습니다. 인터넷 연결을 확인해 주세요.</string>
+    <string name="err_translate_failed">번역에 실패했습니다. 말풍선의 \'다시 번역\'을 눌러주세요.</string>
 
-    <string name="pro_dialog_title">Allpick 동시 통역기 PRO</string>
-    <string name="pro_dialog_subtitle">평생 광고 없이 쓰거나, 버튼 전환 없는 프리미엄 AI 자동 통역을 이용해 보세요.</string>
-    <string name="pro_status_lifetime_active">✅ 평생 무제한 광고 없음 적용 중</string>
-    <string name="pro_status_ai_active">✅ 프리미엄 AI 온라인 구독 적용 중</string>
+    <string name="pro_dialog_title">Allpick AI 동시 통역기 PRO</string>
+    <string name="pro_dialog_subtitle">모든 광고를 제거하고 월 1,500회 넉넉한 한도, 150자 긴 문장, 외국어 발음 한글 표기를 이용하세요.</string>
+    <string name="pro_status_active">✅ PRO 구독 적용 중</string>
+    <string name="free_quota_status">무료 플랜 · 오늘 %1$d / %2$d회 사용</string>
+    <string name="pro_quota_status">이번 달 %1$d / %2$d회 · 오늘 %3$d / %4$d회</string>
 
-    <string name="plan_lifetime_title">평생 무제한 광고 없음</string>
-    <string name="plan_lifetime_badge">1회 결제 · 평생</string>
-    <string name="price_lifetime_default">₩9,900 평생</string>
-    <string name="plan_lifetime_desc">오프라인 음성 통역·핑퐁·마주보기·공유 기능을 배너/전면 광고 없이 평생 무제한 사용합니다.</string>
+    <string name="plan_pro_monthly_title">월간 PRO</string>
+    <string name="plan_pro_monthly_badge">부담 없이</string>
+    <string name="price_pro_monthly_default">₩4,900 / 월</string>
+    <string name="plan_pro_desc">• 배너·전면 광고 100% 완전 제거\n• 월 1,500회 넉넉한 AI 통역 (일 120회)\n• 긴 문장 통역 (1회 최대 150자)\n• 🔤 외국어 발음 한글 표기 기능 해금</string>
 
-    <string name="plan_ai_title">프리미엄 AI 온라인</string>
-    <string name="plan_ai_badge">BEST · 자동감지</string>
-    <string name="price_ai_monthly_default">₩9,900 / 월</string>
-    <string name="plan_ai_desc">버튼 전환 없는 양방향 자동 언어감지 + 자연스러운 구어체 AI 번역 + AI 자연 목소리 + 광고 없음 (온라인 필요)</string>
+    <string name="plan_pro_yearly_title">연간 PRO</string>
+    <string name="plan_pro_yearly_badge">BEST · 50% 할인</string>
+    <string name="price_pro_yearly_default">₩29,000 / 년</string>
+    <string name="plan_pro_yearly_desc">월간 PRO의 모든 혜택을 반값(월 약 ₩2,416)으로 이용하세요. Google Play에서 언제든 해지 가능.</string>
 
     <string name="btn_restore_purchases">구매 복원</string>
-    <string name="restore_success">구매 내역이 성공적으로 복원되었습니다!</string>
-    <string name="restore_empty">복원할 활성 구매 내역이 없습니다.</string>
+    <string name="restore_success">구독 내역이 성공적으로 복원되었습니다!</string>
+    <string name="restore_empty">복원할 활성 구독 내역이 없습니다.</string>
     <string name="btn_share_app">앱 추천</string>
-    <string name="share_app_body">한국어·러시아어·영어 등 20개 언어 초고속 양방향 음성 통역! Allpick 동시 통역기 https://allpick.org</string>
+    <string name="share_app_body">한국어·중국어·러시아어 등 20개 언어 초고속 AI 양방향 동시 통역! Allpick AI 동시 통역기 https://tools.allpick.org/interpreter/</string>
 
     <string name="billing_not_ready">Google Play 결제 상품을 준비 중입니다. 잠시 후 다시 시도해 주세요.</string>
     <string name="billing_launch_failed">결제 창을 열지 못했습니다.</string>

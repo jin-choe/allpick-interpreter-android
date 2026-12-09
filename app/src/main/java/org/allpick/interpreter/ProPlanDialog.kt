@@ -18,7 +18,8 @@ object ProPlanDialog {
         val density = activity.resources.displayMetrics.density
         fun dp(v: Int): Int = (v * density).toInt()
 
-        val ent = InterpreterBillingManager.getEntitlements(activity)
+        val isPro = InterpreterBillingManager.isPro(activity)
+        val quota = InterpreterQuotaManager.checkQuota(activity, isPro)
 
         val scroll = ScrollView(activity)
         val root = LinearLayout(activity).apply {
@@ -31,67 +32,81 @@ object ProPlanDialog {
             text = activity.getString(R.string.pro_dialog_subtitle)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
             setTextColor(Color.parseColor("#475569"))
-            setPadding(0, 0, 0, dp(12))
+            setPadding(0, 0, 0, dp(10))
         }
         root.addView(subtitle)
 
-        if (ent.isAdFree) {
-            val activeBadge = TextView(activity).apply {
-                text = if (ent.aiPro) {
-                    activity.getString(R.string.pro_status_ai_active)
-                } else {
-                    activity.getString(R.string.pro_status_lifetime_active)
-                }
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
-                setTypeface(null, Typeface.BOLD)
-                setTextColor(Color.parseColor("#047857"))
-                gravity = Gravity.CENTER
-                setPadding(dp(12), dp(10), dp(12), dp(10))
-                background = GradientDrawable().apply {
-                    setColor(Color.parseColor("#ECFDF5"))
-                    setStroke(dp(1), Color.parseColor("#10B981"))
-                    cornerRadius = dp(12).toFloat()
-                }
-                layoutParams = LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT
-                ).apply { bottomMargin = dp(12) }
-            }
-            root.addView(activeBadge)
+        // Current usage status pill
+        val usageText = if (isPro) {
+            activity.getString(
+                R.string.pro_quota_status,
+                quota.monthlyUsed,
+                quota.monthlyLimit,
+                quota.dailyUsed,
+                quota.dailyLimit
+            )
+        } else {
+            activity.getString(
+                R.string.free_quota_status,
+                quota.dailyUsed,
+                quota.dailyLimit
+            )
         }
+        val statusBox = TextView(activity).apply {
+            text = if (isPro) {
+                "${activity.getString(R.string.pro_status_active)}\n$usageText"
+            } else {
+                usageText
+            }
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+            setTypeface(null, Typeface.BOLD)
+            setTextColor(Color.parseColor(if (isPro) "#047857" else "#1E40AF"))
+            gravity = Gravity.CENTER
+            setPadding(dp(12), dp(10), dp(12), dp(10))
+            background = GradientDrawable().apply {
+                setColor(Color.parseColor(if (isPro) "#ECFDF5" else "#EFF6FF"))
+                setStroke(dp(1), Color.parseColor(if (isPro) "#10B981" else "#93C5FD"))
+                cornerRadius = dp(12).toFloat()
+            }
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { bottomMargin = dp(12) }
+        }
+        root.addView(statusBox)
 
-        // Card 1: Tier 2 - Lifetime Ad-Free (₩9,900 one-time)
-        val lifetimeCard = createPlanCard(
+        // Card 1: Monthly PRO (₩4,900 / month)
+        val monthlyCard = createPlanCard(
             activity = activity,
-            title = activity.getString(R.string.plan_lifetime_title),
-            badge = activity.getString(R.string.plan_lifetime_badge),
+            title = activity.getString(R.string.plan_pro_monthly_title),
+            badge = activity.getString(R.string.plan_pro_monthly_badge),
             badgeColor = "#0F766E",
-            price = InterpreterBillingManager.getLifetimePriceLabel(activity),
-            desc = activity.getString(R.string.plan_lifetime_desc),
+            price = InterpreterBillingManager.getMonthlyPriceLabel(activity),
+            desc = activity.getString(R.string.plan_pro_desc),
             highlighted = false,
             dp = ::dp
         )
-        root.addView(lifetimeCard)
+        root.addView(monthlyCard)
 
-        // Card 2: Tier 3 - Premium AI Online (₩9,900/mo)
-        val aiCard = createPlanCard(
+        // Card 2: Yearly PRO (₩29,000 / year — ~50% OFF BEST)
+        val yearlyCard = createPlanCard(
             activity = activity,
-            title = activity.getString(R.string.plan_ai_title),
-            badge = activity.getString(R.string.plan_ai_badge),
+            title = activity.getString(R.string.plan_pro_yearly_title),
+            badge = activity.getString(R.string.plan_pro_yearly_badge),
             badgeColor = "#2563EB",
-            price = InterpreterBillingManager.getAiMonthlyPriceLabel(activity),
-            desc = activity.getString(R.string.plan_ai_desc),
+            price = InterpreterBillingManager.getYearlyPriceLabel(activity),
+            desc = activity.getString(R.string.plan_pro_yearly_desc),
             highlighted = true,
             dp = ::dp
         )
-        root.addView(aiCard)
+        root.addView(yearlyCard)
 
         val dialog = MaterialAlertDialogBuilder(activity)
             .setTitle(activity.getString(R.string.pro_dialog_title))
             .setView(scroll)
             .setNeutralButton(activity.getString(R.string.btn_restore_purchases)) { _, _ ->
                 InterpreterBillingManager.refreshPurchases { updated ->
-                    val msg = if (updated.isAdFree) {
+                    val msg = if (updated.isPro) {
                         activity.getString(R.string.restore_success)
                     } else {
                         activity.getString(R.string.restore_empty)
@@ -111,22 +126,22 @@ object ProPlanDialog {
             .setPositiveButton(activity.getString(R.string.btn_close), null)
             .create()
 
-        lifetimeCard.setOnClickListener {
-            if (ent.lifetimeAdFree) {
-                Toast.makeText(activity, R.string.pro_status_lifetime_active, Toast.LENGTH_SHORT).show()
+        monthlyCard.setOnClickListener {
+            if (isPro) {
+                Toast.makeText(activity, R.string.pro_status_active, Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
-            InterpreterBillingManager.launchLifetimePurchase(activity) { msg ->
+            InterpreterBillingManager.launchSubscription(activity, yearly = false) { msg ->
                 Toast.makeText(activity, msg, Toast.LENGTH_SHORT).show()
             }
         }
 
-        aiCard.setOnClickListener {
-            if (ent.aiPro) {
-                Toast.makeText(activity, R.string.pro_status_ai_active, Toast.LENGTH_SHORT).show()
+        yearlyCard.setOnClickListener {
+            if (isPro) {
+                Toast.makeText(activity, R.string.pro_status_active, Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
-            InterpreterBillingManager.launchAiProSubscription(activity) { msg ->
+            InterpreterBillingManager.launchSubscription(activity, yearly = true) { msg ->
                 Toast.makeText(activity, msg, Toast.LENGTH_SHORT).show()
             }
         }

@@ -1,74 +1,118 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Allpick 同時通訳</string>
+    <string name="app_name">Allpick AI 同時通訳</string>
     <string name="btn_pro">PRO</string>
-    <string name="btn_pro_lifetime_active">広告なし ✓</string>
-    <string name="btn_pro_ai_active">AI PRO ✓</string>
+    <string name="btn_pro_active">PRO ✓</string>
 
-    <string name="cd_ui_language">アプリの表示言語</string>
-    <string name="cd_face_to_face">対面180度分割モード</string>
+    <string name="cd_phrasebook">オフライン緊急フレーズ50選</string>
+    <string name="cd_ui_language">表示言語を変更</string>
+    <string name="cd_face_to_face">対面180°分割モード</string>
     <string name="cd_share_all">会話全体を共有</string>
     <string name="cd_swap_languages">言語を入れ替え</string>
-    <string name="cd_clear_chat">会話をクリア</string>
+    <string name="cd_clear_chat">会話履歴を消去</string>
+    <string name="cd_keyboard_input">キーボード入力通訳</string>
     <string name="cd_replay">音声を再生</string>
+    <string name="cd_replay_slow">ゆっくり再生 (0.7倍速)</string>
+    <string name="cd_fullscreen_card">全画面で大きく表示</string>
     <string name="cd_share_single">この翻訳を共有</string>
-    <string name="pick_ui_language">アプリ表示言語を選択</string>
+    <string name="pick_ui_language">アプリ表示言語</string>
 
-    <string name="empty_title">言語ボタンを押して話してください</string>
-    <string name="empty_subtitle">話し終えると即座に翻訳・音声再生されます。\nピンポンをONにすると自動で交互に聞き取ります。</string>
+    <string name="empty_title">言語ボタンをタップして話してください</string>
+    <string name="empty_subtitle">20言語対応の超高速オンラインAI音声通訳。\nピンポンをONにすると自動で交互に聞き取ります。</string>
     <string name="face_prompt_tap">タップして%1$sで話す</string>
 
-    <string name="mode_offline">無料オフライン</string>
-    <string name="mode_ai_online">✨ AI自動判定</string>
+    <string name="tone_polite">🎭 丁寧</string>
+    <string name="tone_casual">🎭 親しみ</string>
+    <string name="tone_business">🎭 ビジネス</string>
+    <string name="pron_toggle_on">🔤 発音 ON</string>
+    <string name="pron_toggle_off">🔤 発音 OFF</string>
+    <string name="pron_toggle_pro">🔤 発音 PRO</string>
+    <string name="pronunciation_pro_only">外国語の読み方ガイドはPRO限定機能です。</string>
     <string name="label_ping_pong">ピンポン</string>
 
     <string name="btn_speak_lang">%1$s %2$s</string>
     <string name="btn_listening_stop">⏹ 聞き取り中… タップで停止</string>
-    <string name="btn_speak_ai_auto">✨ AI自動通訳 (%1$s ↔ %2$s)</string>
+    <string name="btn_speak_normal">再生</string>
+    <string name="btn_speak_slow">0.7倍速</string>
+    <string name="btn_retry_translate">🔄 再翻訳</string>
 
-    <string name="pick_lang_a">言語1を選択</string>
-    <string name="pick_lang_b">言語2を選択</string>
+    <string name="pick_lang_a">言語 1 を選択</string>
+    <string name="pick_lang_b">言語 2 を選択</string>
     <string name="btn_close">閉じる</string>
 
-    <string name="status_downloading_pack">オフライン言語パックをダウンロード中（初回のみ）…</string>
+    <string name="banner_quota_free">オンラインAI · 本日 %1$d/%2$d回 · 最大%3$d文字</string>
+    <string name="banner_quota_pro">PRO AI · 今月 %1$d/%2$d回 · 広告なし</string>
+    <string name="status_translating_ai">✨ AI翻訳中…</string>
     <string name="live_listening_prompt">%1$s %2$sを聞き取り中…</string>
+    <string name="toast_text_clamped">高速翻訳のため最大%1$d文字まで翻訳されます。</string>
+
+    <string name="keyboard_dialog_title">テキスト入力で翻訳</string>
+    <string name="keyboard_input_hint">最大%1$d文字まで入力…</string>
+    <string name="btn_translate_now">翻訳する</string>
+    <string name="edit_bubble_title">原文を編集して再翻訳</string>
+    <string name="btn_retranslate">再翻訳</string>
+
+    <string name="offline_blocked_title">インターネット接続が必要です</string>
+    <string name="offline_blocked_message">Allpick AI 同時通訳は正確なAI翻訳のためオンライン接続が必要です。\n\n圏外の場合は内蔵の「オフライン緊急フレーズ50選」をご利用ください！</string>
+    <string name="btn_open_phrasebook">✈️ 緊急フレーズ50選</string>
+
+    <string name="ad_blocked_title">広告を読み込めません</string>
+    <string name="ad_blocked_message">ネット接続または広告ブロッカー/プライベートDNSを確認して再試行してください。\n\nまたはPRO(月額₩4,900)で広告を完全非表示にできます！</string>
+    <string name="btn_retry_ad">広告を再試行</string>
+    <string name="btn_pro_upgrade">PROを見る</string>
+    <string name="ad_reloading_toast">広告を再読み込み中です。少し待って再度お試しください。</string>
+
+    <string name="quota_free_title">本日の無料上限に達しました</string>
+    <string name="quota_free_message">本日の無料AI翻訳(%1$d回)を使い切りました。\nPRO(月額₩4,900)で月1,500回・150文字・広告なし・発音ガイドが使えます！</string>
+    <string name="quota_pro_title">安全利用上限に達しました</string>
+    <string name="quota_pro_daily_message">本日のPRO上限(%1$d回)に達しました。明日リセットされます。</string>
+    <string name="quota_pro_monthly_message">今月のPRO上限(%1$d回)に達しました。来月1日にリセットされます。</string>
+
+    <string name="phrasebook_title">✈️ オフライン緊急フレーズ (50選)</string>
+    <string name="phrasebook_subtitle">100%オフライン対応 · %1$s → %2$s (タップで再生)</string>
+    <string name="cat_basic">基本/買物</string>
+    <string name="cat_airport">空港</string>
+    <string name="cat_taxi">タクシー</string>
+    <string name="cat_food">食事</string>
+    <string name="cat_hotel">ホテル</string>
+    <string name="cat_emergency">病院/緊急</string>
 
     <string name="share_empty_toast">共有する会話がまだありません。</string>
     <string name="share_chooser_title">翻訳を共有</string>
     <string name="share_failed">共有メニューを開けませんでした。</string>
-    <string name="chat_cleared">会話履歴を削除しました。</string>
-    <string name="ai_online_proxy_pending">AIオンラインサーバーを準備中です。オフラインモードで実行します。</string>
+    <string name="chat_cleared">会話履歴を消去しました。</string>
 
     <string name="err_speech_unavailable">この端末では音声認識を利用できません。</string>
-    <string name="err_no_speech">音声が検出されませんでした。もう一度お話しください。</string>
+    <string name="err_no_speech">音声が認識されませんでした。もう一度お話しください。</string>
     <string name="err_audio_mic">マイクの音声エラーが発生しました。</string>
-    <string name="err_mic_permission">音声通訳にはマイクの権限が必要です。</string>
-    <string name="err_network_speech">通信環境を確認するかオフライン音声パックをインストールしてください。</string>
+    <string name="err_mic_permission">音声通訳にはマイク権限が必要です。</string>
+    <string name="err_network_flaky">通信が不安定です。接続後に「再翻訳」を押してください。</string>
+    <string name="err_rate_limited">リクエストが集中しています。数秒後に再試行してください。</string>
     <string name="err_speech_generic">音声認識に失敗しました。もう一度お試しください。</string>
-    <string name="err_translate_failed">翻訳に失敗しました。もう一度お試しください。</string>
-    <string name="err_model_download_failed">言語パックのダウンロードに失敗しました。通信を確認してください。</string>
+    <string name="err_translate_failed">翻訳に失敗しました。「再翻訳」を押してください。</string>
 
-    <string name="pro_dialog_title">Allpick 同時通訳 PRO</string>
-    <string name="pro_dialog_subtitle">広告を永久に非表示にするか、自動言語判定AIをご利用いただけます。</string>
-    <string name="pro_status_lifetime_active">✅ 永久広告なしが有効です</string>
-    <string name="pro_status_ai_active">✅ プレミアムAIオンラインが有効です</string>
+    <string name="pro_dialog_title">Allpick AI 同時通訳 PRO</string>
+    <string name="pro_dialog_subtitle">広告完全削除・月1,500回・最大150文字・発音ガイドを解放します。</string>
+    <string name="pro_status_active">✅ PRO サブスクリプション有効</string>
+    <string name="free_quota_status">無料プラン · 本日 %1$d / %2$d 回使用</string>
+    <string name="pro_quota_status">今月 %1$d / %2$d 回 · 本日 %3$d / %4$d 回</string>
 
-    <string name="plan_lifetime_title">永久無制限・広告なし</string>
-    <string name="plan_lifetime_badge">買い切り</string>
-    <string name="price_lifetime_default">₩9,900 永久</string>
-    <string name="plan_lifetime_desc">オフライン通訳・ピンポン・対面モードをバナー・全画面広告なしで永久利用できます。</string>
+    <string name="plan_pro_monthly_title">月額 PRO</string>
+    <string name="plan_pro_monthly_badge">いつでも解約</string>
+    <string name="price_pro_monthly_default">₩4,900 / 月</string>
+    <string name="plan_pro_desc">• バナー・全画面広告を完全削除\n• 月間1,500回までAI通訳（1日120回）\n• 最大150文字の長文通訳\n• 外国語の読み方ガイド解放</string>
 
-    <string name="plan_ai_title">プレミアムAIオンライン</string>
-    <string name="plan_ai_badge">おすすめ</string>
-    <string name="price_ai_monthly_default">₩9,900 / 月</string>
-    <string name="plan_ai_desc">ボタン不要の双方向自動言語判定＋自然なAI翻訳＋AI音声＋広告なし（オンライン必須）</string>
+    <string name="plan_pro_yearly_title">年額 PRO</string>
+    <string name="plan_pro_yearly_badge">おすすめ · 50% OFF</string>
+    <string name="price_pro_yearly_default">₩29,000 / 年</string>
+    <string name="plan_pro_yearly_desc">半額で全PRO機能を利用可能。Google Playでいつでも解約できます。</string>
 
     <string name="btn_restore_purchases">購入を復元</string>
-    <string name="restore_success">購入履歴を復元しました！</string>
-    <string name="restore_empty">復元できる購入履歴がありません。</string>
-    <string name="btn_share_app">アプリ共有</string>
-    <string name="share_app_body">韓国語・ロシア語・英語など20言語対応の高速音声通訳 Allpick 同時通訳 https://allpick.org</string>
+    <string name="restore_success">サブスクリプションを復元しました！</string>
+    <string name="restore_empty">復元できる有効な購入が見つかりませんでした。</string>
+    <string name="btn_share_app">アプリを共有</string>
+    <string name="share_app_body">Allpick AI 同時通訳 — 20言語リアルタイムAI音声通訳！https://tools.allpick.org/interpreter/</string>
 
-    <string name="billing_not_ready">Google Playの決済商品を準備中です。しばらくしてからお試しください。</string>
-    <string name="billing_launch_failed">決済画面を開けませんでした。</string>
+    <string name="billing_not_ready">Google Play決済を準備中です。しばらくしてからお試しください。</string>
+    <string name="billing_launch_failed">Google Play決済画面を開けませんでした。</string>
 </resources>

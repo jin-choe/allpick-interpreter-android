@@ -1,74 +1,118 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Allpick इंटरप्रेटर</string>
+    <string name="app_name">Allpick AI अनुवादक</string>
     <string name="btn_pro">PRO</string>
-    <string name="btn_pro_lifetime_active">विज्ञापन-मुक्त ✓</string>
-    <string name="btn_pro_ai_active">AI PRO ✓</string>
+    <string name="btn_pro_active">PRO ✓</string>
 
-    <string name="cd_ui_language">ऐप भाषा बदलें</string>
+    <string name="cd_phrasebook">ऑफ़लाइन आपातकालीन वाक्यांश (50)</string>
+    <string name="cd_ui_language">ऐप भाषा</string>
     <string name="cd_face_to_face">आमने-सामने 180° मोड</string>
-    <string name="cd_share_all">पूरी बातचीत शेयर करें</string>
+    <string name="cd_share_all">पूरी बातचीत साझा करें</string>
     <string name="cd_swap_languages">भाषाएँ बदलें</string>
-    <string name="cd_clear_chat">बातचीत साफ़ करें</string>
-    <string name="cd_replay">फिर से सुनें</string>
-    <string name="cd_share_single">यह अनुवाद शेयर करें</string>
-    <string name="pick_ui_language">ऐप की भाषा चुनें</string>
+    <string name="cd_clear_chat">इतिहास साफ़ करें</string>
+    <string name="cd_keyboard_input">टाइप करके अनुवाद करें</string>
+    <string name="cd_replay">आवाज़ फिर सुनें</string>
+    <string name="cd_replay_slow">धीरे सुनें (0.7x)</string>
+    <string name="cd_fullscreen_card">बड़े अक्षरों में दिखाएँ</string>
+    <string name="cd_share_single">यह अनुवाद साझा करें</string>
+    <string name="pick_ui_language">ऐप की भाषा</string>
 
     <string name="empty_title">भाषा बटन दबाएँ और बोलें</string>
-    <string name="empty_subtitle">तुरंत ऑफ़लाइन अनुवाद और वॉइस आउटपुट।\nऑटो बारी के लिए पिंग-पॉन्ग चालू करें।</string>
+    <string name="empty_subtitle">20 भाषाओं में तेज़ ऑनलाइन AI वॉइस अनुवाद।\nऑटो बारी के लिए पिंग-पोंग चालू करें।</string>
     <string name="face_prompt_tap">%1$s बोलने के लिए टैप करें</string>
 
-    <string name="mode_offline">मुफ़्त ऑफ़लाइन</string>
-    <string name="mode_ai_online">✨ AI ऑटो</string>
-    <string name="label_ping_pong">पिंग-पॉन्ग</string>
+    <string name="tone_polite">🎭 विनम्र</string>
+    <string name="tone_casual">🎭 मित्रवत</string>
+    <string name="tone_business">🎭 औपचारिक</string>
+    <string name="pron_toggle_on">🔤 उच्चारण ON</string>
+    <string name="pron_toggle_off">🔤 उच्चारण OFF</string>
+    <string name="pron_toggle_pro">🔤 उच्चारण PRO</string>
+    <string name="pronunciation_pro_only">उच्चारण गाइड केवल PRO सदस्यों के लिए है।</string>
+    <string name="label_ping_pong">पिंग-पोंग</string>
 
     <string name="btn_speak_lang">%1$s %2$s</string>
-    <string name="btn_listening_stop">⏹ सुन रहे हैं… रोकने को टैप करें</string>
-    <string name="btn_speak_ai_auto">✨ ऑटो अनुवाद (%1$s ↔ %2$s)</string>
+    <string name="btn_listening_stop">⏹ सुन रहे हैं… रोकने के लिए टैप करें</string>
+    <string name="btn_speak_normal">सुनें</string>
+    <string name="btn_speak_slow">0.7x धीमा</string>
+    <string name="btn_retry_translate">🔄 फिर अनुवाद करें</string>
 
-    <string name="pick_lang_a">भाषा 1 चुनें</string>
-    <string name="pick_lang_b">भाषा 2 चुनें</string>
+    <string name="pick_lang_a">भाषा A चुनें</string>
+    <string name="pick_lang_b">भाषा B चुनें</string>
     <string name="btn_close">बंद करें</string>
 
-    <string name="status_downloading_pack">ऑफ़लाइन भाषा पैक डाउनलोड हो रहा है (एक बार)…</string>
+    <string name="banner_quota_free">ऑनलाइन AI · आज %1$d/%2$d · अधिकतम %3$d अक्षर</string>
+    <string name="banner_quota_pro">PRO AI · माह %1$d/%2$d · विज्ञापन मुक्त</string>
+    <string name="status_translating_ai">✨ AI अनुवाद हो रहा है…</string>
     <string name="live_listening_prompt">%1$s %2$s सुन रहे हैं…</string>
+    <string name="toast_text_clamped">तेज़ अनुवाद के लिए %1$d अक्षरों तक सीमित किया गया।</string>
 
-    <string name="share_empty_toast">शेयर करने के लिए अभी कोई बातचीत नहीं है।</string>
-    <string name="share_chooser_title">अनुवाद शेयर करें</string>
-    <string name="share_failed">शेयर मेनू नहीं खुल सका।</string>
-    <string name="chat_cleared">बातचीत साफ़ हो गई।</string>
-    <string name="ai_online_proxy_pending">AI ऑनलाइन सर्वर तैयार हो रहा है—अभी ऑफ़लाइन मोड चल रहा है।</string>
+    <string name="keyboard_dialog_title">टाइप करके अनुवाद करें</string>
+    <string name="keyboard_input_hint">अधिकतम %1$d अक्षर लिखें…</string>
+    <string name="btn_translate_now">अनुवाद करें</string>
+    <string name="edit_bubble_title">संपादित कर पुनः अनुवाद करें</string>
+    <string name="btn_retranslate">पुनः अनुवाद</string>
+
+    <string name="offline_blocked_title">इंटरनेट आवश्यक है</string>
+    <string name="offline_blocked_message">सटीक AI अनुवाद के लिए इंटरनेट कनेक्शन आवश्यक है।\n\nनेटवर्क न होने पर 50 ऑफ़लाइन आपातकालीन वाक्यांश उपयोग करें!</string>
+    <string name="btn_open_phrasebook">✈️ आपातकालीन वाक्यांश</string>
+
+    <string name="ad_blocked_title">विज्ञापन लोड नहीं हो सका</string>
+    <string name="ad_blocked_message">कृपया इंटरनेट या एड-ब्लॉकर / प्राइवेट DNS जाँचकर पुनः प्रयास करें।\n\nया विज्ञापन-मुक्त PRO (₩4,900/माह) चुनें!</string>
+    <string name="btn_retry_ad">पुनः प्रयास</string>
+    <string name="btn_pro_upgrade">PRO देखें</string>
+    <string name="ad_reloading_toast">विज्ञापन लोड हो रहा है… कृपया क्षण बाद फिर दबाएँ।</string>
+
+    <string name="quota_free_title">दैनिक मुफ़्त सीमा समाप्त</string>
+    <string name="quota_free_message">आज के %1$d मुफ़्त अनुवाद पूरे हो गए।\nPRO (₩4,900/माह) लें: 1,500/माह, 150 अक्षर, बिना विज्ञापन व उच्चारण गाइड!</string>
+    <string name="quota_pro_title">उपयोग सीमा समाप्त</string>
+    <string name="quota_pro_daily_message">दैनिक PRO सीमा (%1$d) पूरी हुई। कल रीसेट होगा।</string>
+    <string name="quota_pro_monthly_message">मासिक PRO सीमा (%1$d) पूरी हुई। अगले माह 1 तारीख को रीसेट होगा।</string>
+
+    <string name="phrasebook_title">✈️ ऑफ़लाइन आपातकालीन वाक्यांश (50)</string>
+    <string name="phrasebook_subtitle">100% ऑफ़लाइन · %1$s → %2$s</string>
+    <string name="cat_basic">बुनियादी</string>
+    <string name="cat_airport">एयरपोर्ट</string>
+    <string name="cat_taxi">टैक्सी</string>
+    <string name="cat_food">भोजन</string>
+    <string name="cat_hotel">होटल</string>
+    <string name="cat_emergency">आपातकाल</string>
+
+    <string name="share_empty_toast">साझा करने के लिए कोई बातचीत नहीं है।</string>
+    <string name="share_chooser_title">अनुवाद साझा करें</string>
+    <string name="share_failed">साझा मेनू नहीं खुल सका।</string>
+    <string name="chat_cleared">इतिहास साफ़ किया गया।</string>
 
     <string name="err_speech_unavailable">इस डिवाइस पर वॉइस पहचान उपलब्ध नहीं है।</string>
-    <string name="err_no_speech">कोई आवाज़ नहीं मिली। कृपया फिर से बोलें।</string>
-    <string name="err_audio_mic">माइक्रोफ़ोन ऑडियो त्रुटि।</string>
+    <string name="err_no_speech">आवाज़ नहीं सुनी गई। कृपया स्पष्ट बोलें।</string>
+    <string name="err_audio_mic">माइक्रोफ़ोन त्रुटि हुई।</string>
     <string name="err_mic_permission">वॉइस अनुवाद के लिए माइक्रोफ़ोन अनुमति आवश्यक है।</string>
-    <string name="err_network_speech">नेटवर्क जाँचें या ऑफ़लाइन वॉइस पैक इंस्टॉल करें।</string>
-    <string name="err_speech_generic">वॉइस पहचान विफल रही। पुनः प्रयास करें।</string>
-    <string name="err_translate_failed">अनुवाद विफल रहा। पुनः प्रयास करें।</string>
-    <string name="err_model_download_failed">भाषा पैक डाउनलोड नहीं हो सका। इंटरनेट जाँचें।</string>
+    <string name="err_network_flaky">अस्थिर नेटवर्क। सिग्नल आने पर पुनः प्रयास करें।</string>
+    <string name="err_rate_limited">बहुत तेज़ अनुरोध। कुछ सेकंड प्रतीक्षा करें।</string>
+    <string name="err_speech_generic">वॉइस पहचान विफल। पुनः प्रयास करें।</string>
+    <string name="err_translate_failed">अनुवाद विफल। पुनः प्रयास बटन दबाएँ।</string>
 
-    <string name="pro_dialog_title">Allpick इंटरप्रेटर PRO</string>
-    <string name="pro_dialog_subtitle">हमेशा के लिए विज्ञापन हटाएँ या ऑटो AI ऑनलाइन अनुवाद चुनें।</string>
-    <string name="pro_status_lifetime_active">✅ लाइफटाइम विज्ञापन-मुक्त सक्रिय है</string>
-    <string name="pro_status_ai_active">✅ प्रीमियम AI ऑनलाइन सक्रिय है</string>
+    <string name="pro_dialog_title">Allpick AI अनुवादक PRO</string>
+    <string name="pro_dialog_subtitle">बिना विज्ञापन, 1,500 अनुवाद/माह, 150 अक्षर व उच्चारण गाइड अनलॉक करें।</string>
+    <string name="pro_status_active">✅ PRO सदस्यता सक्रिय</string>
+    <string name="free_quota_status">मुफ़्त प्लान · आज %1$d / %2$d</string>
+    <string name="pro_quota_status">माह %1$d / %2$d · आज %3$d / %4$d</string>
 
-    <string name="plan_lifetime_title">लाइफटाइम विज्ञापन-मुक्त</string>
-    <string name="plan_lifetime_badge">एक बार</string>
-    <string name="price_lifetime_default">₩9,900 लाइफटाइम</string>
-    <string name="plan_lifetime_desc">बिना किसी बैनर या फ़ुल-स्क्रीन विज्ञापन के असीमित ऑफ़लाइन वॉइस अनुवाद।</string>
+    <string name="plan_pro_monthly_title">मासिक PRO</string>
+    <string name="plan_pro_monthly_badge">लचीला</string>
+    <string name="price_pro_monthly_default">₩4,900 / माह</string>
+    <string name="plan_pro_desc">• सभी विज्ञापन 100% हटेंगे\n• माह में 1,500 AI अनुवाद (120/दिन)\n• 150 अक्षरों तक लंबे वाक्य\n• उच्चारण गाइड अनलॉक</string>
 
-    <string name="plan_ai_title">प्रीमियम AI ऑनलाइन</string>
-    <string name="plan_ai_badge">बेस्ट · ऑटो</string>
-    <string name="price_ai_monthly_default">₩9,900 / माह</string>
-    <string name="plan_ai_desc">बिना बटन ऑटो भाषा पहचान + स्वाभाविक AI अनुवाद + AI आवाज़ + कोई विज्ञापन नहीं (ऑनलाइन आवश्यक)</string>
+    <string name="plan_pro_yearly_title">वार्षिक PRO</string>
+    <string name="plan_pro_yearly_badge">बेस्ट · 50% छूट</string>
+    <string name="price_pro_yearly_default">₩29,000 / वर्ष</string>
+    <string name="plan_pro_yearly_desc">आधी कीमत में सभी PRO सुविधाएँ। Google Play से कभी भी रद्द करें।</string>
 
-    <string name="btn_restore_purchases">खरीदारी बहाल करें</string>
-    <string name="restore_success">आपकी खरीदारी सफलतापूर्वक बहाल हो गई!</string>
-    <string name="restore_empty">बहाल करने के लिए कोई सक्रिय खरीदारी नहीं मिली।</string>
-    <string name="btn_share_app">ऐप शेयर करें</string>
-    <string name="share_app_body">कोरियाई, रूसी, अंग्रेज़ी और 20 भाषाओं के लिए तेज़ दो-तरफ़ा वॉइस अनुवादक Allpick Interpreter https://allpick.org</string>
+    <string name="btn_restore_purchases">पुनर्स्थापित</string>
+    <string name="restore_success">सदस्यता पुनर्स्थापित हो गई!</string>
+    <string name="restore_empty">कोई सक्रिय सदस्यता नहीं मिली।</string>
+    <string name="btn_share_app">ऐप साझा करें</string>
+    <string name="share_app_body">Allpick AI अनुवादक — 20 भाषाओं में तेज़ AI वॉइस अनुवाद! https://tools.allpick.org/interpreter/</string>
 
-    <string name="billing_not_ready">Google Play उत्पाद तैयार हो रहे हैं। कृपया थोड़ी देर बाद प्रयास करें।</string>
-    <string name="billing_launch_failed">भुगतान स्क्रीन नहीं खुल सकी।</string>
+    <string name="billing_not_ready">Google Play भुगतान तैयार हो रहा है। थोड़ी देर बाद प्रयास करें।</string>
+    <string name="billing_launch_failed">Google Play चेकआउट नहीं खुल सका।</string>
 </resources>

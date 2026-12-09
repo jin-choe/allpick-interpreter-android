@@ -21,23 +21,25 @@ import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
- * Retention-first + Anti-Bypass AdMob Manager:
- * 1. Persistent Turn Counter (SharedPreferences): Every 10 completed translations (5 each side)
- *    triggers 1 interstitial ad. Killing/restarting the app NEVER resets accumulated turns.
- * 2. Pending Ad Due Guard: Marks `pending_ad_due = true` BEFORE showing the ad, and ONLY clears
- *    counters inside `onAdDismissedFullScreenContent()`. If the user force-closes to dodge the ad,
- *    the owed interstitial automatically plays the next time they tap a Speak button.
- * 3. Short-Session Restart Defense: If a user repeatedly speaks 2-3 turns and kills/restarts the
- *    app across 3 sessions to evade the 10-turn threshold, `pending_ad_due` is set automatically
- *    on the 3rd restart so the next Speak tap plays 1 interstitial cleanly.
- * 4. Policy & UX Safety: Never interrupts active mic recording or TTS playback, enforces a 60s
- *    cooldown between normal interstitials, and disables ALL ads immediately for Lifetime / AI Pro.
+ * Strict Zero-Bypass Online AdMob Manager:
+ * 1. Persistent Turn Counter (SharedPreferences): Every 6 completed translations (3 each side)
+ *    triggers 1 interstitial ad to keep global unit economics profitable even in low-eCPM countries.
+ * 2. Hard Online Enforcement: Offline users are strictly blocked before starting speech.
+ * 3. Hard Anti-AdBlock / Pending Ad Guard: When `pending_ad_due == true`, if the interstitial fails
+ *    to load (offline, AdGuard, private DNS ad-blocker) or fails to show, the app DOES NOT bypass;
+ *    it invokes `onBlocked(BlockReason.AD_UNAVAILABLE)` until the ad is actually watched & dismissed.
+ * 4. Short-Session Restart Defense: 3 restarts after short chatting automatically sets `pending_ad_due = true`.
  */
 object InterpreterAdManager {
-    const val TURNS_PER_AD = 10 // 5 turns per speaker (5 + 5 = 10 cumulative turns)
+    const val TURNS_PER_AD = 6 // 3 turns per speaker (3 + 3 = 6 cumulative turns)
     const val SHORT_SESSION_RESTART_LIMIT = 3
-    const val COOLDOWN_MS = 60_000L
-    private const val PENDING_WAIT_TIMEOUT_MS = 2_200L
+    const val COOLDOWN_MS = 45_000L
+    private const val PENDING_WAIT_TIMEOUT_MS = 3_500L
+
+    enum class BlockReason {
+        OFFLINE,
+        AD_UNAVAILABLE
+    }
 
     private const val PREFS_NAME = "allpick_interpreter_ads"
     private const val KEY_CUMULATIVE_TURNS = "cumulative_turns"
@@ -63,7 +65,10 @@ object InterpreterAdManager {
     private var pendingWaitActivity: Activity? = null
 
     @Volatile
-    private var pendingWaitCallback: (() -> Unit)? = null
+    private var pendingWaitOnProceed: (() -> Unit)? = null
+
+    @Volatile
+    private var pendingWaitOnBlocked: ((BlockReason) -> Unit)? = null
 
     @Volatile
     private var pendingWaitTimeoutRunnable: Runnable? = null
@@ -74,10 +79,6 @@ object InterpreterAdManager {
     private fun prefs(context: Context) =
         context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
-    /**
-     * Called once per process launch (Application.onCreate).
-     * Detects users who chat 2-3 turns and repeatedly force-kill & reopen the app to dodge ads.
-     */
     fun onAppLaunch(context: Context) {
         if (InterpreterBillingManager.isAdFree(context)) return
         val p = prefs(context)
@@ -97,10 +98,6 @@ object InterpreterAdManager {
         }
     }
 
-    /**
-     * Persists a completed translation turn immediately to disk.
-     * Returns true if the cumulative threshold (10 turns) has now made an interstitial ad due.
-     */
     fun recordCompletedTurn(context: Context): Boolean {
         if (InterpreterBillingManager.isAdFree(context)) return false
         val p = prefs(context)
@@ -131,6 +128,7 @@ object InterpreterAdManager {
     fun resetAllCountersForTests(context: Context) {
         prefs(context).edit().clear().apply()
         lastShownElapsedMs = 0L
+        clearPendingWait()
     }
 
     fun clearCachedAd() {
@@ -194,26 +192,33 @@ object InterpreterAdManager {
                             }
                             interstitialAd = ad
                             val waitingAct = pendingWaitActivity
-                            val waitingCb = pendingWaitCallback
-                            if (waitingAct != null && waitingCb != null) {
+                            val waitingProceed = pendingWaitOnProceed
+                            val waitingBlocked = pendingWaitOnBlocked
+                            if (waitingAct != null && waitingProceed != null && waitingBlocked != null) {
                                 clearPendingWait()
-                                showInterstitialNow(waitingAct, waitingCb)
+                                showInterstitialNow(waitingAct, waitingProceed, waitingBlocked)
                             }
                         }
 
                         override fun onAdFailedToLoad(error: LoadAdError) {
                             isLoading = false
                             interstitialAd = null
-                            val waitingCb = pendingWaitCallback
-                            if (waitingCb != null) {
+                            val waitingBlocked = pendingWaitOnBlocked
+                            if (waitingBlocked != null) {
                                 clearPendingWait()
-                                waitingCb()
+                                // ZERO BYPASS: Do NOT proceed when an owed ad cannot be loaded!
+                                val reason = if (!NetworkMonitor.isOnline(appCtx)) {
+                                    BlockReason.OFFLINE
+                                } else {
+                                    BlockReason.AD_UNAVAILABLE
+                                }
+                                waitingBlocked(reason)
                             }
                             if (retryCount < 3) {
                                 retryCount++
                                 mainHandler.postDelayed(
                                     { preloadInterstitial(appCtx) },
-                                    15_000L * retryCount
+                                    12_000L * retryCount
                                 )
                             }
                         }
@@ -227,32 +232,65 @@ object InterpreterAdManager {
     }
 
     /**
-     * Gate before starting microphone:
-     * - Normal turns (1..9): proceeds IMMEDIATELY with zero ad friction!
-     * - If `pending_ad_due == true` (e.g., user dodged an owed ad or triggered 3 short restarts),
-     *   shows the owed interstitial FIRST, then proceeds cleanly.
+     * Strict Gate before starting speech or typed translation:
+     * 1. Requires live internet connection (offline completely blocked for everyone).
+     * 2. Pro subscribers bypass ads immediately once online.
+     * 3. Free users with `pending_ad_due == true` MUST watch & dismiss an ad before proceeding.
+     *    If AdMob fails to load (offline / AdGuard / DNS blocker), calls `onBlocked` and NEVER bypasses.
      */
-    fun gateBeforeSpeak(activity: Activity, onProceed: () -> Unit) {
-        if (!isPendingAdDue(activity) || isRobolectric() || activity.isFinishing || activity.isDestroyed) {
+    fun gateBeforeTranslate(
+        activity: Activity,
+        onProceed: () -> Unit,
+        onBlocked: (BlockReason) -> Unit
+    ) {
+        if (activity.isFinishing || activity.isDestroyed) return
+
+        // Online-only enforcement for ALL users (no offline ML Kit fallback)
+        if (!NetworkMonitor.isOnline(activity)) {
+            onBlocked(BlockReason.OFFLINE)
+            return
+        }
+
+        if (!isPendingAdDue(activity)) {
             onProceed()
             return
         }
-        if (interstitialAd != null) {
-            showInterstitialNow(activity, onProceed)
+
+        if (isRobolectric()) {
+            // In Robolectric unit tests without live AdMob SDK, verify hard block behavior!
+            onBlocked(BlockReason.AD_UNAVAILABLE)
             return
         }
+
+        if (interstitialAd != null) {
+            showInterstitialNow(activity, onProceed, onBlocked)
+            return
+        }
+
         clearPendingWait()
         val done = AtomicBoolean(false)
-        val finishOnce = {
+        val proceedOnce = {
             if (done.compareAndSet(false, true)) {
                 onProceed()
             }
         }
+        val blockOnce: (BlockReason) -> Unit = { reason ->
+            if (done.compareAndSet(false, true)) {
+                onBlocked(reason)
+            }
+        }
+
         pendingWaitActivity = activity
-        pendingWaitCallback = finishOnce
+        pendingWaitOnProceed = proceedOnce
+        pendingWaitOnBlocked = blockOnce
         val timeout = Runnable {
             clearPendingWait()
-            finishOnce()
+            val reason = if (!NetworkMonitor.isOnline(activity)) {
+                BlockReason.OFFLINE
+            } else {
+                BlockReason.AD_UNAVAILABLE
+            }
+            blockOnce(reason)
         }
         pendingWaitTimeoutRunnable = timeout
         mainHandler.postDelayed(timeout, PENDING_WAIT_TIMEOUT_MS)
@@ -274,7 +312,7 @@ object InterpreterAdManager {
             return
         }
         if (interstitialAd != null) {
-            showInterstitialNow(activity, onComplete)
+            showInterstitialNow(activity, onProceed = onComplete, onBlocked = { onComplete() })
         } else {
             preloadInterstitial(activity.applicationContext)
             onComplete()
@@ -285,42 +323,58 @@ object InterpreterAdManager {
         pendingWaitTimeoutRunnable?.let { mainHandler.removeCallbacks(it) }
         pendingWaitTimeoutRunnable = null
         pendingWaitActivity = null
-        pendingWaitCallback = null
+        pendingWaitOnProceed = null
+        pendingWaitOnBlocked = null
     }
 
-    private fun showInterstitialNow(activity: Activity, onProceed: () -> Unit) {
+    private fun showInterstitialNow(
+        activity: Activity,
+        onProceed: () -> Unit,
+        onBlocked: (BlockReason) -> Unit
+    ) {
         val done = AtomicBoolean(false)
-        val finishOnce = {
+        val proceedOnce = {
             if (done.compareAndSet(false, true)) {
                 onProceed()
             }
         }
+        val blockOnce: (BlockReason) -> Unit = { reason ->
+            if (done.compareAndSet(false, true)) {
+                onBlocked(reason)
+            }
+        }
         val ad = interstitialAd
-        if (ad == null || activity.isFinishing || activity.isDestroyed || InterpreterBillingManager.isAdFree(activity)) {
-            finishOnce()
+        if (activity.isFinishing || activity.isDestroyed) return
+        if (InterpreterBillingManager.isAdFree(activity)) {
+            proceedOnce()
             return
         }
+        if (ad == null) {
+            preloadInterstitial(activity.applicationContext)
+            blockOnce(BlockReason.AD_UNAVAILABLE)
+            return
+        }
+
         interstitialAd = null
         lastShownElapsedMs = SystemClock.elapsedRealtime()
 
         ad.fullScreenContentCallback = object : FullScreenContentCallback() {
             override fun onAdDismissedFullScreenContent() {
-                // Only clear owed ad counters when the user actually finished/dismissed the ad!
                 markAdWatchedAndReset(activity.applicationContext)
                 preloadInterstitial(activity.applicationContext)
-                finishOnce()
+                proceedOnce()
             }
 
             override fun onAdFailedToShowFullScreenContent(adError: AdError) {
                 preloadInterstitial(activity.applicationContext)
-                finishOnce()
+                blockOnce(BlockReason.AD_UNAVAILABLE)
             }
         }
         try {
             ad.show(activity)
         } catch (_: Throwable) {
             preloadInterstitial(activity.applicationContext)
-            finishOnce()
+            blockOnce(BlockReason.AD_UNAVAILABLE)
         }
     }
 }

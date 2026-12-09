@@ -1,73 +1,117 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Allpick Interpreter</string>
+    <string name="app_name">Allpick AI Interpreter</string>
     <string name="btn_pro">PRO</string>
-    <string name="btn_pro_lifetime_active">Ad-Free ✓</string>
-    <string name="btn_pro_ai_active">AI PRO ✓</string>
+    <string name="btn_pro_active">PRO ✓</string>
 
+    <string name="cd_phrasebook">Offline emergency phrasebook</string>
     <string name="cd_ui_language">App UI language</string>
     <string name="cd_face_to_face">Face-to-face 180° split mode</string>
     <string name="cd_share_all">Share full conversation</string>
     <string name="cd_swap_languages">Swap languages</string>
     <string name="cd_clear_chat">Clear conversation</string>
+    <string name="cd_keyboard_input">Type to translate</string>
     <string name="cd_replay">Play voice again</string>
+    <string name="cd_replay_slow">Play slowly (0.7x)</string>
+    <string name="cd_fullscreen_card">Show giant fullscreen text</string>
     <string name="cd_share_single">Share this translation</string>
     <string name="pick_ui_language">App Display Language</string>
 
     <string name="empty_title">Tap a language button and speak</string>
-    <string name="empty_subtitle">Instant offline translation &amp; voice playback.\nTurn on Ping-Pong for automatic hands-free turns.</string>
+    <string name="empty_subtitle">Ultra-fast online AI voice translation in 20 languages.\nTurn on Ping-Pong for automatic hands-free turns.</string>
     <string name="face_prompt_tap">Tap to speak %1$s</string>
 
-    <string name="mode_offline">Free Offline</string>
-    <string name="mode_ai_online">✨ AI Auto</string>
+    <string name="tone_polite">🎭 Polite</string>
+    <string name="tone_casual">🎭 Casual</string>
+    <string name="tone_business">🎭 Business</string>
+    <string name="pron_toggle_on">🔤 Pron ON</string>
+    <string name="pron_toggle_off">🔤 Pron OFF</string>
+    <string name="pron_toggle_pro">🔤 Pron PRO</string>
+    <string name="pronunciation_pro_only">Phonetic pronunciation guide is a PRO feature.</string>
     <string name="label_ping_pong">Ping-Pong</string>
 
     <string name="btn_speak_lang">%1$s %2$s</string>
     <string name="btn_listening_stop">⏹ Listening… Tap to stop</string>
-    <string name="btn_speak_ai_auto">✨ Auto Interpret (%1$s ↔ %2$s)</string>
+    <string name="btn_speak_normal">Play</string>
+    <string name="btn_speak_slow">0.7x Slow</string>
+    <string name="btn_retry_translate">🔄 Retry translation</string>
 
     <string name="pick_lang_a">Select Language A</string>
     <string name="pick_lang_b">Select Language B</string>
     <string name="btn_close">Close</string>
 
-    <string name="status_downloading_pack">Downloading offline language pack (1-time)…</string>
+    <string name="banner_quota_free">Online AI · Today %1$d/%2$d · Max %3$d chars/turn</string>
+    <string name="banner_quota_pro">PRO AI · Month %1$d/%2$d · No Ads</string>
+    <string name="status_translating_ai">✨ AI Translating…</string>
     <string name="live_listening_prompt">%1$s Listening in %2$s…</string>
+    <string name="toast_text_clamped">Text trimmed to %1$d characters for fast translation.</string>
+
+    <string name="keyboard_dialog_title">Type to Translate</string>
+    <string name="keyboard_input_hint">Enter up to %1$d characters…</string>
+    <string name="btn_translate_now">Translate</string>
+    <string name="edit_bubble_title">Edit &amp; Re-translate</string>
+    <string name="btn_retranslate">Re-translate</string>
+
+    <string name="offline_blocked_title">Internet Connection Required</string>
+    <string name="offline_blocked_message">Allpick AI Interpreter requires an online connection for accurate AI translation.\n\nIf you have no signal right now, open the built-in 50 Offline Emergency Phrases!</string>
+    <string name="btn_open_phrasebook">✈️ Emergency Phrases</string>
+
+    <string name="ad_blocked_title">Ad Could Not Load</string>
+    <string name="ad_blocked_message">Please check your internet connection or disable ad-blocking apps/Private DNS, then tap Retry.\n\nOr subscribe to PRO (₩4,900/mo) for zero ads!</string>
+    <string name="btn_retry_ad">Retry Ad</string>
+    <string name="btn_pro_upgrade">Upgrade to PRO</string>
+    <string name="ad_reloading_toast">Reloading ad… please tap speak again in a moment.</string>
+
+    <string name="quota_free_title">Daily Free Limit Reached</string>
+    <string name="quota_free_message">You have used all %1$d free translations for today.\nUpgrade to PRO (₩4,900/mo) for up to 1,500 translations/month, 150-char sentences, zero ads &amp; phonetic reading!</string>
+    <string name="quota_pro_title">Fair-Use Limit Reached</string>
+    <string name="quota_pro_daily_message">Daily PRO fair-use limit (%1$d turns) reached. Resets automatically tomorrow.</string>
+    <string name="quota_pro_monthly_message">Monthly PRO fair-use limit (%1$d turns) reached. Resets on the 1st of next month.</string>
+
+    <string name="phrasebook_title">✈️ Offline Emergency Phrases (50)</string>
+    <string name="phrasebook_subtitle">Works 100% offline · %1$s → %2$s (Tap to play voice)</string>
+    <string name="cat_basic">Basic</string>
+    <string name="cat_airport">Airport</string>
+    <string name="cat_taxi">Taxi</string>
+    <string name="cat_food">Food</string>
+    <string name="cat_hotel">Hotel</string>
+    <string name="cat_emergency">Emergency</string>
 
     <string name="share_empty_toast">No conversation to share yet.</string>
     <string name="share_chooser_title">Share Translation</string>
     <string name="share_failed">Could not open share menu.</string>
-    <string name="chat_cleared">Conversation cleared.</string>
-    <string name="ai_online_proxy_pending">AI Online server is connecting—running instant offline mode for now.</string>
+    <string name="chat_cleared">Conversation history cleared.</string>
 
     <string name="err_speech_unavailable">Speech recognition is not available on this device.</string>
     <string name="err_no_speech">No speech detected. Please speak clearly.</string>
     <string name="err_audio_mic">Microphone audio error occurred.</string>
     <string name="err_mic_permission">Microphone permission is required for voice interpretation.</string>
-    <string name="err_network_speech">Check your network or install offline speech pack.</string>
+    <string name="err_network_flaky">Unstable network. Tap Retry when signal returns.</string>
+    <string name="err_rate_limited">Too many rapid requests. Please wait a few seconds.</string>
     <string name="err_speech_generic">Speech recognition failed. Please try again.</string>
-    <string name="err_translate_failed">Translation failed. Please try again.</string>
-    <string name="err_model_download_failed">Could not download language pack. Check internet connection.</string>
+    <string name="err_translate_failed">Translation failed. Tap Retry on the bubble.</string>
 
-    <string name="pro_dialog_title">Allpick Interpreter PRO</string>
-    <string name="pro_dialog_subtitle">Remove ads forever or unlock hands-free AI online interpretation.</string>
-    <string name="pro_status_lifetime_active">✅ Lifetime Ad-Free is active</string>
-    <string name="pro_status_ai_active">✅ Premium AI Online PRO is active</string>
+    <string name="pro_dialog_title">Allpick AI Interpreter PRO</string>
+    <string name="pro_dialog_subtitle">Remove all ads, unlock 1,500 AI turns/month, 150-char sentences &amp; phonetic pronunciation guides.</string>
+    <string name="pro_status_active">✅ PRO Subscription Active</string>
+    <string name="free_quota_status">Free Plan · Today %1$d / %2$d turns used</string>
+    <string name="pro_quota_status">Month %1$d / %2$d · Today %3$d / %4$d turns</string>
 
-    <string name="plan_lifetime_title">Lifetime Ad-Free</string>
-    <string name="plan_lifetime_badge">ONE-TIME</string>
-    <string name="price_lifetime_default">₩9,900 Lifetime</string>
-    <string name="plan_lifetime_desc">Unlimited offline voice interpretation with zero banner or interstitial ads forever.</string>
+    <string name="plan_pro_monthly_title">Monthly PRO</string>
+    <string name="plan_pro_monthly_badge">FLEXIBLE</string>
+    <string name="price_pro_monthly_default">₩4,900 / month</string>
+    <string name="plan_pro_desc">• Zero banner or interstitial ads\n• Up to 1,500 AI turns/month (120/day)\n• Longer sentences (up to 150 chars)\n• Phonetic pronunciation guide unlocked</string>
 
-    <string name="plan_ai_title">Premium AI Online</string>
-    <string name="plan_ai_badge">BEST · AUTO</string>
-    <string name="price_ai_monthly_default">₩9,900 / month</string>
-    <string name="plan_ai_desc">No-button dual-language auto detection, natural conversational AI translation, AI voice &amp; zero ads. (Online required)</string>
+    <string name="plan_pro_yearly_title">Yearly PRO</string>
+    <string name="plan_pro_yearly_badge">BEST · 50% OFF</string>
+    <string name="price_pro_yearly_default">₩29,000 / year</string>
+    <string name="plan_pro_yearly_desc">All PRO benefits for half price (~₩2,416/month). Cancel anytime on Google Play.</string>
 
     <string name="btn_restore_purchases">Restore</string>
-    <string name="restore_success">Your purchase has been restored!</string>
-    <string name="restore_empty">No active purchases found to restore.</string>
+    <string name="restore_success">Your subscription has been restored!</string>
+    <string name="restore_empty">No active subscription found to restore.</string>
     <string name="btn_share_app">Share App</string>
-    <string name="share_app_body">Try Allpick Interpreter — fast two-way voice translation for Korean, Russian, English &amp; 20 languages! https://allpick.org</string>
+    <string name="share_app_body">Try Allpick AI Interpreter — natural real-time AI voice translation in 20 languages! https://tools.allpick.org/interpreter/</string>
 
     <string name="billing_not_ready">Google Play billing products are being prepared. Please try again shortly.</string>
     <string name="billing_launch_failed">Could not open Google Play checkout.</string>

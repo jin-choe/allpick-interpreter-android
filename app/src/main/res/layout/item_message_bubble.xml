@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/bubbleRowWrapper"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -28,26 +29,48 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
             <ImageButton
                 android:id="@+id/btnBubbleReplay"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/cd_replay"
-                android:padding="6dp"
+                android:padding="5dp"
                 android:src="@drawable/ic_volume"
+                android:tint="@color/text_secondary" />
+
+            <TextView
+                android:id="@+id/btnBubbleSlow"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_replay_slow"
+                android:gravity="center"
+                android:text="🐢"
+                android:textSize="16sp" />
+
+            <ImageButton
+                android:id="@+id/btnBubbleExpand"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_fullscreen_card"
+                android:padding="5dp"
+                android:src="@drawable/ic_expand"
                 android:tint="@color/text_secondary" />
 
             <ImageButton
                 android:id="@+id/btnBubbleShare"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/cd_share_single"
-                android:padding="6dp"
+                android:padding="5dp"
                 android:src="@drawable/ic_share"
                 android:tint="@color/text_secondary" />
         </LinearLayout>
@@ -57,6 +80,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
+            android:background="?attr/selectableItemBackground"
             android:textColor="@color/text_secondary"
             android:textSize="14sp" />
 
@@ -67,7 +91,34 @@
             android:layout_marginTop="6dp"
             android:lineSpacingMultiplier="1.15"
             android:textColor="@color/text_primary"
-            android:textSize="21sp"
+            android:textSize="20sp"
             android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvBubblePronunciation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:textColor="@color/side_a_primary"
+            android:textSize="13sp"
+            android:textStyle="italic"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBubbleRetry"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minHeight="36dp"
+            android:text="@string/btn_retry_translate"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            app:backgroundTint="@color/side_a_primary"
+            app:cornerRadius="12dp" />
     </LinearLayout>
 </LinearLayout>

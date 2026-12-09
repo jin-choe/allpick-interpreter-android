@@ -1,74 +1,118 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Allpick 同声传译</string>
+    <string name="app_name">Allpick AI 同声传译</string>
     <string name="btn_pro">PRO</string>
-    <string name="btn_pro_lifetime_active">永久免广告 ✓</string>
-    <string name="btn_pro_ai_active">AI PRO ✓</string>
+    <string name="btn_pro_active">PRO ✓</string>
 
-    <string name="cd_ui_language">切换应用界面语言</string>
-    <string name="cd_face_to_face">面对面180度分屏模式</string>
-    <string name="cd_share_all">分享完整对话</string>
+    <string name="cd_phrasebook">离线应急常用语 50句</string>
+    <string name="cd_ui_language">切换界面语言</string>
+    <string name="cd_face_to_face">面对面 180° 分屏模式</string>
+    <string name="cd_share_all">分享全部对话</string>
     <string name="cd_swap_languages">互换语言</string>
-    <string name="cd_clear_chat">清空对话</string>
-    <string name="cd_replay">重播语音</string>
+    <string name="cd_clear_chat">清空对话记录</string>
+    <string name="cd_keyboard_input">键盘输入翻译</string>
+    <string name="cd_replay">重新播放语音</string>
+    <string name="cd_replay_slow">慢速播放 (0.7倍速)</string>
+    <string name="cd_fullscreen_card">全屏超大字体展示</string>
     <string name="cd_share_single">分享此句翻译</string>
-    <string name="pick_ui_language">选择应用界面语言</string>
+    <string name="pick_ui_language">应用界面语言</string>
 
     <string name="empty_title">点击下方语言按钮开始说话</string>
-    <string name="empty_subtitle">说完即刻显示翻译并朗读。\n开启轮流模式可自动交替收音。</string>
+    <string name="empty_subtitle">20种语言超快在线AI语音同声传译。\n开启轮流模式即可自动交替收音。</string>
     <string name="face_prompt_tap">点击说%1$s</string>
 
-    <string name="mode_offline">免费离线</string>
-    <string name="mode_ai_online">✨ AI自动识别</string>
+    <string name="tone_polite">🎭 礼貌</string>
+    <string name="tone_casual">🎭 随和</string>
+    <string name="tone_business">🎭 商务</string>
+    <string name="pron_toggle_on">🔤 发音 开</string>
+    <string name="pron_toggle_off">🔤 发音 关</string>
+    <string name="pron_toggle_pro">🔤 发音 PRO</string>
+    <string name="pronunciation_pro_only">外语注音提示为 PRO 会员专属功能。</string>
     <string name="label_ping_pong">轮流</string>
 
-    <string name="btn_speak_lang">%1$s %2$s</string>
-    <string name="btn_listening_stop">⏹ 正在收音… 点击停止</string>
-    <string name="btn_speak_ai_auto">✨ AI自动同传 (%1$s ↔ %2$s)</string>
+    <string name="btn_speak_lang">%1$s 说%2$s</string>
+    <string name="btn_listening_stop">⏹ 正在聆听… 点击停止</string>
+    <string name="btn_speak_normal">播放</string>
+    <string name="btn_speak_slow">0.7倍慢速</string>
+    <string name="btn_retry_translate">🔄 重新翻译</string>
 
-    <string name="pick_lang_a">选择语言1</string>
-    <string name="pick_lang_b">选择语言2</string>
+    <string name="pick_lang_a">选择语言 1</string>
+    <string name="pick_lang_b">选择语言 2</string>
     <string name="btn_close">关闭</string>
 
-    <string name="status_downloading_pack">正在下载离线语言包（仅首次）…</string>
-    <string name="live_listening_prompt">%1$s 正在聆听%2$s…</string>
+    <string name="banner_quota_free">在线AI · 今日 %1$d/%2$d次 · 单次限%3$d字</string>
+    <string name="banner_quota_pro">PRO AI · 本月 %1$d/%2$d次 · 无广告</string>
+    <string name="status_translating_ai">✨ AI 正在翻译…</string>
+    <string name="live_listening_prompt">%1$s 正在聆听 %2$s…</string>
+    <string name="toast_text_clamped">为保证流畅，单次最多翻译 %1$d 个字符。</string>
 
-    <string name="share_empty_toast">暂无可分享的对话记录。</string>
-    <string name="share_chooser_title">分享翻译内容</string>
+    <string name="keyboard_dialog_title">键盘输入翻译</string>
+    <string name="keyboard_input_hint">最多输入 %1$d 个字符…</string>
+    <string name="btn_translate_now">立即翻译</string>
+    <string name="edit_bubble_title">修改原文并重新翻译</string>
+    <string name="btn_retranslate">重新翻译</string>
+
+    <string name="offline_blocked_title">需要连接互联网</string>
+    <string name="offline_blocked_message">Allpick AI 同声传译需要联网以提供高质量AI翻译。\n\n若当前无网络，可使用内置的「50句离线应急常用语」！</string>
+    <string name="btn_open_phrasebook">✈️ 打开应急常用语</string>
+
+    <string name="ad_blocked_title">无法加载广告</string>
+    <string name="ad_blocked_message">请检查网络连接或关闭广告拦截软件/私人DNS后重试。\n\n也可订阅 PRO（月费₩4,900）彻底去除所有广告！</string>
+    <string name="btn_retry_ad">重试加载广告</string>
+    <string name="btn_pro_upgrade">升级 PRO</string>
+    <string name="ad_reloading_toast">正在重新加载广告，请稍后再试。</string>
+
+    <string name="quota_free_title">已达今日免费上限</string>
+    <string name="quota_free_message">今日 %1$d 次免费AI翻译已用完。\n升级 PRO（月费₩4,900）畅享每月1,500次、单次150字、零广告及发音标注！</string>
+    <string name="quota_pro_title">已达安全使用上限</string>
+    <string name="quota_pro_daily_message">已达今日 PRO 限额（%1$d次），明日零点自动重置。</string>
+    <string name="quota_pro_monthly_message">已达本月 PRO 限额（%1$d次），下月1日自动重置。</string>
+
+    <string name="phrasebook_title">✈️ 离线应急常用语 (50句)</string>
+    <string name="phrasebook_subtitle">完全离线可用 · %1$s → %2$s（点击播放语音）</string>
+    <string name="cat_basic">基础/购物</string>
+    <string name="cat_airport">机场</string>
+    <string name="cat_taxi">打车/交通</string>
+    <string name="cat_food">餐厅</string>
+    <string name="cat_hotel">酒店</string>
+    <string name="cat_emergency">医院/紧急</string>
+
+    <string name="share_empty_toast">暂无可分享的对话内容。</string>
+    <string name="share_chooser_title">分享翻译记录</string>
     <string name="share_failed">无法打开分享菜单。</string>
-    <string name="chat_cleared">对话记录已清空。</string>
-    <string name="ai_online_proxy_pending">AI在线服务正在准备中，暂以离线模式运行。</string>
+    <string name="chat_cleared">已清空对话记录。</string>
 
-    <string name="err_speech_unavailable">当前设备不支持语音识别。</string>
-    <string name="err_no_speech">未检测到语音，请再说一次。</string>
+    <string name="err_speech_unavailable">此设备不支持语音识别。</string>
+    <string name="err_no_speech">未检测到语音，请清晰说话。</string>
     <string name="err_audio_mic">麦克风音频出错。</string>
     <string name="err_mic_permission">语音翻译需要麦克风权限。</string>
-    <string name="err_network_speech">请检查网络或安装离线语音包。</string>
+    <string name="err_network_flaky">网络不稳定，恢复信号后请点击重新翻译。</string>
+    <string name="err_rate_limited">请求过于频繁，请稍等几秒再试。</string>
     <string name="err_speech_generic">语音识别失败，请重试。</string>
-    <string name="err_translate_failed">翻译失败，请重试。</string>
-    <string name="err_model_download_failed">语言包下载失败，请检查网络连接。</string>
+    <string name="err_translate_failed">翻译失败，请点击气泡上的重新翻译。</string>
 
-    <string name="pro_dialog_title">Allpick 同声传译 PRO</string>
-    <string name="pro_dialog_subtitle">永久去除广告，或升级免按键AI自动双语翻译。</string>
-    <string name="pro_status_lifetime_active">✅ 永久免广告已生效</string>
-    <string name="pro_status_ai_active">✅ 高级AI在线订阅已生效</string>
+    <string name="pro_dialog_title">Allpick AI 同声传译 PRO</string>
+    <string name="pro_dialog_subtitle">彻底去除广告，解锁每月1,500次翻译、150字长句与外语发音标注。</string>
+    <string name="pro_status_active">✅ PRO 订阅生效中</string>
+    <string name="free_quota_status">免费版 · 今日已用 %1$d / %2$d 次</string>
+    <string name="pro_quota_status">本月 %1$d / %2$d 次 · 今日 %3$d / %4$d 次</string>
 
-    <string name="plan_lifetime_title">永久无限免广告</string>
-    <string name="plan_lifetime_badge">一次买断</string>
-    <string name="price_lifetime_default">₩9,900 永久</string>
-    <string name="plan_lifetime_desc">永久去除所有横幅与插屏广告，无限畅享离线双语对话与分享。</string>
+    <string name="plan_pro_monthly_title">月度 PRO</string>
+    <string name="plan_pro_monthly_badge">灵活订阅</string>
+    <string name="price_pro_monthly_default">₩4,900 / 月</string>
+    <string name="plan_pro_desc">• 彻底去除横幅与插页广告\n• 每月高达 1,500 次 AI 翻译（每日120次）\n• 支持更长句子（单次最多150字）\n• 解锁外语发音注音提示</string>
 
-    <string name="plan_ai_title">高级AI在线版</string>
-    <string name="plan_ai_badge">推荐 · 自动</string>
-    <string name="price_ai_monthly_default">₩9,900 / 月</string>
-    <string name="plan_ai_desc">免切换自动语种识别＋自然口语AI翻译＋拟真语音＋无广告（需联网）</string>
+    <string name="plan_pro_yearly_title">年度 PRO</string>
+    <string name="plan_pro_yearly_badge">推荐 · 5折</string>
+    <string name="price_pro_yearly_default">₩29,000 / 年</string>
+    <string name="plan_pro_yearly_desc">半价畅享全部 PRO 权益，随时可在 Google Play 取消。</string>
 
     <string name="btn_restore_purchases">恢复购买</string>
-    <string name="restore_success">已成功恢复购买！</string>
-    <string name="restore_empty">未找到可恢复的有效购买。</string>
-    <string name="btn_share_app">分享应用</string>
-    <string name="share_app_body">支持中韩俄英等20国语言的极速双语语音翻译 Allpick 同声传译 https://allpick.org</string>
+    <string name="restore_success">订阅记录已成功恢复！</string>
+    <string name="restore_empty">未找到可恢复的有效订阅。</string>
+    <string name="btn_share_app">推荐应用</string>
+    <string name="share_app_body">推荐 Allpick AI 同声传译 — 20种语言超自然实时语音翻译！https://tools.allpick.org/interpreter/</string>
 
-    <string name="billing_not_ready">Google Play 计费商品准备中，请稍后再试。</string>
-    <string name="billing_launch_failed">无法打开结算页面。</string>
+    <string name="billing_not_ready">Google Play 商品正在准备中，请稍后再试。</string>
+    <string name="billing_launch_failed">无法打开 Google Play 支付界面。</string>
 </resources>

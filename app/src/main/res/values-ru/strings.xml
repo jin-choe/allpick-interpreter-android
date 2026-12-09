@@ -1,74 +1,118 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Allpick Переводчик</string>
+    <string name="app_name">Allpick AI Переводчик</string>
     <string name="btn_pro">PRO</string>
-    <string name="btn_pro_lifetime_active">Без рекламы ✓</string>
-    <string name="btn_pro_ai_active">AI PRO ✓</string>
+    <string name="btn_pro_active">PRO ✓</string>
 
+    <string name="cd_phrasebook">Офлайн-разговорник (50 фраз)</string>
     <string name="cd_ui_language">Язык интерфейса</string>
-    <string name="cd_face_to_face">Режим лицом к лицу 180°</string>
+    <string name="cd_face_to_face">Режим «лицом к лицу» 180°</string>
     <string name="cd_share_all">Поделиться всем диалогом</string>
-    <string name="cd_swap_languages">Поменять языки местами</string>
+    <string name="cd_swap_languages">Поменять языки</string>
     <string name="cd_clear_chat">Очистить диалог</string>
+    <string name="cd_keyboard_input">Ввод с клавиатуры</string>
     <string name="cd_replay">Повторить озвучку</string>
-    <string name="cd_share_single">Поделиться этим переводом</string>
+    <string name="cd_replay_slow">Медленно (0.7x)</string>
+    <string name="cd_fullscreen_card">Крупный текст на весь экран</string>
+    <string name="cd_share_single">Поделиться фразой</string>
     <string name="pick_ui_language">Язык приложения</string>
 
-    <string name="empty_title">Нажмите на язык и начните говорить</string>
-    <string name="empty_subtitle">Мгновенный перевод и озвучка голосом.\nВключите Пинг-понг для автоматической очереди.</string>
+    <string name="empty_title">Нажмите кнопку языка и говорите</string>
+    <string name="empty_subtitle">Мгновенный онлайн ИИ-перевод на 20 языков.\nВключите Пинг-понг для автоматического диалога.</string>
     <string name="face_prompt_tap">Нажмите и говорите (%1$s)</string>
 
-    <string name="mode_offline">Бесплатно</string>
-    <string name="mode_ai_online">✨ AI Авто</string>
+    <string name="tone_polite">🎭 Вежливо</string>
+    <string name="tone_casual">🎭 Дружески</string>
+    <string name="tone_business">🎭 Деловой</string>
+    <string name="pron_toggle_on">🔤 Произн. ВКЛ</string>
+    <string name="pron_toggle_off">🔤 Произн. ВЫКЛ</string>
+    <string name="pron_toggle_pro">🔤 Произн. PRO</string>
+    <string name="pronunciation_pro_only">Подсказка произношения доступна в подписке PRO.</string>
     <string name="label_ping_pong">Пинг-понг</string>
 
     <string name="btn_speak_lang">%1$s %2$s</string>
     <string name="btn_listening_stop">⏹ Слушаю… Нажмите для стопа</string>
-    <string name="btn_speak_ai_auto">✨ AI Автоперевод (%1$s ↔ %2$s)</string>
+    <string name="btn_speak_normal">Озвучить</string>
+    <string name="btn_speak_slow">0.7x Медл.</string>
+    <string name="btn_retry_translate">🔄 Повторить перевод</string>
 
-    <string name="pick_lang_a">Выберите язык 1</string>
-    <string name="pick_lang_b">Выберите язык 2</string>
+    <string name="pick_lang_a">Выберите язык A</string>
+    <string name="pick_lang_b">Выберите язык B</string>
     <string name="btn_close">Закрыть</string>
 
-    <string name="status_downloading_pack">Загрузка офлайн-словаря (1 раз)…</string>
+    <string name="banner_quota_free">Онлайн ИИ · Сегодня %1$d/%2$d · до %3$d симв.</string>
+    <string name="banner_quota_pro">PRO ИИ · Месяц %1$d/%2$d · Без рекламы</string>
+    <string name="status_translating_ai">✨ ИИ переводит…</string>
     <string name="live_listening_prompt">%1$s Слушаю (%2$s)…</string>
+    <string name="toast_text_clamped">Текст сокращён до %1$d символов для быстрого перевода.</string>
+
+    <string name="keyboard_dialog_title">Перевод текста</string>
+    <string name="keyboard_input_hint">Введите до %1$d символов…</string>
+    <string name="btn_translate_now">Перевести</string>
+    <string name="edit_bubble_title">Изменить и перевести заново</string>
+    <string name="btn_retranslate">Перевести заново</string>
+
+    <string name="offline_blocked_title">Требуется интернет</string>
+    <string name="offline_blocked_message">Для точного ИИ-перевода требуется подключение к интернету.\n\nЕсли нет связи, откройте встроенный офлайн-разговорник (50 фраз)!</string>
+    <string name="btn_open_phrasebook">✈️ Разговорник (50)</string>
+
+    <string name="ad_blocked_title">Не удалось загрузить рекламу</string>
+    <string name="ad_blocked_message">Проверьте интернет или отключите блокировщик рекламы / частный DNS и повторите.\n\nИли оформите PRO (₩4,900/мес) без рекламы!</string>
+    <string name="btn_retry_ad">Повторить</string>
+    <string name="btn_pro_upgrade">Оформить PRO</string>
+    <string name="ad_reloading_toast">Загрузка рекламы… попробуйте снова через секунду.</string>
+
+    <string name="quota_free_title">Дневной лимит исчерпан</string>
+    <string name="quota_free_message">Вы использовали %1$d бесплатных переводов за сегодня.\nОформите PRO (₩4,900/мес): до 1500/мес, 150 символов, без рекламы и с произношением!</string>
+    <string name="quota_pro_title">Лимит использования достигнут</string>
+    <string name="quota_pro_daily_message">Дневной лимит PRO (%1$d) достигнут. Сбросится завтра.</string>
+    <string name="quota_pro_monthly_message">Месячный лимит PRO (%1$d) достигнут. Сбросится 1-го числа.</string>
+
+    <string name="phrasebook_title">✈️ Офлайн-разговорник (50 фраз)</string>
+    <string name="phrasebook_subtitle">Работает без интернета · %1$s → %2$s</string>
+    <string name="cat_basic">Базовые</string>
+    <string name="cat_airport">Аэропорт</string>
+    <string name="cat_taxi">Такси</string>
+    <string name="cat_food">Еда</string>
+    <string name="cat_hotel">Отель</string>
+    <string name="cat_emergency">Помощь</string>
 
     <string name="share_empty_toast">Пока нет сообщений для отправки.</string>
     <string name="share_chooser_title">Поделиться переводом</string>
     <string name="share_failed">Не удалось открыть меню отправки.</string>
     <string name="chat_cleared">История диалога очищена.</string>
-    <string name="ai_online_proxy_pending">Сервер AI подключается — используется быстрый офлайн-режим.</string>
 
-    <string name="err_speech_unavailable">Распознавание речи недоступно на этом устройстве.</string>
-    <string name="err_no_speech">Речь не распознана. Пожалуйста, повторите чётче.</string>
-    <string name="err_audio_mic">Ошибка аудио микрофона.</string>
-    <string name="err_mic_permission">Для голосового перевода нужен доступ к микрофону.</string>
-    <string name="err_network_speech">Проверьте сеть или установите офлайн-пакет речи.</string>
-    <string name="err_speech_generic">Ошибка распознавания речи. Попробуйте ещё раз.</string>
-    <string name="err_translate_failed">Ошибка перевода. Попробуйте ещё раз.</string>
-    <string name="err_model_download_failed">Не удалось загрузить языковой пакет. Проверьте интернет.</string>
+    <string name="err_speech_unavailable">Распознавание речи недоступно на устройстве.</string>
+    <string name="err_no_speech">Речь не распознана. Говорите чётче.</string>
+    <string name="err_audio_mic">Ошибка микрофона.</string>
+    <string name="err_mic_permission">Требуется разрешение на микрофон.</string>
+    <string name="err_network_flaky">Нестабильная сеть. Нажмите «Повторить», когда появится сигнал.</string>
+    <string name="err_rate_limited">Слишком частые запросы. Подождите пару секунд.</string>
+    <string name="err_speech_generic">Ошибка распознавания речи. Попробуйте снова.</string>
+    <string name="err_translate_failed">Ошибка перевода. Нажмите «Повторить».</string>
 
-    <string name="pro_dialog_title">Allpick Переводчик PRO</string>
-    <string name="pro_dialog_subtitle">Уберите рекламу навсегда или включите AI-автоопределение языка.</string>
-    <string name="pro_status_lifetime_active">✅ Пожизненно без рекламы активно</string>
-    <string name="pro_status_ai_active">✅ Подписка Премиум AI Онлайн активна</string>
+    <string name="pro_dialog_title">Allpick AI Переводчик PRO</string>
+    <string name="pro_dialog_subtitle">Уберите всю рекламу, получите 1500 переводов/мес, 150 символов и подсказку произношения.</string>
+    <string name="pro_status_active">✅ Подписка PRO активна</string>
+    <string name="free_quota_status">Бесплатно · Сегодня %1$d / %2$d</string>
+    <string name="pro_quota_status">Месяц %1$d / %2$d · Сегодня %3$d / %4$d</string>
 
-    <string name="plan_lifetime_title">Навсегда без рекламы</string>
-    <string name="plan_lifetime_badge">РАЗОВО</string>
-    <string name="price_lifetime_default">₩9,900 Навсегда</string>
-    <string name="plan_lifetime_desc">Безлимитный офлайн-перевод, Пинг-понг и режим 180° навсегда без рекламы.</string>
+    <string name="plan_pro_monthly_title">PRO на месяц</string>
+    <string name="plan_pro_monthly_badge">ГИБКО</string>
+    <string name="price_pro_monthly_default">₩4,900 / мес</string>
+    <string name="plan_pro_desc">• Полное отсутствие рекламы\n• До 1 500 ИИ-переводов/мес (120/день)\n• Длинные фразы до 150 символов\n• Фонетическое произношение</string>
 
-    <string name="plan_ai_title">Премиум AI Онлайн</string>
-    <string name="plan_ai_badge">ЛУЧШИЙ · АВТО</string>
-    <string name="price_ai_monthly_default">₩9,900 / мес</string>
-    <string name="plan_ai_desc">Автоопределение языка без кнопок + естественный разговорный AI-перевод + AI-голос + без рекламы.</string>
+    <string name="plan_pro_yearly_title">PRO на год</string>
+    <string name="plan_pro_yearly_badge">ВЫГОДА · -50%</string>
+    <string name="price_pro_yearly_default">₩29,000 / год</string>
+    <string name="plan_pro_yearly_desc">Все преимущества PRO за полцены. Отмена в любой момент в Google Play.</string>
 
     <string name="btn_restore_purchases">Восстановить</string>
-    <string name="restore_success">Покупки успешно восстановлены!</string>
-    <string name="restore_empty">Активные покупки не найдены.</string>
+    <string name="restore_success">Подписка успешно восстановлена!</string>
+    <string name="restore_empty">Активных подписок не найдено.</string>
     <string name="btn_share_app">Поделиться</string>
-    <string name="share_app_body">Быстрый двусторонний голосовой переводчик Allpick (20 языков, корейский·русский·английский) https://tools.allpick.org/interpreter/</string>
+    <string name="share_app_body">Allpick AI Переводчик — быстрый голосовой ИИ-перевод на 20 языков! https://tools.allpick.org/interpreter/</string>
 
-    <string name="billing_not_ready">Платежи Google Play готовятся. Попробуйте чуть позже.</string>
+    <string name="billing_not_ready">Оплата Google Play готовится. Попробуйте чуть позже.</string>
     <string name="billing_launch_failed">Не удалось открыть оплату Google Play.</string>
 </resources>

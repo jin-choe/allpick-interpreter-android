@@ -19,25 +19,25 @@ import com.android.billingclient.api.QueryPurchasesParams
 import java.util.concurrent.CopyOnWriteArrayList
 
 /**
- * 3-Tier Google Play Billing Manager (Play Billing Library 7.1.1):
- * - Tier 1: Free Offline Interpreter (ad-supported with anti-bypass turn counter)
- * - Tier 2: Lifetime Ad-Free (INAPP one-time purchase: allpick_ad_free_lifetime, ₩9,900)
- * - Tier 3: Premium AI Online (SUBS monthly: allpick_ai_pro / basePlan: monthly, ₩9,900/mo)
+ * Google Play Billing Manager (Play Billing Library 7.1.1) — Sustainable Subscription Model:
+ * - Product ID: `allpick_interpreter_pro` (SUBS)
+ * - Base plans:
+ *     - `monthly`: ₩4,900 / month
+ *     - `yearly`:  ₩29,000 / year (~50% discount)
+ * - Benefits: Zero ads, 1,500 turns/month (120/day), up to 150 chars/turn, phonetic pronunciation guide.
  */
 object InterpreterBillingManager {
-    const val PRODUCT_ID_LIFETIME_AD_FREE = "allpick_ad_free_lifetime"
-    const val PRODUCT_ID_AI_PRO = "allpick_ai_pro"
-    const val BASE_PLAN_AI_MONTHLY = "monthly"
+    const val PRODUCT_ID_PRO = "allpick_interpreter_pro"
+    const val BASE_PLAN_MONTHLY = "monthly"
+    const val BASE_PLAN_YEARLY = "yearly"
 
-    private const val PREFS_NAME = "allpick_interpreter_billing"
-    private const val KEY_LIFETIME_AD_FREE = "is_lifetime_ad_free"
-    private const val KEY_AI_PRO = "is_ai_pro"
+    private const val PREFS_NAME = "allpick_interpreter_billing_v2"
+    private const val KEY_IS_PRO = "is_pro_subscribed"
 
     data class Entitlements(
-        val lifetimeAdFree: Boolean,
-        val aiPro: Boolean
+        val isPro: Boolean
     ) {
-        val isAdFree: Boolean get() = lifetimeAdFree || aiPro
+        val isAdFree: Boolean get() = isPro
     }
 
     private val mainHandler = Handler(Looper.getMainLooper())
@@ -53,19 +53,19 @@ object InterpreterBillingManager {
     private var isConnecting = false
 
     @Volatile
-    private var lifetimeProductDetails: ProductDetails? = null
+    private var proProductDetails: ProductDetails? = null
 
     @Volatile
-    private var aiProProductDetails: ProductDetails? = null
+    private var monthlyOfferToken: String? = null
 
     @Volatile
-    private var aiMonthlyOfferToken: String? = null
+    private var yearlyOfferToken: String? = null
 
     @Volatile
-    private var lifetimePriceOverride: String? = null
+    private var monthlyPriceOverride: String? = null
 
     @Volatile
-    private var aiMonthlyPriceOverride: String? = null
+    private var yearlyPriceOverride: String? = null
 
     private fun isRobolectric(): Boolean =
         Build.FINGERPRINT.contains("robolectric", ignoreCase = true)
@@ -99,25 +99,19 @@ object InterpreterBillingManager {
 
     fun getEntitlements(context: Context): Entitlements {
         val prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        return Entitlements(
-            lifetimeAdFree = prefs.getBoolean(KEY_LIFETIME_AD_FREE, false),
-            aiPro = prefs.getBoolean(KEY_AI_PRO, false)
-        )
+        return Entitlements(isPro = prefs.getBoolean(KEY_IS_PRO, false))
     }
 
-    fun isAdFree(context: Context): Boolean = getEntitlements(context).isAdFree
-    fun hasAiPro(context: Context): Boolean = getEntitlements(context).aiPro
+    fun isPro(context: Context): Boolean = getEntitlements(context).isPro
+    fun isAdFree(context: Context): Boolean = isPro(context)
 
-    fun setEntitlementsForState(context: Context, lifetimeAdFree: Boolean, aiPro: Boolean) {
+    fun setProForState(context: Context, isPro: Boolean) {
         val ctx = context.applicationContext
         val prefs = ctx.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         val prev = getEntitlements(ctx)
-        prefs.edit()
-            .putBoolean(KEY_LIFETIME_AD_FREE, lifetimeAdFree)
-            .putBoolean(KEY_AI_PRO, aiPro)
-            .apply()
-        val next = Entitlements(lifetimeAdFree = lifetimeAdFree, aiPro = aiPro)
-        if (next.isAdFree) {
+        prefs.edit().putBoolean(KEY_IS_PRO, isPro).apply()
+        val next = Entitlements(isPro = isPro)
+        if (next.isPro) {
             InterpreterAdManager.clearCachedAd()
         }
         if (prev != next) {
@@ -137,11 +131,11 @@ object InterpreterBillingManager {
         listeners.remove(listener)
     }
 
-    fun getLifetimePriceLabel(context: Context): String =
-        lifetimePriceOverride ?: context.getString(R.string.price_lifetime_default)
+    fun getMonthlyPriceLabel(context: Context): String =
+        monthlyPriceOverride ?: context.getString(R.string.price_pro_monthly_default)
 
-    fun getAiMonthlyPriceLabel(context: Context): String =
-        aiMonthlyPriceOverride ?: context.getString(R.string.price_ai_monthly_default)
+    fun getYearlyPriceLabel(context: Context): String =
+        yearlyPriceOverride ?: context.getString(R.string.price_pro_yearly_default)
 
     private fun ensureConnected(onReady: (() -> Unit)? = null) {
         val client = billingClient ?: return
@@ -156,7 +150,7 @@ object InterpreterBillingManager {
                 override fun onBillingSetupFinished(billingResult: BillingResult) {
                     isConnecting = false
                     if (billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
-                        queryAllProductDetails()
+                        queryProductDetails()
                         refreshPurchases()
                         onReady?.invoke()
                     }
@@ -171,54 +165,41 @@ object InterpreterBillingManager {
         }
     }
 
-    private fun queryAllProductDetails() {
+    private fun queryProductDetails() {
         val client = billingClient ?: return
         if (!client.isReady) return
 
-        // 1. Query Tier 2 One-Time Lifetime Ad-Free (INAPP)
-        val inAppParams = QueryProductDetailsParams.newBuilder()
-            .setProductList(
-                listOf(
-                    QueryProductDetailsParams.Product.newBuilder()
-                        .setProductId(PRODUCT_ID_LIFETIME_AD_FREE)
-                        .setProductType(BillingClient.ProductType.INAPP)
-                        .build()
-                )
-            )
-            .build()
-        client.queryProductDetailsAsync(inAppParams) { billingResult, list ->
-            if (billingResult.responseCode != BillingClient.BillingResponseCode.OK) return@queryProductDetailsAsync
-            val details = list.firstOrNull { it.productId == PRODUCT_ID_LIFETIME_AD_FREE } ?: return@queryProductDetailsAsync
-            lifetimeProductDetails = details
-            val price = details.oneTimePurchaseOfferDetails?.formattedPrice
-            if (!price.isNullOrBlank()) {
-                lifetimePriceOverride = price
-            }
-        }
-
-        // 2. Query Tier 3 Premium AI Online Subscription (SUBS)
         val subsParams = QueryProductDetailsParams.newBuilder()
             .setProductList(
                 listOf(
                     QueryProductDetailsParams.Product.newBuilder()
-                        .setProductId(PRODUCT_ID_AI_PRO)
+                        .setProductId(PRODUCT_ID_PRO)
                         .setProductType(BillingClient.ProductType.SUBS)
                         .build()
                 )
             )
             .build()
+
         client.queryProductDetailsAsync(subsParams) { billingResult, list ->
             if (billingResult.responseCode != BillingClient.BillingResponseCode.OK) return@queryProductDetailsAsync
-            val details = list.firstOrNull { it.productId == PRODUCT_ID_AI_PRO } ?: return@queryProductDetailsAsync
-            aiProProductDetails = details
-            val monthlyOffer = details.subscriptionOfferDetails
-                ?.firstOrNull { it.basePlanId == BASE_PLAN_AI_MONTHLY }
-                ?: details.subscriptionOfferDetails?.firstOrNull()
-            if (monthlyOffer != null) {
-                aiMonthlyOfferToken = monthlyOffer.offerToken
-                val formatted = monthlyOffer.pricingPhases.pricingPhaseList.lastOrNull()?.formattedPrice
+            val details = list.firstOrNull { it.productId == PRODUCT_ID_PRO } ?: return@queryProductDetailsAsync
+            proProductDetails = details
+            val offers = details.subscriptionOfferDetails.orEmpty()
+            val monthly = offers.firstOrNull { it.basePlanId == BASE_PLAN_MONTHLY } ?: offers.firstOrNull()
+            val yearly = offers.firstOrNull { it.basePlanId == BASE_PLAN_YEARLY }
+
+            if (monthly != null) {
+                monthlyOfferToken = monthly.offerToken
+                val formatted = monthly.pricingPhases.pricingPhaseList.lastOrNull()?.formattedPrice
                 if (!formatted.isNullOrBlank()) {
-                    aiMonthlyPriceOverride = formatted
+                    monthlyPriceOverride = formatted
+                }
+            }
+            if (yearly != null) {
+                yearlyOfferToken = yearly.offerToken
+                val formatted = yearly.pricingPhases.pricingPhaseList.lastOrNull()?.formattedPrice
+                if (!formatted.isNullOrBlank()) {
+                    yearlyPriceOverride = formatted
                 }
             }
         }
@@ -239,33 +220,22 @@ object InterpreterBillingManager {
             return
         }
 
-        val inAppQuery = QueryPurchasesParams.newBuilder()
-            .setProductType(BillingClient.ProductType.INAPP)
-            .build()
         val subsQuery = QueryPurchasesParams.newBuilder()
             .setProductType(BillingClient.ProductType.SUBS)
             .build()
 
-        client.queryPurchasesAsync(inAppQuery) { inAppResult, inAppPurchases ->
-            val hasLifetime = if (inAppResult.responseCode == BillingClient.BillingResponseCode.OK) {
-                acknowledgeIfNeeded(client, inAppPurchases, PRODUCT_ID_LIFETIME_AD_FREE)
+        client.queryPurchasesAsync(subsQuery) { subsResult, subsPurchases ->
+            val hasPro = if (subsResult.responseCode == BillingClient.BillingResponseCode.OK) {
+                acknowledgeIfNeeded(client, subsPurchases, PRODUCT_ID_PRO)
             } else {
-                ctx?.let { getEntitlements(it).lifetimeAdFree } ?: false
+                ctx?.let { getEntitlements(it).isPro } ?: false
             }
 
-            client.queryPurchasesAsync(subsQuery) { subsResult, subsPurchases ->
-                val hasAi = if (subsResult.responseCode == BillingClient.BillingResponseCode.OK) {
-                    acknowledgeIfNeeded(client, subsPurchases, PRODUCT_ID_AI_PRO)
-                } else {
-                    ctx?.let { getEntitlements(it).aiPro } ?: false
-                }
-
-                if (ctx != null) {
-                    setEntitlementsForState(ctx, lifetimeAdFree = hasLifetime, aiPro = hasAi)
-                    val updated = getEntitlements(ctx)
-                    if (onComplete != null) {
-                        mainHandler.post { onComplete(updated) }
-                    }
+            if (ctx != null) {
+                setProForState(ctx, hasPro)
+                val updated = getEntitlements(ctx)
+                if (onComplete != null) {
+                    mainHandler.post { onComplete(updated) }
                 }
             }
         }
@@ -274,14 +244,10 @@ object InterpreterBillingManager {
     private fun handleIncomingPurchases(purchases: List<Purchase>) {
         val client = billingClient ?: return
         val ctx = appContext ?: return
-        val current = getEntitlements(ctx)
-        val gotLifetime = acknowledgeIfNeeded(client, purchases, PRODUCT_ID_LIFETIME_AD_FREE)
-        val gotAi = acknowledgeIfNeeded(client, purchases, PRODUCT_ID_AI_PRO)
-        setEntitlementsForState(
-            ctx,
-            lifetimeAdFree = current.lifetimeAdFree || gotLifetime,
-            aiPro = current.aiPro || gotAi
-        )
+        val gotPro = acknowledgeIfNeeded(client, purchases, PRODUCT_ID_PRO)
+        if (gotPro) {
+            setProForState(ctx, true)
+        }
     }
 
     private fun acknowledgeIfNeeded(
@@ -291,8 +257,8 @@ object InterpreterBillingManager {
     ): Boolean {
         var owned = false
         for (purchase in purchases) {
-            if (purchase.purchaseState == Purchase.PurchaseState.PURCHASED
-                && purchase.products.contains(targetProductId)
+            if (purchase.purchaseState == Purchase.PurchaseState.PURCHASED &&
+                purchase.products.contains(targetProductId)
             ) {
                 owned = true
                 if (!purchase.isAcknowledged && client.isReady) {
@@ -306,7 +272,7 @@ object InterpreterBillingManager {
         return owned
     }
 
-    fun launchLifetimePurchase(activity: Activity, onMessage: (String) -> Unit) {
+    fun launchSubscription(activity: Activity, yearly: Boolean, onMessage: (String) -> Unit) {
         init(activity)
         val client = billingClient
         if (isRobolectric() || client == null || !client.isReady) {
@@ -314,39 +280,10 @@ object InterpreterBillingManager {
             mainHandler.post { onMessage(activity.getString(R.string.billing_not_ready)) }
             return
         }
-        val details = lifetimeProductDetails
-        if (details == null) {
-            queryAllProductDetails()
-            mainHandler.post { onMessage(activity.getString(R.string.billing_not_ready)) }
-            return
-        }
-        val params = BillingFlowParams.newBuilder()
-            .setProductDetailsParamsList(
-                listOf(
-                    BillingFlowParams.ProductDetailsParams.newBuilder()
-                        .setProductDetails(details)
-                        .build()
-                )
-            )
-            .build()
-        val result = client.launchBillingFlow(activity, params)
-        if (result.responseCode != BillingClient.BillingResponseCode.OK) {
-            mainHandler.post { onMessage(activity.getString(R.string.billing_launch_failed)) }
-        }
-    }
-
-    fun launchAiProSubscription(activity: Activity, onMessage: (String) -> Unit) {
-        init(activity)
-        val client = billingClient
-        if (isRobolectric() || client == null || !client.isReady) {
-            ensureConnected()
-            mainHandler.post { onMessage(activity.getString(R.string.billing_not_ready)) }
-            return
-        }
-        val details = aiProProductDetails
-        val offerToken = aiMonthlyOfferToken
+        val details = proProductDetails
+        val offerToken = if (yearly) yearlyOfferToken else monthlyOfferToken
         if (details == null || offerToken.isNullOrBlank()) {
-            queryAllProductDetails()
+            queryProductDetails()
             mainHandler.post { onMessage(activity.getString(R.string.billing_not_ready)) }
             return
         }
