@@ -166,4 +166,35 @@ class InterpreterRuntimeTest {
         assertTrue(full.contains("Здравствуйте"))
         assertTrue(full.contains("감사합니다"))
     }
+
+    @Test
+    fun onlineAiEngine_wavEncodingJsonParsingAndMonthlyAllowanceWork() {
+        val pcm = ByteArray(3200) { 1 }
+        val wav = OnlineAiInterpreterEngine.encodePcmToWav(pcm)
+        assertEquals(44 + pcm.size, wav.size)
+        assertEquals("RIFF", String(wav, 0, 4, Charsets.US_ASCII))
+        assertEquals("WAVE", String(wav, 8, 4, Charsets.US_ASCII))
+
+        val req = OnlineAiInterpreterEngine.buildRequestBody("AAAA", SupportedLanguage.DEFAULT_A, SupportedLanguage.DEFAULT_B, true)
+        assertTrue(req.contains("\"langA\":\"ko\""))
+        assertTrue(req.contains("\"langB\":\"ru\""))
+        assertTrue(req.contains("\"wantNaturalVoice\":true"))
+
+        val parsedA = OnlineAiInterpreterEngine.parseProxyResponse(
+            """{"detectedLang":"A","originalText":"안녕하세요","translatedText":"Здравствуйте","audioBase64":null}"""
+        )
+        assertNotNull(parsedA)
+        assertEquals(SpeakerSide.A, parsedA!!.detectedSide)
+        assertEquals("Здравствуйте", parsedA.translatedText)
+
+        val parsedNoise = OnlineAiInterpreterEngine.parseProxyResponse(
+            """{"detectedLang":"noise","originalText":"","translatedText":""}"""
+        )
+        assertNotNull(parsedNoise)
+        assertEquals(null, parsedNoise!!.detectedSide)
+
+        assertTrue(OnlineAiInterpreterEngine.shouldUseNaturalAiVoice(context))
+        OnlineAiInterpreterEngine.addMonthlySecondsUsed(context, OnlineAiInterpreterEngine.MONTHLY_AI_VOICE_ALLOWANCE_SECONDS)
+        assertFalse(OnlineAiInterpreterEngine.shouldUseNaturalAiVoice(context))
+    }
 }

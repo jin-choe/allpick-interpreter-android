@@ -22,7 +22,7 @@ import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.switchmaterial.SwitchMaterial
 
-class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback {
+class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, OnlineAiInterpreterEngine.Listener {
 
     companion object {
         private const val PREFS_UI = "allpick_interpreter_ui"
@@ -230,6 +230,8 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback {
         btnClearChat.setOnClickListener {
             engine.stopListening()
             engine.stopSpeaking()
+            OnlineAiInterpreterEngine.stopListening()
+            OnlineAiInterpreterEngine.stopPlayback()
             adapter.clearAll()
             emptyStateView.visibility = View.VISIBLE
             tvLiveTranscript.visibility = View.GONE
@@ -244,10 +246,27 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback {
                 ProPlanDialog.show(this)
                 return@setOnClickListener
             }
+            if (OnlineAiInterpreterEngine.isRecordingNow()) {
+                OnlineAiInterpreterEngine.stopListening()
+                return@setOnClickListener
+            }
             if (!OnlineAiInterpreterEngine.isProxyConfigured()) {
                 Toast.makeText(this, R.string.ai_online_proxy_pending, Toast.LENGTH_SHORT).show()
+                handleSpeakTap(SpeakerSide.A)
+                return@setOnClickListener
             }
-            handleSpeakTap(SpeakerSide.A)
+            val granted = ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.RECORD_AUDIO
+            ) == PackageManager.PERMISSION_GRANTED
+            if (!granted) {
+                pendingSpeakSideAfterPermission = SpeakerSide.A
+                micPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+                return@setOnClickListener
+            }
+            engine.stopListening()
+            engine.stopSpeaking()
+            OnlineAiInterpreterEngine.startAutoDetectCapture(this, langA, langB, this)
         }
 
         // In Face-to-Face mode, tapping top or bottom half also starts that speaker's mic!
@@ -499,6 +518,20 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback {
 
     private fun maybeTriggerPingPong(justSpokeSide: SpeakerSide) {
         if (!pingPongEnabled || isFinishing || isDestroyed) return
+        if (aiModeSelected && InterpreterBillingManager.hasAiPro(this) && OnlineAiInterpreterEngine.isProxyConfigured()) {
+            mainHandler.postDelayed({
+                if (!isFinishing && !isDestroyed && pingPongEnabled && !OnlineAiInterpreterEngine.isRecordingNow()) {
+                    val granted = ContextCompat.checkSelfPermission(
+                        this,
+                        Manifest.permission.RECORD_AUDIO
+                    ) == PackageManager.PERMISSION_GRANTED
+                    if (granted) {
+                        OnlineAiInterpreterEngine.startAutoDetectCapture(this, langA, langB, this)
+                    }
+                }
+            }, 350L)
+            return
+        }
         val nextSide = if (justSpokeSide == SpeakerSide.A) SpeakerSide.B else SpeakerSide.A
         mainHandler.postDelayed({
             if (!isFinishing && !isDestroyed && pingPongEnabled && !engine.isListening()) {
@@ -511,6 +544,67 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback {
                 }
             }
         }, 350L)
+    }
+
+    // --- OnlineAiInterpreterEngine.Listener (Phase 2 Premium AI Online) ---
+
+    override fun onAiListeningChanged(listening: Boolean) {
+        btnSpeakAiAuto.backgroundTintList = ContextCompat.getColorStateList(
+            this,
+            if (listening) R.color.recording_red else R.color.side_a_primary
+        )
+        btnSpeakAiAuto.text = if (listening) {
+            getString(R.string.btn_listening_stop)
+        } else {
+            getString(R.string.btn_speak_ai_auto, langA.koreanName, langB.koreanName)
+        }
+        if (listening) {
+            tvLiveTranscript.visibility = View.VISIBLE
+            tvLiveTranscript.text = getString(R.string.live_listening_prompt, "✨", "${langA.koreanName} ↔ ${langB.koreanName}")
+        } else {
+            tvLiveTranscript.visibility = View.GONE
+        }
+    }
+
+    override fun onAiProcessingChanged(processing: Boolean) {
+        if (processing) {
+            tvLiveTranscript.visibility = View.VISIBLE
+            tvLiveTranscript.text = "✨ AI..."
+        } else {
+            tvLiveTranscript.visibility = View.GONE
+        }
+    }
+
+    override fun onAiNoiseIgnored() {
+        tvLiveTranscript.visibility = View.GONE
+        Toast.makeText(this, R.string.err_no_speech, Toast.LENGTH_SHORT).show()
+    }
+
+    override fun onAiTranslationCompleted(
+        message: ConversationMessage,
+        aiAudioBase64: String?,
+        aiAudioMime: String?
+    ) {
+        onTranslationCompleted(message)
+        if (!aiAudioBase64.isNullOrBlank()) {
+            OnlineAiInterpreterEngine.playNaturalAiAudio(
+                context = this,
+                audioBase64 = aiAudioBase64,
+                side = message.side,
+                onFinished = { finishedSide -> onAiPlaybackFinished(finishedSide) },
+                onFallbackToTts = { engine.speak(message.translatedText, message.targetLang, message.side) }
+            )
+        } else {
+            engine.speak(message.translatedText, message.targetLang, message.side)
+        }
+    }
+
+    override fun onAiPlaybackFinished(side: SpeakerSide) {
+        onSpeakingFinished(side)
+    }
+
+    override fun onAiError(message: String) {
+        onError(message)
     }
 
     override fun onError(message: String) {
@@ -530,6 +624,8 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback {
 
     override fun onDestroy() {
         mainHandler.removeCallbacksAndMessages(null)
+        OnlineAiInterpreterEngine.stopListening()
+        OnlineAiInterpreterEngine.stopPlayback()
         InterpreterBillingManager.removeListener(billingListener)
         bannerAdView?.destroy()
         bannerAdView = null
