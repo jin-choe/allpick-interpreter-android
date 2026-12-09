@@ -180,8 +180,9 @@ object InterpreterBillingManager {
             )
             .build()
 
-        client.queryProductDetailsAsync(subsParams) { billingResult, list ->
+        client.queryProductDetailsAsync(subsParams) { billingResult, queryResult ->
             if (billingResult.responseCode != BillingClient.BillingResponseCode.OK) return@queryProductDetailsAsync
+            val list = queryResult.productDetailsList
             val details = list.firstOrNull { it.productId == PRODUCT_ID_PRO } ?: return@queryProductDetailsAsync
             proProductDetails = details
             val offers = details.subscriptionOfferDetails.orEmpty()
