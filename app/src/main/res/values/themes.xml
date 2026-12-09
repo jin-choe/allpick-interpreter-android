@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.AllpickInterpreter" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/side_a_primary</item>
+        <item name="colorPrimaryVariant">@color/header_dark</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">@color/side_b_primary</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="android:statusBarColor">@color/header_dark</item>
+        <item name="android:windowBackground">@color/bg_page</item>
+    </style>
+</resources>

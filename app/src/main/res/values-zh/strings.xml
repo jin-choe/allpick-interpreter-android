@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Allpick 同声传译</string>
+    <string name="btn_pro">PRO</string>
+    <string name="btn_pro_lifetime_active">永久免广告 ✓</string>
+    <string name="btn_pro_ai_active">AI PRO ✓</string>
+
+    <string name="cd_face_to_face">面对面180度分屏模式</string>
+    <string name="cd_share_all">分享完整对话</string>
+    <string name="cd_swap_languages">互换语言</string>
+    <string name="cd_clear_chat">清空对话</string>
+    <string name="cd_replay">重播语音</string>
+    <string name="cd_share_single">分享此句翻译</string>
+
+    <string name="empty_title">点击下方语言按钮开始说话</string>
+    <string name="empty_subtitle">说完即刻显示翻译并朗读。\n开启轮流模式可自动交替收音。</string>
+    <string name="face_prompt_tap">点击说%1$s</string>
+
+    <string name="mode_offline">免费离线</string>
+    <string name="mode_ai_online">✨ AI自动识别</string>
+    <string name="label_ping_pong">轮流</string>
+
+    <string name="btn_speak_lang">%1$s %2$s</string>
+    <string name="btn_listening_stop">⏹ 正在收音… 点击停止</string>
+    <string name="btn_speak_ai_auto">✨ AI自动同传 (%1$s ↔ %2$s)</string>
+
+    <string name="pick_lang_a">选择语言1</string>
+    <string name="pick_lang_b">选择语言2</string>
+    <string name="btn_close">关闭</string>
+
+    <string name="status_downloading_pack">正在下载离线语言包（仅首次）…</string>
+    <string name="live_listening_prompt">%1$s 正在聆听%2$s…</string>
+
+    <string name="share_empty_toast">暂无可分享的对话记录。</string>
+    <string name="share_chooser_title">分享翻译内容</string>
+    <string name="share_failed">无法打开分享菜单。</string>
+    <string name="chat_cleared">对话记录已清空。</string>
+    <string name="ai_online_proxy_pending">AI在线服务正在准备中，暂以离线模式运行。</string>
+
+    <string name="err_speech_unavailable">当前设备不支持语音识别。</string>
+    <string name="err_no_speech">未检测到语音，请再说一次。</string>
+    <string name="err_audio_mic">麦克风音频出错。</string>
+    <string name="err_mic_permission">语音翻译需要麦克风权限。</string>
+    <string name="err_network_speech">请检查网络或安装离线语音包。</string>
+    <string name="err_speech_generic">语音识别失败，请重试。</string>
+    <string name="err_translate_failed">翻译失败，请重试。</string>
+    <string name="err_model_download_failed">语言包下载失败，请检查网络连接。</string>
+
+    <string name="pro_dialog_title">Allpick 同声传译 PRO</string>
+    <string name="pro_dialog_subtitle">永久去除广告，或升级免按键AI自动双语翻译。</string>
+    <string name="pro_status_lifetime_active">✅ 永久免广告已生效</string>
+    <string name="pro_status_ai_active">✅ 高级AI在线订阅已生效</string>
+
+    <string name="plan_lifetime_title">永久无限免广告</string>
+    <string name="plan_lifetime_badge">一次买断</string>
+    <string name="price_lifetime_default">₩9,900 永久</string>
+    <string name="plan_lifetime_desc">永久去除所有横幅与插屏广告，无限畅享离线双语对话与分享。</string>
+
+    <string name="plan_ai_title">高级AI在线版</string>
+    <string name="plan_ai_badge">推荐 · 自动</string>
+    <string name="price_ai_monthly_default">₩9,900 / 月</string>
+    <string name="plan_ai_desc">免切换自动语种识别＋自然口语AI翻译＋拟真语音＋无广告（需联网）</string>
+
+    <string name="btn_restore_purchases">恢复购买</string>
+    <string name="restore_success">已成功恢复购买！</string>
+    <string name="restore_empty">未找到可恢复的有效购买。</string>
+    <string name="btn_share_app">分享应用</string>
+    <string name="share_app_body">支持中韩俄英等20国语言的极速双语语音翻译 Allpick 同声传译 https://allpick.org</string>
+
+    <string name="billing_not_ready">Google Play 计费商品准备中，请稍后再试。</string>
+    <string name="billing_launch_failed">无法打开结算页面。</string>
+</resources>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Allpick इंटरप्रेटर</string>
+    <string name="btn_pro">PRO</string>
+    <string name="btn_pro_lifetime_active">विज्ञापन-मुक्त ✓</string>
+    <string name="btn_pro_ai_active">AI PRO ✓</string>
+
+    <string name="cd_face_to_face">आमने-सामने 180° मोड</string>
+    <string name="cd_share_all">पूरी बातचीत शेयर करें</string>
+    <string name="cd_swap_languages">भाषाएँ बदलें</string>
+    <string name="cd_clear_chat">बातचीत साफ़ करें</string>
+    <string name="cd_replay">फिर से सुनें</string>
+    <string name="cd_share_single">यह अनुवाद शेयर करें</string>
+
+    <string name="empty_title">भाषा बटन दबाएँ और बोलें</string>
+    <string name="empty_subtitle">तुरंत ऑफ़लाइन अनुवाद और वॉइस आउटपुट।\nऑटो बारी के लिए पिंग-पॉन्ग चालू करें।</string>
+    <string name="face_prompt_tap">%1$s बोलने के लिए टैप करें</string>
+
+    <string name="mode_offline">मुफ़्त ऑफ़लाइन</string>
+    <string name="mode_ai_online">✨ AI ऑटो</string>
+    <string name="label_ping_pong">पिंग-पॉन्ग</string>
+
+    <string name="btn_speak_lang">%1$s %2$s</string>
+    <string name="btn_listening_stop">⏹ सुन रहे हैं… रोकने को टैप करें</string>
+    <string name="btn_speak_ai_auto">✨ ऑटो अनुवाद (%1$s ↔ %2$s)</string>
+
+    <string name="pick_lang_a">भाषा 1 चुनें</string>
+    <string name="pick_lang_b">भाषा 2 चुनें</string>
+    <string name="btn_close">बंद करें</string>
+
+    <string name="status_downloading_pack">ऑफ़लाइन भाषा पैक डाउनलोड हो रहा है (एक बार)…</string>
+    <string name="live_listening_prompt">%1$s %2$s सुन रहे हैं…</string>
+
+    <string name="share_empty_toast">शेयर करने के लिए अभी कोई बातचीत नहीं है।</string>
+    <string name="share_chooser_title">अनुवाद शेयर करें</string>
+    <string name="share_failed">शेयर मेनू नहीं खुल सका।</string>
+    <string name="chat_cleared">बातचीत साफ़ हो गई।</string>
+    <string name="ai_online_proxy_pending">AI ऑनलाइन सर्वर तैयार हो रहा है—अभी ऑफ़लाइन मोड चल रहा है।</string>
+
+    <string name="err_speech_unavailable">इस डिवाइस पर वॉइस पहचान उपलब्ध नहीं है।</string>
+    <string name="err_no_speech">कोई आवाज़ नहीं मिली। कृपया फिर से बोलें।</string>
+    <string name="err_audio_mic">माइक्रोफ़ोन ऑडियो त्रुटि।</string>
+    <string name="err_mic_permission">वॉइस अनुवाद के लिए माइक्रोफ़ोन अनुमति आवश्यक है।</string>
+    <string name="err_network_speech">नेटवर्क जाँचें या ऑफ़लाइन वॉइस पैक इंस्टॉल करें।</string>
+    <string name="err_speech_generic">वॉइस पहचान विफल रही। पुनः प्रयास करें।</string>
+    <string name="err_translate_failed">अनुवाद विफल रहा। पुनः प्रयास करें।</string>
+    <string name="err_model_download_failed">भाषा पैक डाउनलोड नहीं हो सका। इंटरनेट जाँचें।</string>
+
+    <string name="pro_dialog_title">Allpick इंटरप्रेटर PRO</string>
+    <string name="pro_dialog_subtitle">हमेशा के लिए विज्ञापन हटाएँ या ऑटो AI ऑनलाइन अनुवाद चुनें।</string>
+    <string name="pro_status_lifetime_active">✅ लाइफटाइम विज्ञापन-मुक्त सक्रिय है</string>
+    <string name="pro_status_ai_active">✅ प्रीमियम AI ऑनलाइन सक्रिय है</string>
+
+    <string name="plan_lifetime_title">लाइफटाइम विज्ञापन-मुक्त</string>
+    <string name="plan_lifetime_badge">एक बार</string>
+    <string name="price_lifetime_default">₩9,900 लाइफटाइम</string>
+    <string name="plan_lifetime_desc">बिना किसी बैनर या फ़ुल-स्क्रीन विज्ञापन के असीमित ऑफ़लाइन वॉइस अनुवाद।</string>
+
+    <string name="plan_ai_title">प्रीमियम AI ऑनलाइन</string>
+    <string name="plan_ai_badge">बेस्ट · ऑटो</string>
+    <string name="price_ai_monthly_default">₩9,900 / माह</string>
+    <string name="plan_ai_desc">बिना बटन ऑटो भाषा पहचान + स्वाभाविक AI अनुवाद + AI आवाज़ + कोई विज्ञापन नहीं (ऑनलाइन आवश्यक)</string>
+
+    <string name="btn_restore_purchases">खरीदारी बहाल करें</string>
+    <string name="restore_success">आपकी खरीदारी सफलतापूर्वक बहाल हो गई!</string>
+    <string name="restore_empty">बहाल करने के लिए कोई सक्रिय खरीदारी नहीं मिली।</string>
+    <string name="btn_share_app">ऐप शेयर करें</string>
+    <string name="share_app_body">कोरियाई, रूसी, अंग्रेज़ी और 20 भाषाओं के लिए तेज़ दो-तरफ़ा वॉइस अनुवादक Allpick Interpreter https://allpick.org</string>
+
+    <string name="billing_not_ready">Google Play उत्पाद तैयार हो रहे हैं। कृपया थोड़ी देर बाद प्रयास करें।</string>
+    <string name="billing_launch_failed">भुगतान स्क्रीन नहीं खुल सकी।</string>
+</resources>

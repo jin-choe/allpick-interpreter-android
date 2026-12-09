@@ -1,0 +1,14 @@
+.gradle/
+build/
+app/build/
+.idea/
+*.iml
+local.properties
+*.keystore
+*.jks
+*.p12
+keystore-backup/
+.env
+.env.*
+credentials.txt
+release-assets/

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Allpick Interpreter</string>
+    <string name="btn_pro">PRO</string>
+    <string name="btn_pro_lifetime_active">Ad-Free ✓</string>
+    <string name="btn_pro_ai_active">AI PRO ✓</string>
+
+    <string name="cd_face_to_face">Face-to-face 180° split mode</string>
+    <string name="cd_share_all">Share full conversation</string>
+    <string name="cd_swap_languages">Swap languages</string>
+    <string name="cd_clear_chat">Clear conversation</string>
+    <string name="cd_replay">Play voice again</string>
+    <string name="cd_share_single">Share this translation</string>
+
+    <string name="empty_title">Tap a language button and speak</string>
+    <string name="empty_subtitle">Instant offline translation &amp; voice playback.\nTurn on Ping-Pong for automatic hands-free turns.</string>
+    <string name="face_prompt_tap">Tap to speak %1$s</string>
+
+    <string name="mode_offline">Free Offline</string>
+    <string name="mode_ai_online">✨ AI Auto</string>
+    <string name="label_ping_pong">Ping-Pong</string>
+
+    <string name="btn_speak_lang">%1$s %2$s</string>
+    <string name="btn_listening_stop">⏹ Listening… Tap to stop</string>
+    <string name="btn_speak_ai_auto">✨ Auto Interpret (%1$s ↔ %2$s)</string>
+
+    <string name="pick_lang_a">Select Language A</string>
+    <string name="pick_lang_b">Select Language B</string>
+    <string name="btn_close">Close</string>
+
+    <string name="status_downloading_pack">Downloading offline language pack (1-time)…</string>
+    <string name="live_listening_prompt">%1$s Listening in %2$s…</string>
+
+    <string name="share_empty_toast">No conversation to share yet.</string>
+    <string name="share_chooser_title">Share Translation</string>
+    <string name="share_failed">Could not open share menu.</string>
+    <string name="chat_cleared">Conversation cleared.</string>
+    <string name="ai_online_proxy_pending">AI Online server is connecting—running instant offline mode for now.</string>
+
+    <string name="err_speech_unavailable">Speech recognition is not available on this device.</string>
+    <string name="err_no_speech">No speech detected. Please speak clearly.</string>
+    <string name="err_audio_mic">Microphone audio error occurred.</string>
+    <string name="err_mic_permission">Microphone permission is required for voice interpretation.</string>
+    <string name="err_network_speech">Check your network or install offline speech pack.</string>
+    <string name="err_speech_generic">Speech recognition failed. Please try again.</string>
+    <string name="err_translate_failed">Translation failed. Please try again.</string>
+    <string name="err_model_download_failed">Could not download language pack. Check internet connection.</string>
+
+    <string name="pro_dialog_title">Allpick Interpreter PRO</string>
+    <string name="pro_dialog_subtitle">Remove ads forever or unlock hands-free AI online interpretation.</string>
+    <string name="pro_status_lifetime_active">✅ Lifetime Ad-Free is active</string>
+    <string name="pro_status_ai_active">✅ Premium AI Online PRO is active</string>
+
+    <string name="plan_lifetime_title">Lifetime Ad-Free</string>
+    <string name="plan_lifetime_badge">ONE-TIME</string>
+    <string name="price_lifetime_default">₩9,900 Lifetime</string>
+    <string name="plan_lifetime_desc">Unlimited offline voice interpretation with zero banner or interstitial ads forever.</string>
+
+    <string name="plan_ai_title">Premium AI Online</string>
+    <string name="plan_ai_badge">BEST · AUTO</string>
+    <string name="price_ai_monthly_default">₩9,900 / month</string>
+    <string name="plan_ai_desc">No-button dual-language auto detection, natural conversational AI translation, AI voice &amp; zero ads. (Online required)</string>
+
+    <string name="btn_restore_purchases">Restore</string>
+    <string name="restore_success">Your purchase has been restored!</string>
+    <string name="restore_empty">No active purchases found to restore.</string>
+    <string name="btn_share_app">Share App</string>
+    <string name="share_app_body">Try Allpick Interpreter — fast two-way voice translation for Korean, Russian, English &amp; 20 languages! https://allpick.org</string>
+
+    <string name="billing_not_ready">Google Play billing products are being prepared. Please try again shortly.</string>
+    <string name="billing_launch_failed">Could not open Google Play checkout.</string>
+</resources>
