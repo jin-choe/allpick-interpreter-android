@@ -5,12 +5,14 @@
     <string name="btn_pro_lifetime_active">永久免广告 ✓</string>
     <string name="btn_pro_ai_active">AI PRO ✓</string>
 
+    <string name="cd_ui_language">切换应用界面语言</string>
     <string name="cd_face_to_face">面对面180度分屏模式</string>
     <string name="cd_share_all">分享完整对话</string>
     <string name="cd_swap_languages">互换语言</string>
     <string name="cd_clear_chat">清空对话</string>
     <string name="cd_replay">重播语音</string>
     <string name="cd_share_single">分享此句翻译</string>
+    <string name="pick_ui_language">选择应用界面语言</string>
 
     <string name="empty_title">点击下方语言按钮开始说话</string>
     <string name="empty_subtitle">说完即刻显示翻译并朗读。\n开启轮流模式可自动交替收音。</string>

@@ -5,12 +5,14 @@
     <string name="btn_pro_lifetime_active">विज्ञापन-मुक्त ✓</string>
     <string name="btn_pro_ai_active">AI PRO ✓</string>
 
+    <string name="cd_ui_language">ऐप भाषा बदलें</string>
     <string name="cd_face_to_face">आमने-सामने 180° मोड</string>
     <string name="cd_share_all">पूरी बातचीत शेयर करें</string>
     <string name="cd_swap_languages">भाषाएँ बदलें</string>
     <string name="cd_clear_chat">बातचीत साफ़ करें</string>
     <string name="cd_replay">फिर से सुनें</string>
     <string name="cd_share_single">यह अनुवाद शेयर करें</string>
+    <string name="pick_ui_language">ऐप की भाषा चुनें</string>
 
     <string name="empty_title">भाषा बटन दबाएँ और बोलें</string>
     <string name="empty_subtitle">तुरंत ऑफ़लाइन अनुवाद और वॉइस आउटपुट।\nऑटो बारी के लिए पिंग-पॉन्ग चालू करें।</string>

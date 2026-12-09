@@ -5,12 +5,14 @@
     <string name="btn_pro_lifetime_active">広告なし ✓</string>
     <string name="btn_pro_ai_active">AI PRO ✓</string>
 
+    <string name="cd_ui_language">アプリの表示言語</string>
     <string name="cd_face_to_face">対面180度分割モード</string>
     <string name="cd_share_all">会話全体を共有</string>
     <string name="cd_swap_languages">言語を入れ替え</string>
     <string name="cd_clear_chat">会話をクリア</string>
     <string name="cd_replay">音声を再生</string>
     <string name="cd_share_single">この翻訳を共有</string>
+    <string name="pick_ui_language">アプリ表示言語を選択</string>
 
     <string name="empty_title">言語ボタンを押して話してください</string>
     <string name="empty_subtitle">話し終えると即座に翻訳・音声再生されます。\nピンポンをONにすると自動で交互に聞き取ります。</string>

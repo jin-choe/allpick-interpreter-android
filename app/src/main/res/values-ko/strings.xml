@@ -5,12 +5,14 @@
     <string name="btn_pro_lifetime_active">평생 광고없음 ✓</string>
     <string name="btn_pro_ai_active">AI PRO ✓</string>
 
+    <string name="cd_ui_language">앱 화면 언어 변경</string>
     <string name="cd_face_to_face">마주보기 180도 화면 분할</string>
     <string name="cd_share_all">대화 전체 공유하기</string>
     <string name="cd_swap_languages">언어 서로 바꾸기</string>
     <string name="cd_clear_chat">대화 내용 지우기</string>
     <string name="cd_replay">번역 음성 다시 듣기</string>
     <string name="cd_share_single">이 문장 공유하기</string>
+    <string name="pick_ui_language">앱 UI 언어 선택</string>
 
     <string name="empty_title">아래 언어 버튼을 누르고 말씀하세요</string>
     <string name="empty_subtitle">말이 끝나면 즉시 번역과 음성이 나옵니다.\n핑퐁을 켜면 서로 번갈아 자동으로 마이크가 켜집니다.</string>

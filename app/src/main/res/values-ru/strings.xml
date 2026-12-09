@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Allpick Переводчик</string>
+    <string name="btn_pro">PRO</string>
+    <string name="btn_pro_lifetime_active">Без рекламы ✓</string>
+    <string name="btn_pro_ai_active">AI PRO ✓</string>
+
+    <string name="cd_ui_language">Язык интерфейса</string>
+    <string name="cd_face_to_face">Режим лицом к лицу 180°</string>
+    <string name="cd_share_all">Поделиться всем диалогом</string>
+    <string name="cd_swap_languages">Поменять языки местами</string>
+    <string name="cd_clear_chat">Очистить диалог</string>
+    <string name="cd_replay">Повторить озвучку</string>
+    <string name="cd_share_single">Поделиться этим переводом</string>
+    <string name="pick_ui_language">Язык приложения</string>
+
+    <string name="empty_title">Нажмите на язык и начните говорить</string>
+    <string name="empty_subtitle">Мгновенный перевод и озвучка голосом.\nВключите Пинг-понг для автоматической очереди.</string>
+    <string name="face_prompt_tap">Нажмите и говорите (%1$s)</string>
+
+    <string name="mode_offline">Бесплатно</string>
+    <string name="mode_ai_online">✨ AI Авто</string>
+    <string name="label_ping_pong">Пинг-понг</string>
+
+    <string name="btn_speak_lang">%1$s %2$s</string>
+    <string name="btn_listening_stop">⏹ Слушаю… Нажмите для стопа</string>
+    <string name="btn_speak_ai_auto">✨ AI Автоперевод (%1$s ↔ %2$s)</string>
+
+    <string name="pick_lang_a">Выберите язык 1</string>
+    <string name="pick_lang_b">Выберите язык 2</string>
+    <string name="btn_close">Закрыть</string>
+
+    <string name="status_downloading_pack">Загрузка офлайн-словаря (1 раз)…</string>
+    <string name="live_listening_prompt">%1$s Слушаю (%2$s)…</string>
+
+    <string name="share_empty_toast">Пока нет сообщений для отправки.</string>
+    <string name="share_chooser_title">Поделиться переводом</string>
+    <string name="share_failed">Не удалось открыть меню отправки.</string>
+    <string name="chat_cleared">История диалога очищена.</string>
+    <string name="ai_online_proxy_pending">Сервер AI подключается — используется быстрый офлайн-режим.</string>
+
+    <string name="err_speech_unavailable">Распознавание речи недоступно на этом устройстве.</string>
+    <string name="err_no_speech">Речь не распознана. Пожалуйста, повторите чётче.</string>
+    <string name="err_audio_mic">Ошибка аудио микрофона.</string>
+    <string name="err_mic_permission">Для голосового перевода нужен доступ к микрофону.</string>
+    <string name="err_network_speech">Проверьте сеть или установите офлайн-пакет речи.</string>
+    <string name="err_speech_generic">Ошибка распознавания речи. Попробуйте ещё раз.</string>
+    <string name="err_translate_failed">Ошибка перевода. Попробуйте ещё раз.</string>
+    <string name="err_model_download_failed">Не удалось загрузить языковой пакет. Проверьте интернет.</string>
+
+    <string name="pro_dialog_title">Allpick Переводчик PRO</string>
+    <string name="pro_dialog_subtitle">Уберите рекламу навсегда или включите AI-автоопределение языка.</string>
+    <string name="pro_status_lifetime_active">✅ Пожизненно без рекламы активно</string>
+    <string name="pro_status_ai_active">✅ Подписка Премиум AI Онлайн активна</string>
+
+    <string name="plan_lifetime_title">Навсегда без рекламы</string>
+    <string name="plan_lifetime_badge">РАЗОВО</string>
+    <string name="price_lifetime_default">₩9,900 Навсегда</string>
+    <string name="plan_lifetime_desc">Безлимитный офлайн-перевод, Пинг-понг и режим 180° навсегда без рекламы.</string>
+
+    <string name="plan_ai_title">Премиум AI Онлайн</string>
+    <string name="plan_ai_badge">ЛУЧШИЙ · АВТО</string>
+    <string name="price_ai_monthly_default">₩9,900 / мес</string>
+    <string name="plan_ai_desc">Автоопределение языка без кнопок + естественный разговорный AI-перевод + AI-голос + без рекламы.</string>
+
+    <string name="btn_restore_purchases">Восстановить</string>
+    <string name="restore_success">Покупки успешно восстановлены!</string>
+    <string name="restore_empty">Активные покупки не найдены.</string>
+    <string name="btn_share_app">Поделиться</string>
+    <string name="share_app_body">Быстрый двусторонний голосовой переводчик Allpick (20 языков, корейский·русский·английский) https://tools.allpick.org/interpreter/</string>
+
+    <string name="billing_not_ready">Платежи Google Play готовятся. Попробуйте чуть позже.</string>
+    <string name="billing_launch_failed">Не удалось открыть оплату Google Play.</string>
+</resources>

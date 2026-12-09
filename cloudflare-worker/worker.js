@@ -54,6 +54,54 @@ export default {
       });
     }
 
+    if (url.pathname === "/api/translate" && request.method === "POST") {
+      if (env.APP_SHARED_SECRET) {
+        const provided = request.headers.get("X-App-Secret") || "";
+        if (provided !== env.APP_SHARED_SECRET) {
+          return jsonResponse({ error: "Unauthorized" }, 401);
+        }
+      }
+      if (!env.GEMINI_API_KEY) {
+        return jsonResponse({ error: "GEMINI_API_KEY missing" }, 503);
+      }
+      let tBody;
+      try {
+        tBody = await request.json();
+      } catch {
+        return jsonResponse({ error: "Invalid JSON" }, 400);
+      }
+      const { text = "", sourceName = "Korean", targetName = "Russian" } = tBody || {};
+      const cleanText = String(text).trim();
+      if (!cleanText) return jsonResponse({ translatedText: "" });
+
+      const tPrompt = [
+        `Translate the following spoken ${sourceName} sentence into natural, polite, conversational ${targetName}.`,
+        `Fix minor speech-recognition typos naturally from context. Do NOT explain or add quotes. Output ONLY the ${targetName} translation.`,
+        `Text: ${cleanText}`,
+      ].join("\n");
+
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(
+        env.GEMINI_API_KEY
+      )}`;
+      try {
+        const gRes = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ role: "user", parts: [{ text: tPrompt }] }],
+            generationConfig: { temperature: 0.1, thinkingConfig: { thinkingBudget: 0 } },
+          }),
+        });
+        if (!gRes.ok) return jsonResponse({ error: `Gemini ${gRes.status}` }, 502);
+        const gJson = await gRes.json();
+        const translatedText =
+          gJson?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || "";
+        return jsonResponse({ translatedText });
+      } catch (err) {
+        return jsonResponse({ error: String(err) }, 502);
+      }
+    }
+
     if (url.pathname !== "/api/interpret" || request.method !== "POST") {
       return jsonResponse({ error: "Not found" }, 404);
     }

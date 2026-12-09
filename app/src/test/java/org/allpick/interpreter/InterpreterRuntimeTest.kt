@@ -48,6 +48,7 @@ class InterpreterRuntimeTest {
 
         val btnSpeakA = activity.findViewById<MaterialButton>(R.id.btnSpeakA)
         val btnSpeakB = activity.findViewById<MaterialButton>(R.id.btnSpeakB)
+        val btnUiLanguage = activity.findViewById<ImageButton>(R.id.btnUiLanguage)
         val btnShareAll = activity.findViewById<ImageButton>(R.id.btnShareAll)
         val btnProPlan = activity.findViewById<MaterialButton>(R.id.btnProPlan)
         val btnFace = activity.findViewById<ImageButton>(R.id.btnFaceToFace)
@@ -56,8 +57,12 @@ class InterpreterRuntimeTest {
 
         assertNotNull(btnSpeakA)
         assertNotNull(btnSpeakB)
+        assertNotNull(btnUiLanguage)
         assertNotNull(btnShareAll)
         assertNotNull(btnProPlan)
+        assertEquals(View.VISIBLE, btnUiLanguage.visibility)
+        assertEquals("🇷🇺 Русский", SupportedLanguage.DEFAULT_B.displayShort("en"))
+        assertEquals("🇷🇺 러시아어", SupportedLanguage.DEFAULT_B.displayShort("ko"))
         assertEquals(View.VISIBLE, btnSpeakA.visibility)
         assertEquals(View.VISIBLE, btnSpeakB.visibility)
         assertEquals(View.GONE, faceContainer.visibility)

@@ -5,12 +5,14 @@
     <string name="btn_pro_lifetime_active">Ad-Free ✓</string>
     <string name="btn_pro_ai_active">AI PRO ✓</string>
 
+    <string name="cd_ui_language">App UI language</string>
     <string name="cd_face_to_face">Face-to-face 180° split mode</string>
     <string name="cd_share_all">Share full conversation</string>
     <string name="cd_swap_languages">Swap languages</string>
     <string name="cd_clear_chat">Clear conversation</string>
     <string name="cd_replay">Play voice again</string>
     <string name="cd_share_single">Share this translation</string>
+    <string name="pick_ui_language">App Display Language</string>
 
     <string name="empty_title">Tap a language button and speak</string>
     <string name="empty_subtitle">Instant offline translation &amp; voice playback.\nTurn on Ping-Pong for automatic hands-free turns.</string>

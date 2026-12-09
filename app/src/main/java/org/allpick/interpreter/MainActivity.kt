@@ -14,8 +14,11 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.ContextCompat
+import androidx.core.os.LocaleListCompat
 import androidx.recyclerview.widget.LinearLayoutManager
+import java.util.Locale
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.gms.ads.AdView
 import com.google.android.material.button.MaterialButton
@@ -34,6 +37,7 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
     private lateinit var btnLangA: MaterialButton
     private lateinit var btnLangB: MaterialButton
     private lateinit var btnSwapLangs: ImageButton
+    private lateinit var btnUiLanguage: ImageButton
     private lateinit var btnFaceToFace: ImageButton
     private lateinit var btnShareAll: ImageButton
     private lateinit var btnProPlan: MaterialButton
@@ -127,6 +131,7 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
         btnLangA = findViewById(R.id.btnLangA)
         btnLangB = findViewById(R.id.btnLangB)
         btnSwapLangs = findViewById(R.id.btnSwapLangs)
+        btnUiLanguage = findViewById(R.id.btnUiLanguage)
         btnFaceToFace = findViewById(R.id.btnFaceToFace)
         btnShareAll = findViewById(R.id.btnShareAll)
         btnProPlan = findViewById(R.id.btnProPlan)
@@ -186,6 +191,8 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
             refreshLanguageLabels()
             engine.prepareLanguagePair(langA, langB)
         }
+
+        btnUiLanguage.setOnClickListener { showUiLanguagePicker() }
 
         btnFaceToFace.setOnClickListener {
             faceToFaceEnabled = !faceToFaceEnabled
@@ -299,8 +306,39 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
         }
     }
 
+    private fun currentUiLangCode(): String {
+        val locales = AppCompatDelegate.getApplicationLocales()
+        if (!locales.isEmpty) {
+            return locales[0]?.language ?: Locale.getDefault().language
+        }
+        return resources.configuration.locales[0]?.language ?: Locale.getDefault().language
+    }
+
+    private fun showUiLanguagePicker() {
+        val options = listOf(
+            "ko" to "🇰🇷 한국어",
+            "en" to "🇺🇸 English",
+            "ru" to "🇷🇺 Русский",
+            "zh" to "🇨🇳 中文 (简体)",
+            "ja" to "🇯🇵 日本語",
+            "hi" to "🇮🇳 हिन्दी"
+        )
+        val current = currentUiLangCode()
+        val checked = options.indexOfFirst { it.first.equals(current, ignoreCase = true) }.coerceAtLeast(0)
+        MaterialAlertDialogBuilder(this)
+            .setTitle(getString(R.string.pick_ui_language))
+            .setSingleChoiceItems(options.map { it.second }.toTypedArray(), checked) { dialog, which ->
+                val tag = options[which].first
+                AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(tag))
+                dialog.dismiss()
+            }
+            .setNegativeButton(R.string.btn_close, null)
+            .show()
+    }
+
     private fun showLanguagePicker(isSideA: Boolean) {
-        val items = SupportedLanguage.ALL.map { it.displayFull() }.toTypedArray()
+        val uiLang = currentUiLangCode()
+        val items = SupportedLanguage.ALL.map { it.displayFull(uiLang) }.toTypedArray()
         val current = if (isSideA) langA else langB
         val checkedIndex = SupportedLanguage.ALL.indexOfFirst { it.code == current.code }.coerceAtLeast(0)
         MaterialAlertDialogBuilder(this)
@@ -324,10 +362,11 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
     }
 
     private fun refreshLanguageLabels() {
-        btnLangA.text = langA.displayShort()
-        btnLangB.text = langB.displayShort()
-        tvFaceBottomLang.text = langA.displayShort()
-        tvFaceTopLang.text = langB.displayShort()
+        val uiLang = currentUiLangCode()
+        btnLangA.text = langA.displayShort(uiLang)
+        btnLangB.text = langB.displayShort(uiLang)
+        tvFaceBottomLang.text = langA.displayShort(uiLang)
+        tvFaceTopLang.text = langB.displayShort(uiLang)
         updateSpeakButtonsState(engine.getListeningSide())
         if (adapter.itemCount == 0) {
             resetFaceToFaceSubtitles()
@@ -371,9 +410,10 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
     }
 
     private fun resetFaceToFaceSubtitles() {
-        tvFaceBottomMain.text = getString(R.string.face_prompt_tap, langA.koreanName)
+        val uiLang = currentUiLangCode()
+        tvFaceBottomMain.text = getString(R.string.face_prompt_tap, langA.labelForUi(uiLang))
         tvFaceBottomSub.text = ""
-        tvFaceTopMain.text = getString(R.string.face_prompt_tap, langB.koreanName)
+        tvFaceTopMain.text = getString(R.string.face_prompt_tap, langB.labelForUi(uiLang))
         tvFaceTopSub.text = ""
     }
 
@@ -400,6 +440,7 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
     }
 
     private fun updateSpeakButtonsState(activeSide: SpeakerSide?) {
+        val uiLang = currentUiLangCode()
         val red = ContextCompat.getColorStateList(this, R.color.recording_red)
         val blue = ContextCompat.getColorStateList(this, R.color.side_a_primary)
         val green = ContextCompat.getColorStateList(this, R.color.side_b_primary)
@@ -409,7 +450,7 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
             btnSpeakA.text = getString(R.string.btn_listening_stop)
         } else {
             btnSpeakA.backgroundTintList = blue
-            btnSpeakA.text = getString(R.string.btn_speak_lang, langA.flag, langA.koreanName)
+            btnSpeakA.text = getString(R.string.btn_speak_lang, langA.flag, langA.labelForUi(uiLang))
         }
 
         if (activeSide == SpeakerSide.B) {
@@ -417,13 +458,13 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
             btnSpeakB.text = getString(R.string.btn_listening_stop)
         } else {
             btnSpeakB.backgroundTintList = green
-            btnSpeakB.text = getString(R.string.btn_speak_lang, langB.flag, langB.koreanName)
+            btnSpeakB.text = getString(R.string.btn_speak_lang, langB.flag, langB.labelForUi(uiLang))
         }
 
         btnSpeakAiAuto.text = if (activeSide != null) {
             getString(R.string.btn_listening_stop)
         } else {
-            getString(R.string.btn_speak_ai_auto, langA.koreanName, langB.koreanName)
+            getString(R.string.btn_speak_ai_auto, langA.labelForUi(uiLang), langB.labelForUi(uiLang))
         }
     }
 
@@ -462,7 +503,7 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
         if (activeSide != null) {
             val lang = if (activeSide == SpeakerSide.A) langA else langB
             tvLiveTranscript.visibility = View.VISIBLE
-            tvLiveTranscript.text = getString(R.string.live_listening_prompt, lang.flag, lang.koreanName)
+            tvLiveTranscript.text = getString(R.string.live_listening_prompt, lang.flag, lang.labelForUi(currentUiLangCode()))
         } else {
             tvLiveTranscript.visibility = View.GONE
         }
@@ -549,6 +590,7 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
     // --- OnlineAiInterpreterEngine.Listener (Phase 2 Premium AI Online) ---
 
     override fun onAiListeningChanged(listening: Boolean) {
+        val uiLang = currentUiLangCode()
         btnSpeakAiAuto.backgroundTintList = ContextCompat.getColorStateList(
             this,
             if (listening) R.color.recording_red else R.color.side_a_primary
@@ -556,11 +598,11 @@ class MainActivity : AppCompatActivity(), OfflineInterpreterEngine.Callback, Onl
         btnSpeakAiAuto.text = if (listening) {
             getString(R.string.btn_listening_stop)
         } else {
-            getString(R.string.btn_speak_ai_auto, langA.koreanName, langB.koreanName)
+            getString(R.string.btn_speak_ai_auto, langA.labelForUi(uiLang), langB.labelForUi(uiLang))
         }
         if (listening) {
             tvLiveTranscript.visibility = View.VISIBLE
-            tvLiveTranscript.text = getString(R.string.live_listening_prompt, "✨", "${langA.koreanName} ↔ ${langB.koreanName}")
+            tvLiveTranscript.text = getString(R.string.live_listening_prompt, "✨", "${langA.labelForUi(uiLang)} ↔ ${langB.labelForUi(uiLang)}")
         } else {
             tvLiveTranscript.visibility = View.GONE
         }

@@ -62,7 +62,7 @@ class ConversationAdapter(
             card.setBackgroundResource(
                 if (isSideA) R.drawable.bg_bubble_side_a else R.drawable.bg_bubble_side_b
             )
-            tvLangTag.text = "${msg.sourceLang.flag} ${msg.sourceLang.koreanName} → ${msg.targetLang.flag} ${msg.targetLang.koreanName}"
+            tvLangTag.text = "${msg.sourceLang.flag} ${msg.sourceLang.labelForUi()} → ${msg.targetLang.flag} ${msg.targetLang.labelForUi()}"
             tvLangTag.setTextColor(
                 ContextCompat.getColor(
                     itemView.context,

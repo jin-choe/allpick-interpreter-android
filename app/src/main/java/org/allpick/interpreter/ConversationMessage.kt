@@ -31,7 +31,7 @@ object ConversationShareFormatter {
     ): String {
         if (messages.isEmpty()) return ""
         return buildString {
-            append("[$appTitle | ${langA.koreanName} ↔ ${langB.koreanName}]\n\n")
+            append("[$appTitle | ${langA.labelForUi()} ↔ ${langB.labelForUi()}]\n\n")
             messages.forEachIndexed { index, msg ->
                 append("${msg.sourceLang.flag} ${msg.originalText.trim()}\n")
                 append("${msg.targetLang.flag} ${msg.translatedText.trim()}")

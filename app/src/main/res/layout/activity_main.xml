@@ -35,25 +35,34 @@
                 android:maxLines="1"
                 android:text="@string/app_name"
                 android:textColor="#FFFFFF"
-                android:textSize="17sp"
+                android:textSize="16sp"
                 android:textStyle="bold" />
 
             <ImageButton
+                android:id="@+id/btnUiLanguage"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_ui_language"
+                android:padding="7dp"
+                android:src="@drawable/ic_globe" />
+
+            <ImageButton
                 android:id="@+id/btnFaceToFace"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/cd_face_to_face"
-                android:padding="8dp"
+                android:padding="7dp"
                 android:src="@drawable/ic_face_to_face" />
 
             <ImageButton
                 android:id="@+id/btnShareAll"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/cd_share_all"
-                android:padding="8dp"
+                android:padding="7dp"
                 android:src="@drawable/ic_share" />
 
             <com.google.android.material.button.MaterialButton

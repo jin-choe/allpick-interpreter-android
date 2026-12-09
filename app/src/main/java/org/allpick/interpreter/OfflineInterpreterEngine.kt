@@ -245,8 +245,9 @@ class OfflineInterpreterEngine(
                 putExtra(RecognizerIntent.EXTRA_ONLY_RETURN_LANGUAGE_PREFERENCE, true)
                 putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
                 putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
-                putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 1400L)
-                putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 1100L)
+                putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 1850L)
+                putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 1450L)
+                putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS, 1200L)
             }
             recognizer.startListening(intent)
         } catch (_: Throwable) {
@@ -275,6 +276,8 @@ class OfflineInterpreterEngine(
     }
 
     fun translateAndSpeak(side: SpeakerSide, spokenText: String) {
+        val cleanedText = normalizeSpeechInput(spokenText)
+        if (cleanedText.isBlank()) return
         val sourceLang = if (side == SpeakerSide.A) currentLangA else currentLangB
         val targetLang = if (side == SpeakerSide.A) currentLangB else currentLangA
         val translator = if (side == SpeakerSide.A) translatorAtoB else translatorBtoA
@@ -285,14 +288,52 @@ class OfflineInterpreterEngine(
                 side = side,
                 sourceLang = sourceLang,
                 targetLang = targetLang,
-                originalText = spokenText,
-                translatedText = spokenText
+                originalText = cleanedText,
+                translatedText = cleanedText
             )
             callback.onTranslationCompleted(msg)
             speak(msg.translatedText, targetLang, side)
             return
         }
 
+        // If online AI proxy is configured, try direct natural neural translation first (eliminates KO->EN->RU/ZH pivot errors!)
+        if (OnlineAiInterpreterEngine.isProxyConfigured()) {
+            OnlineAiInterpreterEngine.translateTextDirect(
+                text = cleanedText,
+                sourceLang = sourceLang,
+                targetLang = targetLang,
+                onSuccess = { directTranslated ->
+                    if (released) return@translateTextDirect
+                    val msg = ConversationMessage(
+                        id = System.currentTimeMillis(),
+                        side = side,
+                        sourceLang = sourceLang,
+                        targetLang = targetLang,
+                        originalText = cleanedText,
+                        translatedText = directTranslated
+                    )
+                    callback.onTranslationCompleted(msg)
+                    speak(msg.translatedText, targetLang, side)
+                },
+                onFallback = {
+                    if (!released) {
+                        runMlKitFallback(side, cleanedText, sourceLang, targetLang, translator)
+                    }
+                }
+            )
+            return
+        }
+
+        runMlKitFallback(side, cleanedText, sourceLang, targetLang, translator)
+    }
+
+    private fun runMlKitFallback(
+        side: SpeakerSide,
+        cleanedText: String,
+        sourceLang: SupportedLanguage,
+        targetLang: SupportedLanguage,
+        translator: Translator?
+    ) {
         if (translator == null) {
             prepareLanguagePair(currentLangA, currentLangB)
             callback.onError(context.getString(R.string.status_downloading_pack))
@@ -304,7 +345,7 @@ class OfflineInterpreterEngine(
             .addOnSuccessListener {
                 if (released) return@addOnSuccessListener
                 modelsReady = true
-                translator.translate(spokenText)
+                translator.translate(cleanedText)
                     .addOnSuccessListener { translated ->
                         if (released) return@addOnSuccessListener
                         val msg = ConversationMessage(
@@ -312,7 +353,7 @@ class OfflineInterpreterEngine(
                             side = side,
                             sourceLang = sourceLang,
                             targetLang = targetLang,
-                            originalText = spokenText,
+                            originalText = cleanedText,
                             translatedText = translated.trim()
                         )
                         callback.onTranslationCompleted(msg)
@@ -325,6 +366,10 @@ class OfflineInterpreterEngine(
             .addOnFailureListener {
                 if (!released) callback.onError(context.getString(R.string.err_model_download_failed))
             }
+    }
+
+    private fun normalizeSpeechInput(raw: String): String {
+        return raw.trim().replace(Regex("\\s+"), " ")
     }
 
     fun speak(text: String, lang: SupportedLanguage, triggerSideForPingPong: SpeakerSide? = null) {

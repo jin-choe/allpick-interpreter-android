@@ -374,11 +374,62 @@ object OnlineAiInterpreterEngine {
         }
     }
 
-    private fun postJson(endpointUrl: String, jsonBody: String): String {
+    fun getTranslateEndpointUrl(): String {
+        val base = BuildConfig.AI_PROXY_URL.trim()
+        if (base.isBlank()) return ""
+        return if (base.endsWith("/api/interpret")) {
+            base.removeSuffix("/api/interpret") + "/api/translate"
+        } else {
+            base.trimEnd('/') + "/api/translate"
+        }
+    }
+
+    /**
+     * Direct conversational text translation via Cloudflare Worker + Gemini Flash-Lite
+     * (avoids Korean -> English -> Russian/Chinese pivot gibberish when online).
+     */
+    fun translateTextDirect(
+        text: String,
+        sourceLang: SupportedLanguage,
+        targetLang: SupportedLanguage,
+        onSuccess: (String) -> Unit,
+        onFallback: () -> Unit
+    ) {
+        val endpoint = getTranslateEndpointUrl()
+        if (isRobolectric() || endpoint.isBlank()) {
+            onFallback()
+            return
+        }
+        ioExecutor.execute {
+            try {
+                val payload = JSONObject().apply {
+                    put("text", text)
+                    put("sourceName", sourceLang.englishName)
+                    put("targetName", targetLang.englishName)
+                }.toString()
+                val res = postJson(endpoint, payload, connectTimeoutMs = 4_000, readTimeoutMs = 5_000)
+                val translated = JSONObject(res).optString("translatedText", "").trim()
+                if (translated.isNotBlank()) {
+                    mainHandler.post { onSuccess(translated) }
+                } else {
+                    mainHandler.post { onFallback() }
+                }
+            } catch (_: Throwable) {
+                mainHandler.post { onFallback() }
+            }
+        }
+    }
+
+    private fun postJson(
+        endpointUrl: String,
+        jsonBody: String,
+        connectTimeoutMs: Int = 12_000,
+        readTimeoutMs: Int = 20_000
+    ): String {
         val conn = (URL(endpointUrl).openConnection() as HttpURLConnection).apply {
             requestMethod = "POST"
-            connectTimeout = 12_000
-            readTimeout = 20_000
+            connectTimeout = connectTimeoutMs
+            readTimeout = readTimeoutMs
             doOutput = true
             setRequestProperty("Content-Type", "application/json; charset=utf-8")
             setRequestProperty("X-App-Client", "allpick-interpreter-android")
