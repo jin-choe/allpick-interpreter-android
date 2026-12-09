@@ -103,9 +103,9 @@
     <string name="plan_pro_desc">• Zero banner or interstitial ads\n• Up to 1,500 AI turns/month (120/day)\n• Longer sentences (up to 150 chars)\n• Phonetic pronunciation guide unlocked</string>
 
     <string name="plan_pro_yearly_title">Yearly PRO</string>
-    <string name="plan_pro_yearly_badge">BEST · 50% OFF</string>
-    <string name="price_pro_yearly_default">₩29,000 / year</string>
-    <string name="plan_pro_yearly_desc">All PRO benefits for half price (~₩2,416/month). Cancel anytime on Google Play.</string>
+    <string name="plan_pro_yearly_badge">BEST · 32% OFF</string>
+    <string name="price_pro_yearly_default">₩39,900 / year</string>
+    <string name="plan_pro_yearly_desc">Save 32% vs monthly (~₩3,325/month). Cancel anytime on Google Play.</string>
 
     <string name="btn_restore_purchases">Restore</string>
     <string name="restore_success">Your subscription has been restored!</string>

@@ -103,9 +103,9 @@
     <string name="plan_pro_desc">• Полное отсутствие рекламы\n• До 1 500 ИИ-переводов/мес (120/день)\n• Длинные фразы до 150 символов\n• Фонетическое произношение</string>
 
     <string name="plan_pro_yearly_title">PRO на год</string>
-    <string name="plan_pro_yearly_badge">ВЫГОДА · -50%</string>
-    <string name="price_pro_yearly_default">₩29,000 / год</string>
-    <string name="plan_pro_yearly_desc">Все преимущества PRO за полцены. Отмена в любой момент в Google Play.</string>
+    <string name="plan_pro_yearly_badge">ВЫГОДА · -32%</string>
+    <string name="price_pro_yearly_default">₩39,900 / год</string>
+    <string name="plan_pro_yearly_desc">Экономия 32% по сравнению с помесячной оплатой. Отмена в любой момент в Google Play.</string>
 
     <string name="btn_restore_purchases">Восстановить</string>
     <string name="restore_success">Подписка успешно восстановлена!</string>

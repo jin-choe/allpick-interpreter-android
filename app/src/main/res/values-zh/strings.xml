@@ -103,9 +103,9 @@
     <string name="plan_pro_desc">• 彻底去除横幅与插页广告\n• 每月高达 1,500 次 AI 翻译（每日120次）\n• 支持更长句子（单次最多150字）\n• 解锁外语发音注音提示</string>
 
     <string name="plan_pro_yearly_title">年度 PRO</string>
-    <string name="plan_pro_yearly_badge">推荐 · 5折</string>
-    <string name="price_pro_yearly_default">₩29,000 / 年</string>
-    <string name="plan_pro_yearly_desc">半价畅享全部 PRO 权益，随时可在 Google Play 取消。</string>
+    <string name="plan_pro_yearly_badge">推荐 · 6.8折</string>
+    <string name="price_pro_yearly_default">₩39,900 / 年</string>
+    <string name="plan_pro_yearly_desc">相比月付立省 32%，畅享全部 PRO 权益，随时可在 Google Play 取消。</string>
 
     <string name="btn_restore_purchases">恢复购买</string>
     <string name="restore_success">订阅记录已成功恢复！</string>

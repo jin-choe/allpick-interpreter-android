@@ -103,9 +103,9 @@
     <string name="plan_pro_desc">• 배너·전면 광고 100% 완전 제거\n• 월 1,500회 넉넉한 AI 통역 (일 120회)\n• 긴 문장 통역 (1회 최대 150자)\n• 🔤 외국어 발음 한글 표기 기능 해금</string>
 
     <string name="plan_pro_yearly_title">연간 PRO</string>
-    <string name="plan_pro_yearly_badge">BEST · 50% 할인</string>
-    <string name="price_pro_yearly_default">₩29,000 / 년</string>
-    <string name="plan_pro_yearly_desc">월간 PRO의 모든 혜택을 반값(월 약 ₩2,416)으로 이용하세요. Google Play에서 언제든 해지 가능.</string>
+    <string name="plan_pro_yearly_badge">BEST · 32% 할인</string>
+    <string name="price_pro_yearly_default">₩39,900 / 년</string>
+    <string name="plan_pro_yearly_desc">월간 대비 32% 할인(월 약 ₩3,325)으로 모든 PRO 혜택을 이용하세요. Google Play에서 언제든 해지 가능.</string>
 
     <string name="btn_restore_purchases">구매 복원</string>
     <string name="restore_success">구독 내역이 성공적으로 복원되었습니다!</string>

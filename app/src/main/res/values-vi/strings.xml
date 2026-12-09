@@ -103,9 +103,9 @@
     <string name="plan_pro_desc">• Không quảng cáo 100%\n• Tới 1.500 lượt AI/tháng (120/ngày)\n• Câu dài tối đa 150 ký tự\n• Mở khóa hướng dẫn phát âm</string>
 
     <string name="plan_pro_yearly_title">PRO Hàng năm</string>
-    <string name="plan_pro_yearly_badge">TỐT NHẤT · -50%</string>
-    <string name="price_pro_yearly_default">₩29,000 / năm</string>
-    <string name="plan_pro_yearly_desc">Toàn bộ quyền lợi PRO với nửa giá. Hủy bất cứ lúc nào trên Google Play.</string>
+    <string name="plan_pro_yearly_badge">TỐT NHẤT · -32%</string>
+    <string name="price_pro_yearly_default">₩39,900 / năm</string>
+    <string name="plan_pro_yearly_desc">Tiết kiệm 32% so với gói tháng với toàn bộ quyền lợi PRO. Hủy bất cứ lúc nào trên Google Play.</string>
 
     <string name="btn_restore_purchases">Khôi phục</string>
     <string name="restore_success">Đã khôi phục gói đăng ký!</string>

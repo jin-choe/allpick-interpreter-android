@@ -103,9 +103,9 @@
     <string name="plan_pro_desc">• Cero anuncios\n• Hasta 1,500 traducciones IA/mes (120/día)\n• Frases más largas (150 caracteres)\n• Guía de pronunciación desbloqueada</string>
 
     <string name="plan_pro_yearly_title">PRO Anual</string>
-    <string name="plan_pro_yearly_badge">MEJOR · -50%</string>
-    <string name="price_pro_yearly_default">₩29,000 / año</string>
-    <string name="plan_pro_yearly_desc">Todos los beneficios PRO a mitad de precio. Cancela cuando quieras en Google Play.</string>
+    <string name="plan_pro_yearly_badge">MEJOR · -32%</string>
+    <string name="price_pro_yearly_default">₩39,900 / año</string>
+    <string name="plan_pro_yearly_desc">Ahorra un 32% frente al plan mensual. Cancela cuando quieras en Google Play.</string>
 
     <string name="btn_restore_purchases">Restaurar</string>
     <string name="restore_success">¡Suscripción restaurada!</string>

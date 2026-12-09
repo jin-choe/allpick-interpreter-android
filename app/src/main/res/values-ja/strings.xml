@@ -103,9 +103,9 @@
     <string name="plan_pro_desc">• バナー・全画面広告を完全削除\n• 月間1,500回までAI通訳（1日120回）\n• 最大150文字の長文通訳\n• 外国語の読み方ガイド解放</string>
 
     <string name="plan_pro_yearly_title">年額 PRO</string>
-    <string name="plan_pro_yearly_badge">おすすめ · 50% OFF</string>
-    <string name="price_pro_yearly_default">₩29,000 / 年</string>
-    <string name="plan_pro_yearly_desc">半額で全PRO機能を利用可能。Google Playでいつでも解約できます。</string>
+    <string name="plan_pro_yearly_badge">おすすめ · 32% OFF</string>
+    <string name="price_pro_yearly_default">₩39,900 / 年</string>
+    <string name="plan_pro_yearly_desc">月額より32%お得に全PRO機能を利用可能。Google Playでいつでも解約できます。</string>
 
     <string name="btn_restore_purchases">購入を復元</string>
     <string name="restore_success">サブスクリプションを復元しました！</string>

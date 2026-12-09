@@ -103,9 +103,9 @@
     <string name="plan_pro_desc">• ไม่มีโฆษณา 100%\n• แปล AI สูงสุด 1,500 ครั้ง/เดือน (120/วัน)\n• ประโยคยาวสูงสุด 150 ตัวอักษร\n• ปลดล็อกคำอ่านออกเสียง</string>
 
     <string name="plan_pro_yearly_title">PRO รายปี</string>
-    <string name="plan_pro_yearly_badge">คุ้มที่สุด · ลด 50%</string>
-    <string name="price_pro_yearly_default">₩29,000 / ปี</string>
-    <string name="plan_pro_yearly_desc">ครบทุกสิทธิ์ PRO ในราคาครึ่งเดียว ยกเลิกได้ตลอดเวลาใน Google Play</string>
+    <string name="plan_pro_yearly_badge">คุ้มที่สุด · ลด 32%</string>
+    <string name="price_pro_yearly_default">₩39,900 / ปี</string>
+    <string name="plan_pro_yearly_desc">ประหยัด 32% เทียบกับรายเดือน ครบทุกสิทธิ์ PRO ยกเลิกได้ตลอดเวลาใน Google Play</string>
 
     <string name="btn_restore_purchases">กู้คืนการซื้อ</string>
     <string name="restore_success">กู้คืนสมาชิกเรียบร้อยแล้ว!</string>
