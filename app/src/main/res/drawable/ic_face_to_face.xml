@@ -4,7 +4,17 @@
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
+    <!-- Rounded split-screen frame with horizontal center divider (top & bottom panes) -->
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M16,17.01V10h-2v7.01h-3L15,21l4,-3.99h-3zM9,3L5,6.99h3V14h2V6.99h3L9,3z" />
+        android:fillType="evenOdd"
+        android:pathData="M5,2h14c1.1,0 2,0.9 2,2v16c0,1.1 -0.9,2 -2,2H5c-1.1,0 -2,-0.9 -2,-2V4c0,-1.1 0.9,-2 2,-2zM5,4v7h14V4H5zM5,13v7h14v-7H5z" />
+    <!-- Top pane: upward arrow facing partner across the table -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M12,5.1L8.4,9.4h7.2L12,5.1z" />
+    <!-- Bottom pane: downward arrow facing local user -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M12,18.9l3.6,-4.3H8.4L12,18.9z" />
 </vector>

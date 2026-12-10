@@ -5,6 +5,7 @@
     <string name="btn_pro_active">PRO ✓</string>
 
     <string name="cd_phrasebook">50 câu khẩn cấp ngoại tuyến</string>
+    <string name="cd_default_foreign_lang">Ngôn ngữ ngoại ngữ mặc định</string>
     <string name="cd_ui_language">Ngôn ngữ ứng dụng</string>
     <string name="cd_face_to_face">Chế độ đối diện 180°</string>
     <string name="cd_share_all">Chia sẻ toàn bộ hội thoại</string>
@@ -21,9 +22,9 @@
     <string name="empty_subtitle">Phiên dịch giọng nói AI trực tuyến siêu nhanh 20 ngôn ngữ.\nBật Ping-Pong để tự động luân phiên.</string>
     <string name="face_prompt_tap">Nhấn để nói %1$s</string>
 
-    <string name="tone_polite">🎭 Lịch sự</string>
-    <string name="tone_casual">🎭 Thân mật</string>
-    <string name="tone_business">🎭 Công việc</string>
+    <string name="tone_polite">Lịch sự</string>
+    <string name="tone_casual">Thân thiện</string>
+    <string name="tone_business">Công việc</string>
     <string name="pron_toggle_on">🔤 Phiên âm BẬT</string>
     <string name="pron_toggle_off">🔤 Phiên âm TẮT</string>
     <string name="pron_toggle_pro">🔤 Phiên âm PRO</string>
@@ -36,8 +37,14 @@
     <string name="btn_speak_slow">0.7x Chậm</string>
     <string name="btn_retry_translate">🔄 Dịch lại</string>
 
-    <string name="pick_lang_a">Chọn ngôn ngữ A</string>
-    <string name="pick_lang_b">Chọn ngôn ngữ B</string>
+    <string name="pick_lang_a">Chọn ngôn ngữ 1</string>
+    <string name="pick_lang_b">Chọn ngoại ngữ (ngôn ngữ 2)</string>
+    <string name="pick_default_foreign_title">Ngoại ngữ mặc định khi mở ứng dụng</string>
+    <string name="default_foreign_keep_last">🔄 Giữ ngoại ngữ dùng lần cuối</string>
+    <string name="switch_save_as_default_foreign">Luôn mở ứng dụng với ngoại ngữ này</string>
+    <string name="badge_default_lang">[Mặc định]</string>
+    <string name="toast_default_foreign_saved">Đã đặt ngoại ngữ mặc định là %1$s.</string>
+    <string name="toast_default_foreign_keep_last">Sẽ giữ ngoại ngữ dùng lần cuối khi mở lại.</string>
     <string name="btn_close">Đóng</string>
 
     <string name="banner_quota_free">AI Trực tuyến · Hôm nay %1$d/%2$d · Tối đa %3$d ký tự</string>
@@ -54,7 +61,7 @@
 
     <string name="offline_blocked_title">Cần kết nối Internet</string>
     <string name="offline_blocked_message">Allpick AI Phiên Dịch cần mạng để dịch AI chính xác.\n\nKhi mất mạng, hãy dùng 50 câu giao tiếp khẩn cấp ngoại tuyến có sẵn!</string>
-    <string name="btn_open_phrasebook">✈️ 50 câu khẩn cấp</string>
+    <string name="btn_open_phrasebook">50 câu khẩn cấp</string>
 
     <string name="ad_blocked_title">Không thể tải quảng cáo</string>
     <string name="ad_blocked_message">Kiểm tra mạng hoặc tắt chặn quảng cáo / DNS riêng rồi thử lại.\n\nHoặc đăng ký PRO (₩4,900/tháng) không quảng cáo!</string>
@@ -68,7 +75,7 @@
     <string name="quota_pro_daily_message">Đã đạt giới hạn PRO hôm nay (%1$d lượt). Tự động đặt lại ngày mai.</string>
     <string name="quota_pro_monthly_message">Đã đạt giới hạn PRO tháng này (%1$d lượt). Đặt lại vào ngày 1 tháng sau.</string>
 
-    <string name="phrasebook_title">✈️ 50 câu khẩn cấp ngoại tuyến</string>
+    <string name="phrasebook_title">50 câu khẩn cấp ngoại tuyến</string>
     <string name="phrasebook_subtitle">Hoạt động 100% ngoại tuyến · %1$s → %2$s</string>
     <string name="cat_basic">Cơ bản</string>
     <string name="cat_airport">Sân bay</string>

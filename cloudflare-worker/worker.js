@@ -89,11 +89,11 @@ function sanitizeTone(raw) {
 function toneInstruction(tone) {
   switch (tone) {
     case "casual":
-      return "Use warm, friendly, casual everyday speech (like talking to a close friend).";
+      return "Use warm, friendly, casual speech as between close friends (e.g. friendly Korean 반말, Japanese タメ口, Russian ты).";
     case "business":
-      return "Use formal, respectful, professional business register suitable for meetings, hotels, or clients.";
+      return "Use formal, courteous, professional business language suitable for meetings, hotels, or official clients (e.g. Korean 비즈니스 격식체/하십시오체, Japanese 敬語).";
     default:
-      return "Use natural, polite, everyday conversational speech.";
+      return "Use natural, polite everyday honorific speech (e.g. Korean 정중한 해요체, Japanese です/ます, Russian Вы).";
   }
 }
 

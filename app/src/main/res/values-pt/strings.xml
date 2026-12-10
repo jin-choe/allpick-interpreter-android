@@ -5,6 +5,7 @@
     <string name="btn_pro_active">PRO ✓</string>
 
     <string name="cd_phrasebook">Frases de emergência offline (50)</string>
+    <string name="cd_default_foreign_lang">Idioma estrangeiro padrão</string>
     <string name="cd_ui_language">Idioma do app</string>
     <string name="cd_face_to_face">Modo frente a frente 180°</string>
     <string name="cd_share_all">Compartilhar toda conversa</string>
@@ -21,9 +22,9 @@
     <string name="empty_subtitle">Tradução de voz IA online em 20 idiomas.\nAtive o Ping-Pong para turnos automáticos.</string>
     <string name="face_prompt_tap">Toque para falar %1$s</string>
 
-    <string name="tone_polite">🎭 Educado</string>
-    <string name="tone_casual">🎭 Casual</string>
-    <string name="tone_business">🎭 Formal</string>
+    <string name="tone_polite">Educado</string>
+    <string name="tone_casual">Amigável</string>
+    <string name="tone_business">Negócios</string>
     <string name="pron_toggle_on">🔤 Pron ON</string>
     <string name="pron_toggle_off">🔤 Pron OFF</string>
     <string name="pron_toggle_pro">🔤 Pron PRO</string>
@@ -36,8 +37,14 @@
     <string name="btn_speak_slow">0.7x Lento</string>
     <string name="btn_retry_translate">🔄 Tentar novamente</string>
 
-    <string name="pick_lang_a">Selecionar idioma A</string>
-    <string name="pick_lang_b">Selecionar idioma B</string>
+    <string name="pick_lang_a">Selecionar idioma 1</string>
+    <string name="pick_lang_b">Selecionar idioma estrangeiro</string>
+    <string name="pick_default_foreign_title">Idioma estrangeiro padrão ao abrir</string>
+    <string name="default_foreign_keep_last">🔄 Manter último idioma usado</string>
+    <string name="switch_save_as_default_foreign">Sempre iniciar com este idioma ao abrir o app</string>
+    <string name="badge_default_lang">[Padrão]</string>
+    <string name="toast_default_foreign_saved">Idioma padrão ao abrir definido como %1$s.</string>
+    <string name="toast_default_foreign_keep_last">O último idioma usado será mantido ao reabrir.</string>
     <string name="btn_close">Fechar</string>
 
     <string name="banner_quota_free">IA Online · Hoje %1$d/%2$d · Máx %3$d car.</string>
@@ -54,7 +61,7 @@
 
     <string name="offline_blocked_title">Internet necessária</string>
     <string name="offline_blocked_message">O Allpick AI Intérprete exige internet para tradução IA precisa.\n\nSem sinal agora? Abra as 50 frases de emergência offline!</string>
-    <string name="btn_open_phrasebook">✈️ Frases Offline</string>
+    <string name="btn_open_phrasebook">Frases Offline</string>
 
     <string name="ad_blocked_title">Não foi possível carregar o anúncio</string>
     <string name="ad_blocked_message">Verifique sua internet ou desative bloqueadores de anúncios / DNS privado e tente novamente.\n\nOu assine o PRO (₩4,900/mês) sem anúncios!</string>
@@ -68,7 +75,7 @@
     <string name="quota_pro_daily_message">Limite diário PRO (%1$d) atingido. Reinicia amanhã.</string>
     <string name="quota_pro_monthly_message">Limite mensal PRO (%1$d) atingido. Reinicia dia 1.</string>
 
-    <string name="phrasebook_title">✈️ Frases de emergência (50)</string>
+    <string name="phrasebook_title">Frases de emergência (50)</string>
     <string name="phrasebook_subtitle">100% offline · %1$s → %2$s</string>
     <string name="cat_basic">Básico</string>
     <string name="cat_airport">Aeroporto</string>

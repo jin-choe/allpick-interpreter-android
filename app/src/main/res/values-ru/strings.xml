@@ -5,6 +5,7 @@
     <string name="btn_pro_active">PRO ✓</string>
 
     <string name="cd_phrasebook">Офлайн-разговорник (50 фраз)</string>
+    <string name="cd_default_foreign_lang">Язык по умолчанию при запуске</string>
     <string name="cd_ui_language">Язык интерфейса</string>
     <string name="cd_face_to_face">Режим «лицом к лицу» 180°</string>
     <string name="cd_share_all">Поделиться всем диалогом</string>
@@ -21,9 +22,9 @@
     <string name="empty_subtitle">Мгновенный онлайн ИИ-перевод на 20 языков.\nВключите Пинг-понг для автоматического диалога.</string>
     <string name="face_prompt_tap">Нажмите и говорите (%1$s)</string>
 
-    <string name="tone_polite">🎭 Вежливо</string>
-    <string name="tone_casual">🎭 Дружески</string>
-    <string name="tone_business">🎭 Деловой</string>
+    <string name="tone_polite">Вежливо</string>
+    <string name="tone_casual">Дружелюбно</string>
+    <string name="tone_business">Деловой</string>
     <string name="pron_toggle_on">🔤 Произн. ВКЛ</string>
     <string name="pron_toggle_off">🔤 Произн. ВЫКЛ</string>
     <string name="pron_toggle_pro">🔤 Произн. PRO</string>
@@ -36,8 +37,14 @@
     <string name="btn_speak_slow">0.7x Медл.</string>
     <string name="btn_retry_translate">🔄 Повторить перевод</string>
 
-    <string name="pick_lang_a">Выберите язык A</string>
-    <string name="pick_lang_b">Выберите язык B</string>
+    <string name="pick_lang_a">Выберите язык 1</string>
+    <string name="pick_lang_b">Выберите иностранный язык</string>
+    <string name="pick_default_foreign_title">Язык по умолчанию при запуске</string>
+    <string name="default_foreign_keep_last">🔄 Сохранять последний выбранный язык</string>
+    <string name="switch_save_as_default_foreign">Использовать этот язык по умолчанию при открытии</string>
+    <string name="badge_default_lang">[По умолч.]</string>
+    <string name="toast_default_foreign_saved">Язык по умолчанию при запуске: %1$s.</string>
+    <string name="toast_default_foreign_keep_last">Будет сохраняться последний использованный язык.</string>
     <string name="btn_close">Закрыть</string>
 
     <string name="banner_quota_free">Онлайн ИИ · Сегодня %1$d/%2$d · до %3$d симв.</string>
@@ -54,7 +61,7 @@
 
     <string name="offline_blocked_title">Требуется интернет</string>
     <string name="offline_blocked_message">Для точного ИИ-перевода требуется подключение к интернету.\n\nЕсли нет связи, откройте встроенный офлайн-разговорник (50 фраз)!</string>
-    <string name="btn_open_phrasebook">✈️ Разговорник (50)</string>
+    <string name="btn_open_phrasebook">Разговорник (50)</string>
 
     <string name="ad_blocked_title">Не удалось загрузить рекламу</string>
     <string name="ad_blocked_message">Проверьте интернет или отключите блокировщик рекламы / частный DNS и повторите.\n\nИли оформите PRO (₩4,900/мес) без рекламы!</string>
@@ -68,7 +75,7 @@
     <string name="quota_pro_daily_message">Дневной лимит PRO (%1$d) достигнут. Сбросится завтра.</string>
     <string name="quota_pro_monthly_message">Месячный лимит PRO (%1$d) достигнут. Сбросится 1-го числа.</string>
 
-    <string name="phrasebook_title">✈️ Офлайн-разговорник (50 фраз)</string>
+    <string name="phrasebook_title">Офлайн-разговорник (50 фраз)</string>
     <string name="phrasebook_subtitle">Работает без интернета · %1$s → %2$s</string>
     <string name="cat_basic">Базовые</string>
     <string name="cat_airport">Аэропорт</string>

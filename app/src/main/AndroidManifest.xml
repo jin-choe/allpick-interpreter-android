@@ -7,8 +7,9 @@
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
     <uses-permission android:name="com.android.vending.BILLING" />
 
-    <!-- Required on Android 11+ (API 30+) to bind built-in SpeechRecognizer and TextToSpeech engines -->
+    <!-- Required on Android 11+ (API 30+) to bind built-in SpeechRecognizer and Google TextToSpeech engines -->
     <queries>
+        <package android:name="com.google.android.tts" />
         <intent>
             <action android:name="android.speech.RecognitionService" />
         </intent>

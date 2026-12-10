@@ -5,6 +5,7 @@
     <string name="btn_pro_active">PRO ✓</string>
 
     <string name="cd_phrasebook">ऑफ़लाइन आपातकालीन वाक्यांश (50)</string>
+    <string name="cd_default_foreign_lang">डिफ़ॉल्ट विदेशी भाषा सेटिंग</string>
     <string name="cd_ui_language">ऐप भाषा</string>
     <string name="cd_face_to_face">आमने-सामने 180° मोड</string>
     <string name="cd_share_all">पूरी बातचीत साझा करें</string>
@@ -21,9 +22,9 @@
     <string name="empty_subtitle">20 भाषाओं में तेज़ ऑनलाइन AI वॉइस अनुवाद।\nऑटो बारी के लिए पिंग-पोंग चालू करें।</string>
     <string name="face_prompt_tap">%1$s बोलने के लिए टैप करें</string>
 
-    <string name="tone_polite">🎭 विनम्र</string>
-    <string name="tone_casual">🎭 मित्रवत</string>
-    <string name="tone_business">🎭 औपचारिक</string>
+    <string name="tone_polite">विनम्र</string>
+    <string name="tone_casual">मित्रवत</string>
+    <string name="tone_business">बिज़नेस</string>
     <string name="pron_toggle_on">🔤 उच्चारण ON</string>
     <string name="pron_toggle_off">🔤 उच्चारण OFF</string>
     <string name="pron_toggle_pro">🔤 उच्चारण PRO</string>
@@ -36,8 +37,14 @@
     <string name="btn_speak_slow">0.7x धीमा</string>
     <string name="btn_retry_translate">🔄 फिर अनुवाद करें</string>
 
-    <string name="pick_lang_a">भाषा A चुनें</string>
-    <string name="pick_lang_b">भाषा B चुनें</string>
+    <string name="pick_lang_a">भाषा 1 चुनें</string>
+    <string name="pick_lang_b">विदेशी भाषा चुनें</string>
+    <string name="pick_default_foreign_title">ऐप खोलने पर डिफ़ॉल्ट विदेशी भाषा</string>
+    <string name="default_foreign_keep_last">🔄 पिछली बार चुनी गई भाषा बनाए रखें</string>
+    <string name="switch_save_as_default_foreign">ऐप दोबारा खोलने पर इसी भाषा से शुरू करें</string>
+    <string name="badge_default_lang">[डिफ़ॉल्ट]</string>
+    <string name="toast_default_foreign_saved">डिफ़ॉल्ट विदेशी भाषा %1$s सेट की गई।</string>
+    <string name="toast_default_foreign_keep_last">ऐप खोलने पर पिछली इस्तेमाल की गई भाषा बनी रहेगी।</string>
     <string name="btn_close">बंद करें</string>
 
     <string name="banner_quota_free">ऑनलाइन AI · आज %1$d/%2$d · अधिकतम %3$d अक्षर</string>
@@ -54,7 +61,7 @@
 
     <string name="offline_blocked_title">इंटरनेट आवश्यक है</string>
     <string name="offline_blocked_message">सटीक AI अनुवाद के लिए इंटरनेट कनेक्शन आवश्यक है।\n\nनेटवर्क न होने पर 50 ऑफ़लाइन आपातकालीन वाक्यांश उपयोग करें!</string>
-    <string name="btn_open_phrasebook">✈️ आपातकालीन वाक्यांश</string>
+    <string name="btn_open_phrasebook">आपातकालीन वाक्यांश</string>
 
     <string name="ad_blocked_title">विज्ञापन लोड नहीं हो सका</string>
     <string name="ad_blocked_message">कृपया इंटरनेट या एड-ब्लॉकर / प्राइवेट DNS जाँचकर पुनः प्रयास करें।\n\nया विज्ञापन-मुक्त PRO (₩4,900/माह) चुनें!</string>
@@ -68,7 +75,7 @@
     <string name="quota_pro_daily_message">दैनिक PRO सीमा (%1$d) पूरी हुई। कल रीसेट होगा।</string>
     <string name="quota_pro_monthly_message">मासिक PRO सीमा (%1$d) पूरी हुई। अगले माह 1 तारीख को रीसेट होगा।</string>
 
-    <string name="phrasebook_title">✈️ ऑफ़लाइन आपातकालीन वाक्यांश (50)</string>
+    <string name="phrasebook_title">ऑफ़लाइन आपातकालीन वाक्यांश (50)</string>
     <string name="phrasebook_subtitle">100% ऑफ़लाइन · %1$s → %2$s</string>
     <string name="cat_basic">बुनियादी</string>
     <string name="cat_airport">एयरपोर्ट</string>

@@ -5,6 +5,7 @@
     <string name="btn_pro_active">PRO ✓</string>
 
     <string name="cd_phrasebook">50 ประโยคฉุกเฉินออฟไลน์</string>
+    <string name="cd_default_foreign_lang">ตั้งค่าภาษาต่างประเทศเริ่มต้น</string>
     <string name="cd_ui_language">เปลี่ยนภาษาแอป</string>
     <string name="cd_face_to_face">โหมดสนทนาหน้าชนหน้า 180°</string>
     <string name="cd_share_all">แชร์บทสนทนาทั้งหมด</string>
@@ -21,9 +22,9 @@
     <string name="empty_subtitle">ล่ามแปลเสียง AI ออนไลน์ความเร็วสูง 20 ภาษา\nเปิดปิงปองเพื่อสลับพูดอัตโนมัติ</string>
     <string name="face_prompt_tap">แตะเพื่อพูด%1$s</string>
 
-    <string name="tone_polite">🎭 สุภาพ</string>
-    <string name="tone_casual">🎭 กันเอง</string>
-    <string name="tone_business">🎭 ทางการ</string>
+    <string name="tone_polite">สุภาพ</string>
+    <string name="tone_casual">เป็นกันเอง</string>
+    <string name="tone_business">ธุรกิจ</string>
     <string name="pron_toggle_on">🔤 คำอ่าน เปิด</string>
     <string name="pron_toggle_off">🔤 คำอ่าน ปิด</string>
     <string name="pron_toggle_pro">🔤 คำอ่าน PRO</string>
@@ -36,8 +37,14 @@
     <string name="btn_speak_slow">0.7x ช้า</string>
     <string name="btn_retry_translate">🔄 แปลอีกครั้ง</string>
 
-    <string name="pick_lang_a">เลือกภาษา A</string>
-    <string name="pick_lang_b">เลือกภาษา B</string>
+    <string name="pick_lang_a">เลือกภาษา 1</string>
+    <string name="pick_lang_b">เลือกภาษาต่างประเทศ</string>
+    <string name="pick_default_foreign_title">ภาษาต่างประเทศเริ่มต้นเมื่อเปิดแอป</string>
+    <string name="default_foreign_keep_last">🔄 ใช้ภาษาต่างประเทศล่าสุดต่อไป</string>
+    <string name="switch_save_as_default_foreign">ตั้งเป็นภาษาเริ่มต้นทุกครั้งที่เปิดแอปใหม่</string>
+    <string name="badge_default_lang">[เริ่มต้น]</string>
+    <string name="toast_default_foreign_saved">ตั้งภาษาเริ่มต้นเมื่อเปิดแอปเป็น %1$s แล้ว</string>
+    <string name="toast_default_foreign_keep_last">จะคงภาษาต่างประเทศล่าสุดไว้เมื่อเปิดแอปใหม่</string>
     <string name="btn_close">ปิด</string>
 
     <string name="banner_quota_free">AI ออนไลน์ · วันนี้ %1$d/%2$d · สูงสุด %3$d ตัวอักษร</string>
@@ -54,7 +61,7 @@
 
     <string name="offline_blocked_title">ต้องเชื่อมต่ออินเทอร์เน็ต</string>
     <string name="offline_blocked_message">Allpick AI ต้องใช้อินเทอร์เน็ตเพื่อการแปล AI ที่แม่นยำ\n\nหากไม่มีสัญญาณ สามารถใช้ 50 ประโยคฉุกเฉินออฟไลน์ได้ทันที!</string>
-    <string name="btn_open_phrasebook">✈️ 50 ประโยคฉุกเฉิน</string>
+    <string name="btn_open_phrasebook">50 ประโยคฉุกเฉิน</string>
 
     <string name="ad_blocked_title">ไม่สามารถโหลดโฆษณาได้</string>
     <string name="ad_blocked_message">โปรดตรวจสอบอินเทอร์เน็ตหรือปิดตัวบล็อกโฆษณา / Private DNS แล้วลองใหม่\n\nหรือสมัคร PRO (₩4,900/เดือน) ไม่มีโฆษณา!</string>
@@ -68,7 +75,7 @@
     <string name="quota_pro_daily_message">ครบโควตา PRO รายวัน (%1$d ครั้ง) แล้ว จะรีเซ็ตพรุ่งนี้</string>
     <string name="quota_pro_monthly_message">ครบโควตา PRO รายเดือน (%1$d ครั้ง) แล้ว จะรีเซ็ตวันที่ 1 เดือนหน้า</string>
 
-    <string name="phrasebook_title">✈️ 50 ประโยคฉุกเฉินออฟไลน์</string>
+    <string name="phrasebook_title">50 ประโยคฉุกเฉินออฟไลน์</string>
     <string name="phrasebook_subtitle">ใช้งานออฟไลน์ 100% · %1$s → %2$s</string>
     <string name="cat_basic">พื้นฐาน</string>
     <string name="cat_airport">สนามบิน</string>

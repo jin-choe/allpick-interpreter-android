@@ -3,10 +3,12 @@ package org.allpick.interpreter
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Color
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.text.InputFilter
+import android.util.TypedValue
 import android.view.View
 import android.widget.EditText
 import android.widget.FrameLayout
@@ -14,6 +16,7 @@ import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.RadioButton
 import android.widget.RadioGroup
+import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
@@ -32,9 +35,12 @@ import java.util.Locale
 class MainActivity : AppCompatActivity(), LiveSpeechEngine.Callback {
 
     companion object {
-        private const val PREFS_UI = "allpick_interpreter_ui"
-        private const val KEY_LANG_A = "lang_a"
-        private const val KEY_LANG_B = "lang_b"
+        internal const val PREFS_UI = "allpick_interpreter_ui"
+        internal const val KEY_LANG_A = "lang_a"
+        internal const val KEY_LANG_B = "lang_b"
+        internal const val KEY_DEFAULT_FOREIGN_LANG = "default_foreign_lang"
+        internal const val KEY_STARTUP_PREF_MIGRATED_V2 = "startup_pref_migrated_v2"
+        internal const val VALUE_KEEP_LAST_FOREIGN = "__keep_last__"
         private const val KEY_PING_PONG = "ping_pong"
         private const val KEY_TONE = "translation_tone"
         private const val KEY_PRONUNCIATION = "show_pronunciation"
@@ -43,7 +49,7 @@ class MainActivity : AppCompatActivity(), LiveSpeechEngine.Callback {
     private lateinit var btnLangA: MaterialButton
     private lateinit var btnLangB: MaterialButton
     private lateinit var btnSwapLangs: ImageButton
-    private lateinit var btnPhrasebook: ImageButton
+    private lateinit var btnDefaultForeignLang: ImageButton
     private lateinit var btnUiLanguage: ImageButton
     private lateinit var btnFaceToFace: ImageButton
     private lateinit var btnShareAll: ImageButton
@@ -57,9 +63,15 @@ class MainActivity : AppCompatActivity(), LiveSpeechEngine.Callback {
 
     private lateinit var faceToFaceContainer: LinearLayout
     private lateinit var faceTopPane: LinearLayout
+    private lateinit var faceTopScroll: ScrollView
+    private lateinit var faceTopTapArea: LinearLayout
     private lateinit var tvFaceTopLang: TextView
     private lateinit var tvFaceTopMain: TextView
     private lateinit var tvFaceTopSub: TextView
+
+    private lateinit var faceBottomPane: LinearLayout
+    private lateinit var faceBottomScroll: ScrollView
+    private lateinit var faceBottomTapArea: LinearLayout
     private lateinit var tvFaceBottomLang: TextView
     private lateinit var tvFaceBottomMain: TextView
     private lateinit var tvFaceBottomSub: TextView
@@ -80,6 +92,7 @@ class MainActivity : AppCompatActivity(), LiveSpeechEngine.Callback {
 
     private var langA: SupportedLanguage = SupportedLanguage.DEFAULT_A
     private var langB: SupportedLanguage = SupportedLanguage.DEFAULT_B
+    private var defaultForeignSetting: String = SupportedLanguage.DEFAULT_B.code
     private var faceToFaceEnabled: Boolean = false
     private var pingPongEnabled: Boolean = true
     private var selectedTone: TranslationTone = TranslationTone.POLITE
@@ -109,7 +122,7 @@ class MainActivity : AppCompatActivity(), LiveSpeechEngine.Callback {
         setContentView(R.layout.activity_main)
 
         bindViews()
-        restoreUserPrefs()
+        restoreUserPrefs(isFreshAppLaunch = (savedInstanceState == null))
 
         adapter = ConversationAdapter(
             onSpeakNormalClick = { msg -> engine.speak(msg.translatedText, msg.targetLang, rate = 1.0f, triggerSideForPingPong = null) },
@@ -161,7 +174,7 @@ class MainActivity : AppCompatActivity(), LiveSpeechEngine.Callback {
         btnLangA = findViewById(R.id.btnLangA)
         btnLangB = findViewById(R.id.btnLangB)
         btnSwapLangs = findViewById(R.id.btnSwapLangs)
-        btnPhrasebook = findViewById(R.id.btnPhrasebook)
+        btnDefaultForeignLang = findViewById(R.id.btnDefaultForeignLang)
         btnUiLanguage = findViewById(R.id.btnUiLanguage)
         btnFaceToFace = findViewById(R.id.btnFaceToFace)
         btnShareAll = findViewById(R.id.btnShareAll)
@@ -175,9 +188,15 @@ class MainActivity : AppCompatActivity(), LiveSpeechEngine.Callback {
 
         faceToFaceContainer = findViewById(R.id.faceToFaceContainer)
         faceTopPane = findViewById(R.id.faceTopPane)
+        faceTopScroll = findViewById(R.id.faceTopScroll)
+        faceTopTapArea = findViewById(R.id.faceTopTapArea)
         tvFaceTopLang = findViewById(R.id.tvFaceTopLang)
         tvFaceTopMain = findViewById(R.id.tvFaceTopMain)
         tvFaceTopSub = findViewById(R.id.tvFaceTopSub)
+
+        faceBottomPane = findViewById(R.id.faceBottomPane)
+        faceBottomScroll = findViewById(R.id.faceBottomScroll)
+        faceBottomTapArea = findViewById(R.id.faceBottomTapArea)
         tvFaceBottomLang = findViewById(R.id.tvFaceBottomLang)
         tvFaceBottomMain = findViewById(R.id.tvFaceBottomMain)
         tvFaceBottomSub = findViewById(R.id.tvFaceBottomSub)
@@ -193,33 +212,64 @@ class MainActivity : AppCompatActivity(), LiveSpeechEngine.Callback {
         adBannerContainer = findViewById(R.id.adBannerContainer)
     }
 
-    private fun restoreUserPrefs() {
+    private fun restoreUserPrefs(isFreshAppLaunch: Boolean) {
         val prefs = getSharedPreferences(PREFS_UI, MODE_PRIVATE)
+        val sysCode = currentUiLangCode()
+        val homeFallback = SupportedLanguage.findByCode(sysCode, SupportedLanguage.DEFAULT_A)
+        val initialForeign = SupportedLanguage.defaultForeignForHome(homeFallback.code)
+
+        // One-time v1.4.3 migration: replace old hardcoded Russian default with user-configurable startup default (English)
+        if (!prefs.getBoolean(KEY_STARTUP_PREF_MIGRATED_V2, false)) {
+            val existingDefault = prefs.getString(KEY_DEFAULT_FOREIGN_LANG, null)
+            val resolvedDefault = existingDefault ?: initialForeign.code
+            prefs.edit()
+                .putString(KEY_DEFAULT_FOREIGN_LANG, resolvedDefault)
+                .putString(KEY_LANG_A, homeFallback.code)
+                .putString(KEY_LANG_B, resolvedDefault)
+                .putBoolean(KEY_STARTUP_PREF_MIGRATED_V2, true)
+                .apply()
+        }
+
+        defaultForeignSetting = prefs.getString(KEY_DEFAULT_FOREIGN_LANG, initialForeign.code) ?: initialForeign.code
         val savedA = prefs.getString(KEY_LANG_A, null)
         val savedB = prefs.getString(KEY_LANG_B, null)
-        if (savedA == null && savedB == null) {
-            val sysCode = currentUiLangCode()
-            val detectedA = SupportedLanguage.findByCode(sysCode, SupportedLanguage.DEFAULT_A)
-            langA = detectedA
-            langB = when (detectedA.code) {
-                "ko" -> SupportedLanguage.DEFAULT_B
-                "en" -> SupportedLanguage.DEFAULT_A
-                else -> SupportedLanguage.findByCode("en", SupportedLanguage.DEFAULT_B)
+
+        if (isFreshAppLaunch && defaultForeignSetting != VALUE_KEEP_LAST_FOREIGN) {
+            val pinnedForeign = SupportedLanguage.findByCode(defaultForeignSetting, initialForeign)
+            var resolvedA = SupportedLanguage.findByCode(savedA, homeFallback)
+            if (resolvedA.code == pinnedForeign.code) {
+                resolvedA = if (homeFallback.code != pinnedForeign.code) {
+                    homeFallback
+                } else {
+                    SupportedLanguage.defaultForeignForHome(pinnedForeign.code)
+                }
             }
+            langA = resolvedA
+            langB = pinnedForeign
+        } else if (savedA == null && savedB == null) {
+            langA = homeFallback
+            langB = initialForeign
         } else {
-            langA = SupportedLanguage.findByCode(savedA, SupportedLanguage.DEFAULT_A)
-            langB = SupportedLanguage.findByCode(savedB, SupportedLanguage.DEFAULT_B)
+            langA = SupportedLanguage.findByCode(savedA, homeFallback)
+            langB = SupportedLanguage.findByCode(savedB, initialForeign)
+            if (langA.code == langB.code) {
+                langB = SupportedLanguage.defaultForeignForHome(langA.code)
+            }
         }
+
         pingPongEnabled = prefs.getBoolean(KEY_PING_PONG, true)
         switchPingPong.isChecked = pingPongEnabled
         selectedTone = TranslationTone.fromApiValue(prefs.getString(KEY_TONE, TranslationTone.POLITE.apiValue))
         pronunciationEnabled = prefs.getBoolean(KEY_PRONUNCIATION, false)
+        saveUserPrefs()
     }
 
     private fun saveUserPrefs() {
         getSharedPreferences(PREFS_UI, MODE_PRIVATE).edit()
             .putString(KEY_LANG_A, langA.code)
             .putString(KEY_LANG_B, langB.code)
+            .putString(KEY_DEFAULT_FOREIGN_LANG, defaultForeignSetting)
+            .putBoolean(KEY_STARTUP_PREF_MIGRATED_V2, true)
             .putBoolean(KEY_PING_PONG, pingPongEnabled)
             .putString(KEY_TONE, selectedTone.apiValue)
             .putBoolean(KEY_PRONUNCIATION, pronunciationEnabled)
@@ -239,7 +289,7 @@ class MainActivity : AppCompatActivity(), LiveSpeechEngine.Callback {
             engine.setLanguagePair(langA, langB)
         }
 
-        btnPhrasebook.setOnClickListener { openEmergencyPhrasebook() }
+        btnDefaultForeignLang.setOnClickListener { showDefaultForeignLangPicker() }
         btnUiLanguage.setOnClickListener { showUiLanguagePicker() }
 
         btnFaceToFace.setOnClickListener {
@@ -304,7 +354,12 @@ class MainActivity : AppCompatActivity(), LiveSpeechEngine.Callback {
         btnSpeakA.setOnClickListener { handleSpeakTap(SpeakerSide.A) }
         btnSpeakB.setOnClickListener { handleSpeakTap(SpeakerSide.B) }
         btnKeyboardInput.setOnClickListener { showKeyboardTranslateDialog() }
+
+        // Both outer panes and inner scrollable tap areas trigger mic for their respective side
         faceTopPane.setOnClickListener { handleSpeakTap(SpeakerSide.B) }
+        faceTopTapArea.setOnClickListener { handleSpeakTap(SpeakerSide.B) }
+        faceBottomPane.setOnClickListener { handleSpeakTap(SpeakerSide.A) }
+        faceBottomTapArea.setOnClickListener { handleSpeakTap(SpeakerSide.A) }
     }
 
     private fun openEmergencyPhrasebook() {
@@ -581,13 +636,105 @@ class MainActivity : AppCompatActivity(), LiveSpeechEngine.Callback {
             .show()
     }
 
+    private fun showDefaultForeignLangPicker() {
+        val uiLang = currentUiLangCode()
+        val labels = mutableListOf<String>()
+        val codes = mutableListOf<String>()
+
+        labels.add(getString(R.string.default_foreign_keep_last))
+        codes.add(VALUE_KEEP_LAST_FOREIGN)
+
+        SupportedLanguage.ALL.forEach { lang ->
+            labels.add(lang.displayFull(uiLang))
+            codes.add(lang.code)
+        }
+
+        val checkedIndex = codes.indexOfFirst { it.equals(defaultForeignSetting, ignoreCase = true) }.coerceAtLeast(0)
+        MaterialAlertDialogBuilder(this)
+            .setTitle(getString(R.string.pick_default_foreign_title))
+            .setSingleChoiceItems(labels.toTypedArray(), checkedIndex) { dialog, which ->
+                val chosenCode = codes[which]
+                defaultForeignSetting = chosenCode
+                if (chosenCode == VALUE_KEEP_LAST_FOREIGN) {
+                    saveUserPrefs()
+                    Toast.makeText(this, R.string.toast_default_foreign_keep_last, Toast.LENGTH_SHORT).show()
+                } else {
+                    val picked = SupportedLanguage.findByCode(chosenCode, SupportedLanguage.DEFAULT_B)
+                    if (langA.code == picked.code) {
+                        val homeFallback = SupportedLanguage.findByCode(uiLang, SupportedLanguage.DEFAULT_A)
+                        langA = if (homeFallback.code != picked.code) {
+                            homeFallback
+                        } else {
+                            SupportedLanguage.defaultForeignForHome(picked.code)
+                        }
+                    }
+                    langB = picked
+                    saveUserPrefs()
+                    refreshLanguageLabels()
+                    engine.setLanguagePair(langA, langB)
+                    Toast.makeText(
+                        this,
+                        getString(R.string.toast_default_foreign_saved, picked.displayShort(uiLang)),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+                dialog.dismiss()
+            }
+            .setNegativeButton(R.string.btn_close, null)
+            .show()
+    }
+
     private fun showLanguagePicker(isSideA: Boolean) {
         val uiLang = currentUiLangCode()
-        val items = SupportedLanguage.ALL.map { it.displayFull(uiLang) }.toTypedArray()
+        val defaultBadge = getString(R.string.badge_default_lang)
+        val items = SupportedLanguage.ALL.map { lang ->
+            val base = lang.displayFull(uiLang)
+            if (!isSideA && defaultForeignSetting.equals(lang.code, ignoreCase = true)) {
+                "$base  $defaultBadge"
+            } else {
+                base
+            }
+        }.toTypedArray()
+
         val current = if (isSideA) langA else langB
         val checkedIndex = SupportedLanguage.ALL.indexOfFirst { it.code == current.code }.coerceAtLeast(0)
-        MaterialAlertDialogBuilder(this)
-            .setTitle(getString(if (isSideA) R.string.pick_lang_a else R.string.pick_lang_b))
+
+        var saveAsStartupDefaultSwitch: SwitchMaterial? = null
+        val customTitleView = if (!isSideA) {
+            val density = resources.displayMetrics.density
+            fun dp(v: Int) = (v * density).toInt()
+            LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(dp(22), dp(18), dp(22), dp(6))
+                val titleTv = TextView(this@MainActivity).apply {
+                    text = getString(R.string.pick_lang_b)
+                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
+                    setTypeface(null, android.graphics.Typeface.BOLD)
+                    setTextColor(ContextCompat.getColor(this@MainActivity, R.color.text_primary))
+                }
+                addView(titleTv)
+                val sw = SwitchMaterial(this@MainActivity).apply {
+                    text = getString(R.string.switch_save_as_default_foreign)
+                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
+                    setTextColor(ContextCompat.getColor(this@MainActivity, R.color.side_b_primary))
+                    isChecked = (defaultForeignSetting != VALUE_KEEP_LAST_FOREIGN)
+                    setPadding(0, dp(8), 0, 0)
+                }
+                saveAsStartupDefaultSwitch = sw
+                addView(sw)
+            }
+        } else {
+            null
+        }
+
+        val builder = MaterialAlertDialogBuilder(this)
+        if (customTitleView != null) {
+            builder.setCustomTitle(customTitleView)
+        } else {
+            builder.setTitle(getString(R.string.pick_lang_a))
+        }
+
+        builder
             .setSingleChoiceItems(items, checkedIndex) { dialog, which ->
                 val picked = SupportedLanguage.ALL[which]
                 if (isSideA) {
@@ -596,6 +743,14 @@ class MainActivity : AppCompatActivity(), LiveSpeechEngine.Callback {
                 } else {
                     if (picked.code == langA.code) langA = langB
                     langB = picked
+                    if (saveAsStartupDefaultSwitch?.isChecked == true) {
+                        defaultForeignSetting = picked.code
+                        Toast.makeText(
+                            this,
+                            getString(R.string.toast_default_foreign_saved, picked.displayShort(uiLang)),
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
                 }
                 saveUserPrefs()
                 refreshLanguageLabels()
@@ -652,20 +807,57 @@ class MainActivity : AppCompatActivity(), LiveSpeechEngine.Callback {
         if (faceToFaceEnabled) {
             normalChatContainer.visibility = View.GONE
             faceToFaceContainer.visibility = View.VISIBLE
-            btnFaceToFace.setColorFilter(ContextCompat.getColor(this, R.color.accent_amber))
+            btnFaceToFace.setBackgroundResource(R.drawable.bg_face_toggle_active)
+            btnFaceToFace.setColorFilter(Color.parseColor("#0F172A"))
         } else {
             normalChatContainer.visibility = View.VISIBLE
             faceToFaceContainer.visibility = View.GONE
-            btnFaceToFace.setColorFilter(ContextCompat.getColor(this, android.R.color.white))
+            btnFaceToFace.setBackgroundResource(R.drawable.bg_face_toggle_idle)
+            btnFaceToFace.setColorFilter(Color.WHITE)
         }
+    }
+
+    private fun setFacePaneText(
+        mainTv: TextView,
+        subTv: TextView,
+        scrollView: ScrollView,
+        mainText: String,
+        subText: String
+    ) {
+        mainTv.text = mainText
+        subTv.text = subText
+        subTv.visibility = if (subText.isBlank()) View.GONE else View.VISIBLE
+
+        val mainLen = mainText.length
+        val mainSp = when {
+            mainLen <= 26 -> 23f
+            mainLen <= 55 -> 19.5f
+            mainLen <= 95 -> 16.5f
+            else -> 14.5f
+        }
+        val subSp = if (subText.length > 75) 12f else 13f
+
+        mainTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, mainSp)
+        subTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, subSp)
+        scrollView.post { scrollView.scrollTo(0, 0) }
     }
 
     private fun resetFaceToFaceSubtitles() {
         val uiLang = currentUiLangCode()
-        tvFaceBottomMain.text = getString(R.string.face_prompt_tap, langA.labelForUi(uiLang))
-        tvFaceBottomSub.text = ""
-        tvFaceTopMain.text = getString(R.string.face_prompt_tap, langB.labelForUi(uiLang))
-        tvFaceTopSub.text = ""
+        setFacePaneText(
+            mainTv = tvFaceBottomMain,
+            subTv = tvFaceBottomSub,
+            scrollView = faceBottomScroll,
+            mainText = getString(R.string.face_prompt_tap, langA.labelForUi(uiLang)),
+            subText = ""
+        )
+        setFacePaneText(
+            mainTv = tvFaceTopMain,
+            subTv = tvFaceTopSub,
+            scrollView = faceTopScroll,
+            mainText = getString(R.string.face_prompt_tap, langB.labelForUi(uiLang)),
+            subText = ""
+        )
     }
 
     private fun applyEntitlementsUi(ent: InterpreterBillingManager.Entitlements) {
@@ -705,21 +897,23 @@ class MainActivity : AppCompatActivity(), LiveSpeechEngine.Callback {
         val blue = ContextCompat.getColorStateList(this, R.color.side_a_primary)
         val green = ContextCompat.getColorStateList(this, R.color.side_b_primary)
 
-        if (activeSide == SpeakerSide.A) {
-            btnSpeakA.backgroundTintList = red
-            btnSpeakA.text = getString(R.string.btn_listening_stop)
+        val labelA = if (activeSide == SpeakerSide.A) {
+            getString(R.string.btn_listening_stop)
         } else {
-            btnSpeakA.backgroundTintList = blue
-            btnSpeakA.text = getString(R.string.btn_speak_lang, langA.flag, langA.labelForUi(uiLang))
+            getString(R.string.btn_speak_lang, langA.flag, langA.labelForUi(uiLang))
         }
+        btnSpeakA.backgroundTintList = if (activeSide == SpeakerSide.A) red else blue
+        btnSpeakA.text = labelA
+        btnSpeakA.setTextSize(TypedValue.COMPLEX_UNIT_SP, if (labelA.length > 11) 12.5f else 14f)
 
-        if (activeSide == SpeakerSide.B) {
-            btnSpeakB.backgroundTintList = red
-            btnSpeakB.text = getString(R.string.btn_listening_stop)
+        val labelB = if (activeSide == SpeakerSide.B) {
+            getString(R.string.btn_listening_stop)
         } else {
-            btnSpeakB.backgroundTintList = green
-            btnSpeakB.text = getString(R.string.btn_speak_lang, langB.flag, langB.labelForUi(uiLang))
+            getString(R.string.btn_speak_lang, langB.flag, langB.labelForUi(uiLang))
         }
+        btnSpeakB.backgroundTintList = if (activeSide == SpeakerSide.B) red else green
+        btnSpeakB.text = labelB
+        btnSpeakB.setTextSize(TypedValue.COMPLEX_UNIT_SP, if (labelB.length > 11) 12.5f else 14f)
     }
 
     private fun shareText(text: String) {
@@ -740,8 +934,18 @@ class MainActivity : AppCompatActivity(), LiveSpeechEngine.Callback {
         updateSpeakButtonsState(activeSide)
         if (activeSide != null) {
             val lang = if (activeSide == SpeakerSide.A) langA else langB
+            val prompt = getString(R.string.live_listening_prompt, lang.flag, lang.labelForUi(currentUiLangCode()))
             tvLiveTranscript.visibility = View.VISIBLE
-            tvLiveTranscript.text = getString(R.string.live_listening_prompt, lang.flag, lang.labelForUi(currentUiLangCode()))
+            tvLiveTranscript.text = prompt
+            if (faceToFaceEnabled) {
+                if (activeSide == SpeakerSide.A) {
+                    tvFaceBottomSub.visibility = View.VISIBLE
+                    tvFaceBottomSub.text = prompt
+                } else {
+                    tvFaceTopSub.visibility = View.VISIBLE
+                    tvFaceTopSub.text = prompt
+                }
+            }
         } else {
             tvLiveTranscript.visibility = View.GONE
         }
@@ -762,8 +966,10 @@ class MainActivity : AppCompatActivity(), LiveSpeechEngine.Callback {
         tvLiveTranscript.text = "${lang.flag} $text"
         if (faceToFaceEnabled) {
             if (side == SpeakerSide.A) {
+                tvFaceBottomSub.visibility = View.VISIBLE
                 tvFaceBottomSub.text = text
             } else {
+                tvFaceTopSub.visibility = View.VISIBLE
                 tvFaceTopSub.text = text
             }
         }
@@ -781,15 +987,35 @@ class MainActivity : AppCompatActivity(), LiveSpeechEngine.Callback {
         ConversationHistoryStore.save(this, adapter.currentItems())
 
         if (message.side == SpeakerSide.A) {
-            tvFaceBottomSub.text = message.originalText
-            tvFaceBottomMain.text = message.originalText
-            tvFaceTopMain.text = message.translatedText
-            tvFaceTopSub.text = message.pronunciation.ifBlank { message.originalText }
+            setFacePaneText(
+                mainTv = tvFaceBottomMain,
+                subTv = tvFaceBottomSub,
+                scrollView = faceBottomScroll,
+                mainText = message.originalText,
+                subText = ""
+            )
+            setFacePaneText(
+                mainTv = tvFaceTopMain,
+                subTv = tvFaceTopSub,
+                scrollView = faceTopScroll,
+                mainText = message.translatedText,
+                subText = message.pronunciation.ifBlank { message.originalText }
+            )
         } else {
-            tvFaceTopSub.text = message.originalText
-            tvFaceTopMain.text = message.originalText
-            tvFaceBottomMain.text = message.translatedText
-            tvFaceBottomSub.text = message.pronunciation.ifBlank { message.originalText }
+            setFacePaneText(
+                mainTv = tvFaceTopMain,
+                subTv = tvFaceTopSub,
+                scrollView = faceTopScroll,
+                mainText = message.originalText,
+                subText = ""
+            )
+            setFacePaneText(
+                mainTv = tvFaceBottomMain,
+                subTv = tvFaceBottomSub,
+                scrollView = faceBottomScroll,
+                mainText = message.translatedText,
+                subText = message.pronunciation.ifBlank { message.originalText }
+            )
         }
 
         // Persist quota + turn counter immediately to disk
@@ -844,7 +1070,7 @@ class MainActivity : AppCompatActivity(), LiveSpeechEngine.Callback {
                     )
                 }
             }
-        }, 350L)
+        }, 420L)
     }
 
     override fun onError(message: String) {

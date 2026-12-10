@@ -7,6 +7,8 @@ import android.view.View
 import android.widget.FrameLayout
 import android.widget.ImageButton
 import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.TextView
 import androidx.test.core.app.ApplicationProvider
 import com.google.android.material.button.MaterialButton
 import org.junit.After
@@ -37,6 +39,7 @@ class InterpreterRuntimeTest {
         InterpreterAdManager.resetAllCountersForTests(context)
         InterpreterQuotaManager.resetForTests(context)
         ConversationHistoryStore.clear(context)
+        context.getSharedPreferences(MainActivity.PREFS_UI, Context.MODE_PRIVATE).edit().clear().commit()
     }
 
     @After
@@ -45,7 +48,7 @@ class InterpreterRuntimeTest {
     }
 
     @Test
-    fun mainActivity_launchesCleanlyWithAllControlsAndFaceToFaceToggle() {
+    fun mainActivity_launchesWithProminentFaceToFaceAdaptiveLongTextAndKoreanTones() {
         val config = Configuration(context.resources.configuration).apply {
             fontScale = 1.3f
             setLocale(Locale.KOREA)
@@ -55,41 +58,108 @@ class InterpreterRuntimeTest {
         val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
         val activity = controller.get()
 
+        val twoButtonRow = activity.findViewById<LinearLayout>(R.id.twoButtonRow)
         val btnSpeakA = activity.findViewById<MaterialButton>(R.id.btnSpeakA)
         val btnSpeakB = activity.findViewById<MaterialButton>(R.id.btnSpeakB)
+        val btnFace = activity.findViewById<ImageButton>(R.id.btnFaceToFace)
         val btnKeyboard = activity.findViewById<ImageButton>(R.id.btnKeyboardInput)
-        val btnPhrasebook = activity.findViewById<ImageButton>(R.id.btnPhrasebook)
+        val btnDefaultLang = activity.findViewById<ImageButton>(R.id.btnDefaultForeignLang)
         val btnUiLanguage = activity.findViewById<ImageButton>(R.id.btnUiLanguage)
         val btnTone = activity.findViewById<MaterialButton>(R.id.btnTonePicker)
         val btnPron = activity.findViewById<MaterialButton>(R.id.btnPronToggle)
-        val btnFace = activity.findViewById<ImageButton>(R.id.btnFaceToFace)
         val faceContainer = activity.findViewById<LinearLayout>(R.id.faceToFaceContainer)
         val faceTopPane = activity.findViewById<LinearLayout>(R.id.faceTopPane)
+        val faceTopScroll = activity.findViewById<ScrollView>(R.id.faceTopScroll)
+        val faceBottomScroll = activity.findViewById<ScrollView>(R.id.faceBottomScroll)
+        val tvFaceTopMain = activity.findViewById<TextView>(R.id.tvFaceTopMain)
+
+        // Airplane button removed; Default Foreign Language button & prominent center Face-to-Face icon present
+        assertEquals(0, activity.resources.getIdentifier("btnPhrasebook", "id", activity.packageName))
+        assertNotNull(btnDefaultLang)
+        assertEquals(View.VISIBLE, btnDefaultLang.visibility)
+        assertNotNull(btnFace)
+        assertEquals(twoButtonRow, btnFace.parent)
+        assertEquals(1, twoButtonRow.indexOfChild(btnFace)) // Centered right between Speak A (0) and Speak B (2)
 
         assertNotNull(btnSpeakA)
         assertNotNull(btnSpeakB)
         assertNotNull(btnKeyboard)
-        assertNotNull(btnPhrasebook)
         assertNotNull(btnUiLanguage)
         assertNotNull(btnTone)
         assertNotNull(btnPron)
-        assertEquals(View.VISIBLE, btnSpeakA.visibility)
-        assertEquals(View.VISIBLE, btnSpeakB.visibility)
-        assertEquals(View.VISIBLE, btnKeyboard.visibility)
-        assertEquals(View.VISIBLE, btnPhrasebook.visibility)
+        assertNotNull(faceTopScroll)
+        assertNotNull(faceBottomScroll)
         assertEquals(View.GONE, faceContainer.visibility)
 
+        // Toggle Face-to-Face split screen
         btnFace.performClick()
         assertEquals(View.VISIBLE, faceContainer.visibility)
         assertEquals(180f, faceTopPane.rotation, 0.01f)
 
-        // Tone cycles Polite -> Casual -> Business -> Polite
-        val initialTone = btnTone.text.toString()
+        // Long 135-char sentence scales down cleanly inside scrollable pane so text never clips
+        val shortSizePx = tvFaceTopMain.textSize
+        val longTranslation = "Thank you very much for taking the time to meet with our team today. Could you please review this business proposal and share feedback?"
+        activity.onTranslationCompleted(
+            ConversationMessage(
+                id = 100L,
+                side = SpeakerSide.A,
+                sourceLang = SupportedLanguage.DEFAULT_A,
+                targetLang = SupportedLanguage.DEFAULT_B,
+                originalText = "오늘 저희 팀과 시간을 내어 만나 주셔서 진심으로 감사드립니다. 이 제안서를 검토해 주시겠어요?",
+                translatedText = longTranslation
+            ),
+            replacedMessageId = null
+        )
+        assertEquals(longTranslation, tvFaceTopMain.text.toString())
+        assertTrue("Long text should auto-shrink below short prompt size", tvFaceTopMain.textSize < shortSizePx)
+
+        // Tone cycles exact Korean strings: 정중하게 -> 친근하게 -> 비즈니스 -> 정중하게
+        assertEquals("정중하게", btnTone.text.toString())
         btnTone.performClick()
-        val secondTone = btnTone.text.toString()
-        assertTrue(initialTone != secondTone)
+        assertEquals("친근하게", btnTone.text.toString())
+        btnTone.performClick()
+        assertEquals("비즈니스", btnTone.text.toString())
+        btnTone.performClick()
+        assertEquals("정중하게", btnTone.text.toString())
 
         controller.pause().stop().destroy()
+    }
+
+    @Test
+    fun startupDefaultForeignLanguage_migratesAwayFromRussianAndRestoresPinnedForeignOnReopen() {
+        val config = Configuration(context.resources.configuration).apply {
+            setLocale(Locale.KOREA)
+        }
+        context.resources.updateConfiguration(config, context.resources.displayMetrics)
+
+        // Simulate legacy v1.4.2 user who had old hardcoded "ru" saved before startup_pref_migrated_v2
+        val prefs = context.getSharedPreferences(MainActivity.PREFS_UI, Context.MODE_PRIVATE)
+        prefs.edit()
+            .putString(MainActivity.KEY_LANG_A, "ko")
+            .putString(MainActivity.KEY_LANG_B, "ru")
+            .commit()
+
+        val firstLaunch = Robolectric.buildActivity(MainActivity::class.java).setup()
+        val firstActivity = firstLaunch.get()
+        val btnLangB1 = firstActivity.findViewById<MaterialButton>(R.id.btnLangB)
+        assertTrue("Default foreign language should migrate to English instead of Russian", btnLangB1.text.toString().contains("영어"))
+        firstLaunch.pause().stop().destroy()
+
+        // User pins Japanese ("ja") as startup default, temporarily switches session lang_b to Thai ("th"), then closes & reopens app
+        prefs.edit()
+            .putString(MainActivity.KEY_DEFAULT_FOREIGN_LANG, "ja")
+            .putString(MainActivity.KEY_LANG_A, "ko")
+            .putString(MainActivity.KEY_LANG_B, "th")
+            .putBoolean(MainActivity.KEY_STARTUP_PREF_MIGRATED_V2, true)
+            .commit()
+
+        val secondLaunch = Robolectric.buildActivity(MainActivity::class.java).setup()
+        val secondActivity = secondLaunch.get()
+        val btnLangA2 = secondActivity.findViewById<MaterialButton>(R.id.btnLangA)
+        val btnLangB2 = secondActivity.findViewById<MaterialButton>(R.id.btnLangB)
+        assertTrue(btnLangA2.text.toString().contains("한국어"))
+        assertTrue("Reopening app must restore user's configured default foreign language (Japanese)", btnLangB2.text.toString().contains("일본어"))
+        secondLaunch.pause().stop().destroy()
     }
 
     @Test
@@ -238,15 +308,15 @@ class InterpreterRuntimeTest {
             sourceLang = SupportedLanguage.DEFAULT_A,
             targetLang = SupportedLanguage.DEFAULT_B,
             originalText = "안녕하세요",
-            translatedText = "Здравствуйте",
-            pronunciation = "즈드라스부이쪠"
+            translatedText = "Hello",
+            pronunciation = "헬로"
         )
         val failMsg = ConversationMessage(
             id = 11L,
             side = SpeakerSide.B,
             sourceLang = SupportedLanguage.DEFAULT_B,
             targetLang = SupportedLanguage.DEFAULT_A,
-            originalText = "Привет",
+            originalText = "Hello",
             translatedText = "",
             isFailed = true,
             failureReason = "offline"
@@ -254,8 +324,8 @@ class InterpreterRuntimeTest {
         ConversationHistoryStore.save(context, listOf(okMsg, failMsg))
         val restored = ConversationHistoryStore.load(context)
         assertEquals(1, restored.size)
-        assertEquals("Здравствуйте", restored[0].translatedText)
-        assertEquals("즈드라스부이쪠", restored[0].pronunciation)
+        assertEquals("Hello", restored[0].translatedText)
+        assertEquals("헬로", restored[0].pronunciation)
 
         // Online payload & JSON parsing
         val payload = OnlineAiInterpreterEngine.buildTranslatePayload(

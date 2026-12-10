@@ -19,7 +19,7 @@
         android:paddingEnd="10dp"
         android:paddingBottom="10dp">
 
-        <!-- Row 1: App Title + Quick Actions (Phrasebook, UI Lang, Face-to-Face, Share, PRO) -->
+        <!-- Row 1: App Title + Quick Actions (Default Foreign Lang, UI Lang, Share, PRO) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -39,13 +39,13 @@
                 android:textStyle="bold" />
 
             <ImageButton
-                android:id="@+id/btnPhrasebook"
+                android:id="@+id/btnDefaultForeignLang"
                 android:layout_width="36dp"
                 android:layout_height="36dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/cd_phrasebook"
+                android:contentDescription="@string/cd_default_foreign_lang"
                 android:padding="6dp"
-                android:src="@drawable/ic_phrasebook" />
+                android:src="@drawable/ic_default_lang" />
 
             <ImageButton
                 android:id="@+id/btnUiLanguage"
@@ -55,15 +55,6 @@
                 android:contentDescription="@string/cd_ui_language"
                 android:padding="6dp"
                 android:src="@drawable/ic_globe" />
-
-            <ImageButton
-                android:id="@+id/btnFaceToFace"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/cd_face_to_face"
-                android:padding="6dp"
-                android:src="@drawable/ic_face_to_face" />
 
             <ImageButton
                 android:id="@+id/btnShareAll"
@@ -107,9 +98,14 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
+                android:maxLines="1"
                 android:minHeight="42dp"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
                 android:textAllCaps="false"
                 android:textColor="#FFFFFF"
                 android:textSize="14sp"
@@ -119,10 +115,10 @@
 
             <ImageButton
                 android:id="@+id/btnSwapLangs"
-                android:layout_width="42dp"
-                android:layout_height="42dp"
-                android:layout_marginStart="6dp"
-                android:layout_marginEnd="6dp"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="5dp"
+                android:layout_marginEnd="5dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/cd_swap_languages"
                 android:padding="8dp"
@@ -133,9 +129,14 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
+                android:maxLines="1"
                 android:minHeight="42dp"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
                 android:textAllCaps="false"
                 android:textColor="#FFFFFF"
                 android:textSize="14sp"
@@ -230,7 +231,7 @@
             android:visibility="gone" />
     </FrameLayout>
 
-    <!-- Center Alternate Area: Face-to-Face 180-degree Split Screen -->
+    <!-- Center Alternate Area: Face-to-Face 180-degree Split Screen (Scrollable + Auto-Scaling so long sentences never clip) -->
     <LinearLayout
         android:id="@+id/faceToFaceContainer"
         android:layout_width="match_parent"
@@ -247,42 +248,72 @@
             android:background="@color/side_b_bg"
             android:clickable="true"
             android:focusable="true"
-            android:gravity="center"
+            android:gravity="center_horizontal"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:paddingStart="14dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="8dp">
 
             <TextView
                 android:id="@+id/tvFaceTopLang"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
                 android:textColor="@color/side_b_primary"
-                android:textSize="13sp"
+                android:textSize="12sp"
                 android:textStyle="bold" />
 
-            <TextView
-                android:id="@+id/tvFaceTopMain"
+            <ScrollView
+                android:id="@+id/faceTopScroll"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:gravity="center"
-                android:textColor="@color/text_primary"
-                android:textSize="24sp"
-                android:textStyle="bold" />
+                android:layout_height="0dp"
+                android:layout_marginTop="4dp"
+                android:layout_weight="1"
+                android:fillViewport="true"
+                android:scrollbars="vertical">
 
-            <TextView
-                android:id="@+id/tvFaceTopSub"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:gravity="center"
-                android:textColor="@color/text_secondary"
-                android:textSize="14sp" />
+                <LinearLayout
+                    android:id="@+id/faceTopTapArea"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+
+                    <TextView
+                        android:id="@+id/tvFaceTopMain"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:breakStrategy="simple"
+                        android:gravity="center"
+                        android:lineSpacingMultiplier="1.15"
+                        android:textColor="@color/text_primary"
+                        android:textSize="22sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvFaceTopSub"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:breakStrategy="simple"
+                        android:gravity="center"
+                        android:lineSpacingMultiplier="1.15"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </ScrollView>
         </LinearLayout>
 
         <View
             android:layout_width="match_parent"
             android:layout_height="2dp"
-            android:background="@color/divider_light" />
+            android:background="#CBD5E1" />
 
         <LinearLayout
             android:id="@+id/faceBottomPane"
@@ -290,36 +321,68 @@
             android:layout_height="0dp"
             android:layout_weight="1"
             android:background="@color/side_a_bg"
-            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_horizontal"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:paddingStart="14dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="8dp">
 
             <TextView
                 android:id="@+id/tvFaceBottomLang"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
                 android:textColor="@color/side_a_primary"
-                android:textSize="13sp"
+                android:textSize="12sp"
                 android:textStyle="bold" />
 
-            <TextView
-                android:id="@+id/tvFaceBottomMain"
+            <ScrollView
+                android:id="@+id/faceBottomScroll"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:gravity="center"
-                android:textColor="@color/text_primary"
-                android:textSize="24sp"
-                android:textStyle="bold" />
+                android:layout_height="0dp"
+                android:layout_marginTop="4dp"
+                android:layout_weight="1"
+                android:fillViewport="true"
+                android:scrollbars="vertical">
 
-            <TextView
-                android:id="@+id/tvFaceBottomSub"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:gravity="center"
-                android:textColor="@color/text_secondary"
-                android:textSize="14sp" />
+                <LinearLayout
+                    android:id="@+id/faceBottomTapArea"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+
+                    <TextView
+                        android:id="@+id/tvFaceBottomMain"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:breakStrategy="simple"
+                        android:gravity="center"
+                        android:lineSpacingMultiplier="1.15"
+                        android:textColor="@color/text_primary"
+                        android:textSize="22sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvFaceBottomSub"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:breakStrategy="simple"
+                        android:gravity="center"
+                        android:lineSpacingMultiplier="1.15"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </ScrollView>
         </LinearLayout>
     </LinearLayout>
 
@@ -336,7 +399,7 @@
         android:paddingEnd="10dp"
         android:paddingBottom="10dp">
 
-        <!-- Tone + Pronunciation Toggle + Ping-Pong Switch + Clear -->
+        <!-- Tone + Pronunciation Toggle + Ping-Pong Switch + Keyboard + Clear -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -347,8 +410,10 @@
                 android:id="@+id/btnTonePicker"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:includeFontPadding="false"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
+                android:maxLines="1"
                 android:minWidth="0dp"
                 android:minHeight="32dp"
                 android:paddingStart="10dp"
@@ -364,13 +429,15 @@
                 android:id="@+id/btnPronToggle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="6dp"
+                android:layout_marginStart="5dp"
+                android:includeFontPadding="false"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
+                android:maxLines="1"
                 android:minWidth="0dp"
                 android:minHeight="32dp"
-                android:paddingStart="10dp"
-                android:paddingEnd="10dp"
+                android:paddingStart="9dp"
+                android:paddingEnd="9dp"
                 android:textAllCaps="false"
                 android:textColor="@color/text_primary"
                 android:textSize="11sp"
@@ -388,23 +455,33 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checked="true"
+                android:maxLines="1"
                 android:text="@string/label_ping_pong"
                 android:textColor="@color/text_primary"
                 android:textSize="11sp"
                 android:textStyle="bold" />
 
             <ImageButton
-                android:id="@+id/btnClearChat"
+                android:id="@+id/btnKeyboardInput"
                 android:layout_width="34dp"
                 android:layout_height="34dp"
                 android:layout_marginStart="2dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_keyboard_input"
+                android:padding="5dp"
+                android:src="@drawable/ic_keyboard" />
+
+            <ImageButton
+                android:id="@+id/btnClearChat"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/cd_clear_chat"
                 android:padding="5dp"
                 android:src="@drawable/ic_clear" />
         </LinearLayout>
 
-        <!-- Dual Big Speak Buttons + Center Keyboard Input -->
+        <!-- Dual Big Speak Buttons + Prominent Center Top/Bottom (Face-to-Face) Split Icon Button -->
         <LinearLayout
             android:id="@+id/twoButtonRow"
             android:layout_width="match_parent"
@@ -419,24 +496,32 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="6dp"
                 android:layout_weight="1"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
+                android:maxLines="2"
                 android:minHeight="58dp"
+                android:paddingStart="10dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="10dp"
+                android:paddingBottom="6dp"
                 android:textAllCaps="false"
                 android:textColor="#FFFFFF"
-                android:textSize="15sp"
+                android:textSize="14sp"
                 android:textStyle="bold"
                 app:backgroundTint="@color/side_a_primary"
                 app:cornerRadius="16dp" />
 
             <ImageButton
-                android:id="@+id/btnKeyboardInput"
-                android:layout_width="46dp"
-                android:layout_height="54dp"
-                android:background="@drawable/bg_live_banner"
-                android:contentDescription="@string/cd_keyboard_input"
-                android:padding="10dp"
-                android:src="@drawable/ic_keyboard" />
+                android:id="@+id/btnFaceToFace"
+                android:layout_width="52dp"
+                android:layout_height="58dp"
+                android:background="@drawable/bg_face_toggle_idle"
+                android:contentDescription="@string/cd_face_to_face"
+                android:padding="12dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_face_to_face" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSpeakB"
@@ -444,12 +529,19 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
                 android:layout_weight="1"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
+                android:maxLines="2"
                 android:minHeight="58dp"
+                android:paddingStart="10dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="10dp"
+                android:paddingBottom="6dp"
                 android:textAllCaps="false"
                 android:textColor="#FFFFFF"
-                android:textSize="15sp"
+                android:textSize="14sp"
                 android:textStyle="bold"
                 app:backgroundTint="@color/side_b_primary"
                 app:cornerRadius="16dp" />

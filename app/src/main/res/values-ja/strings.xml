@@ -5,6 +5,7 @@
     <string name="btn_pro_active">PRO ✓</string>
 
     <string name="cd_phrasebook">オフライン緊急フレーズ50選</string>
+    <string name="cd_default_foreign_lang">起動時の基本外国語を設定</string>
     <string name="cd_ui_language">表示言語を変更</string>
     <string name="cd_face_to_face">対面180°分割モード</string>
     <string name="cd_share_all">会話全体を共有</string>
@@ -21,9 +22,9 @@
     <string name="empty_subtitle">20言語対応の超高速オンラインAI音声通訳。\nピンポンをONにすると自動で交互に聞き取ります。</string>
     <string name="face_prompt_tap">タップして%1$sで話す</string>
 
-    <string name="tone_polite">🎭 丁寧</string>
-    <string name="tone_casual">🎭 親しみ</string>
-    <string name="tone_business">🎭 ビジネス</string>
+    <string name="tone_polite">丁寧に</string>
+    <string name="tone_casual">親しみやすく</string>
+    <string name="tone_business">ビジネス</string>
     <string name="pron_toggle_on">🔤 発音 ON</string>
     <string name="pron_toggle_off">🔤 発音 OFF</string>
     <string name="pron_toggle_pro">🔤 発音 PRO</string>
@@ -37,7 +38,13 @@
     <string name="btn_retry_translate">🔄 再翻訳</string>
 
     <string name="pick_lang_a">言語 1 を選択</string>
-    <string name="pick_lang_b">言語 2 を選択</string>
+    <string name="pick_lang_b">外国語（言語 2）を選択</string>
+    <string name="pick_default_foreign_title">起動時の基本外国語設定</string>
+    <string name="default_foreign_keep_last">🔄 最後に使った外国語を維持</string>
+    <string name="switch_save_as_default_foreign">アプリ再起動時もこの外国語を基本にする</string>
+    <string name="badge_default_lang">[基本]</string>
+    <string name="toast_default_foreign_saved">起動時の基本外国語を %1$s に設定しました。</string>
+    <string name="toast_default_foreign_keep_last">再起動時は最後に使った外国語を維持します。</string>
     <string name="btn_close">閉じる</string>
 
     <string name="banner_quota_free">オンラインAI · 本日 %1$d/%2$d回 · 最大%3$d文字</string>
@@ -54,7 +61,7 @@
 
     <string name="offline_blocked_title">インターネット接続が必要です</string>
     <string name="offline_blocked_message">Allpick AI 同時通訳は正確なAI翻訳のためオンライン接続が必要です。\n\n圏外の場合は内蔵の「オフライン緊急フレーズ50選」をご利用ください！</string>
-    <string name="btn_open_phrasebook">✈️ 緊急フレーズ50選</string>
+    <string name="btn_open_phrasebook">緊急フレーズ50選</string>
 
     <string name="ad_blocked_title">広告を読み込めません</string>
     <string name="ad_blocked_message">ネット接続または広告ブロッカー/プライベートDNSを確認して再試行してください。\n\nまたはPRO(月額₩4,900)で広告を完全非表示にできます！</string>
@@ -68,7 +75,7 @@
     <string name="quota_pro_daily_message">本日のPRO上限(%1$d回)に達しました。明日リセットされます。</string>
     <string name="quota_pro_monthly_message">今月のPRO上限(%1$d回)に達しました。来月1日にリセットされます。</string>
 
-    <string name="phrasebook_title">✈️ オフライン緊急フレーズ (50選)</string>
+    <string name="phrasebook_title">オフライン緊急フレーズ (50選)</string>
     <string name="phrasebook_subtitle">100%オフライン対応 · %1$s → %2$s (タップで再生)</string>
     <string name="cat_basic">基本/買物</string>
     <string name="cat_airport">空港</string>

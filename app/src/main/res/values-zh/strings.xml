@@ -5,6 +5,7 @@
     <string name="btn_pro_active">PRO ✓</string>
 
     <string name="cd_phrasebook">离线应急常用语 50句</string>
+    <string name="cd_default_foreign_lang">设置启动默认外语</string>
     <string name="cd_ui_language">切换界面语言</string>
     <string name="cd_face_to_face">面对面 180° 分屏模式</string>
     <string name="cd_share_all">分享全部对话</string>
@@ -21,9 +22,9 @@
     <string name="empty_subtitle">20种语言超快在线AI语音同声传译。\n开启轮流模式即可自动交替收音。</string>
     <string name="face_prompt_tap">点击说%1$s</string>
 
-    <string name="tone_polite">🎭 礼貌</string>
-    <string name="tone_casual">🎭 随和</string>
-    <string name="tone_business">🎭 商务</string>
+    <string name="tone_polite">礼貌</string>
+    <string name="tone_casual">亲切</string>
+    <string name="tone_business">商务</string>
     <string name="pron_toggle_on">🔤 发音 开</string>
     <string name="pron_toggle_off">🔤 发音 关</string>
     <string name="pron_toggle_pro">🔤 发音 PRO</string>
@@ -37,7 +38,13 @@
     <string name="btn_retry_translate">🔄 重新翻译</string>
 
     <string name="pick_lang_a">选择语言 1</string>
-    <string name="pick_lang_b">选择语言 2</string>
+    <string name="pick_lang_b">选择外语（语言 2）</string>
+    <string name="pick_default_foreign_title">设置启动默认外语</string>
+    <string name="default_foreign_keep_last">🔄 保持上次使用的外语</string>
+    <string name="switch_save_as_default_foreign">重新打开应用时默认使用此外语</string>
+    <string name="badge_default_lang">[默认]</string>
+    <string name="toast_default_foreign_saved">已将启动默认外语设为 %1$s。</string>
+    <string name="toast_default_foreign_keep_last">重新打开应用时将保持上次使用的外语。</string>
     <string name="btn_close">关闭</string>
 
     <string name="banner_quota_free">在线AI · 今日 %1$d/%2$d次 · 单次限%3$d字</string>
@@ -54,7 +61,7 @@
 
     <string name="offline_blocked_title">需要连接互联网</string>
     <string name="offline_blocked_message">Allpick AI 同声传译需要联网以提供高质量AI翻译。\n\n若当前无网络，可使用内置的「50句离线应急常用语」！</string>
-    <string name="btn_open_phrasebook">✈️ 打开应急常用语</string>
+    <string name="btn_open_phrasebook">打开应急常用语</string>
 
     <string name="ad_blocked_title">无法加载广告</string>
     <string name="ad_blocked_message">请检查网络连接或关闭广告拦截软件/私人DNS后重试。\n\n也可订阅 PRO（月费₩4,900）彻底去除所有广告！</string>
@@ -68,7 +75,7 @@
     <string name="quota_pro_daily_message">已达今日 PRO 限额（%1$d次），明日零点自动重置。</string>
     <string name="quota_pro_monthly_message">已达本月 PRO 限额（%1$d次），下月1日自动重置。</string>
 
-    <string name="phrasebook_title">✈️ 离线应急常用语 (50句)</string>
+    <string name="phrasebook_title">离线应急常用语 (50句)</string>
     <string name="phrasebook_subtitle">完全离线可用 · %1$s → %2$s（点击播放语音）</string>
     <string name="cat_basic">基础/购物</string>
     <string name="cat_airport">机场</string>

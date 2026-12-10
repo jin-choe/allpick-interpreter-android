@@ -12,7 +12,7 @@ data class SupportedLanguage(
     val ttsLocale: Locale
 ) {
     /**
-     * Shows the language in its own native script (e.g. 🇰🇷 한국어, 🇷🇺 Русский, 🇨🇳 中文)
+     * Shows the language in its own native script (e.g. 🇰🇷 한국어, 🇺🇸 English, 🇨🇳 中文)
      * or Korean when UI locale is Korean, so users worldwide can always identify any language cleanly.
      */
     fun displayShort(uiLangCode: String = Locale.getDefault().language): String {
@@ -35,12 +35,12 @@ data class SupportedLanguage(
     companion object {
         val ALL: List<SupportedLanguage> = listOf(
             SupportedLanguage("ko", "🇰🇷", "한국어", "Korean", "한국어", "ko-KR", Locale.KOREA),
-            SupportedLanguage("ru", "🇷🇺", "러시아어", "Russian", "Русский", "ru-RU", Locale("ru", "RU")),
             SupportedLanguage("en", "🇺🇸", "영어", "English", "English", "en-US", Locale.US),
-            SupportedLanguage("zh", "🇨🇳", "중국어", "Chinese", "中文", "zh-CN", Locale.SIMPLIFIED_CHINESE),
             SupportedLanguage("ja", "🇯🇵", "일본어", "Japanese", "日本語", "ja-JP", Locale.JAPAN),
+            SupportedLanguage("zh", "🇨🇳", "중국어", "Chinese", "中文", "zh-CN", Locale.SIMPLIFIED_CHINESE),
             SupportedLanguage("vi", "🇻🇳", "베트남어", "Vietnamese", "Tiếng Việt", "vi-VN", Locale("vi", "VN")),
             SupportedLanguage("th", "🇹🇭", "태국어", "Thai", "ไทย", "th-TH", Locale("th", "TH")),
+            SupportedLanguage("ru", "🇷🇺", "러시아어", "Russian", "Русский", "ru-RU", Locale("ru", "RU")),
             SupportedLanguage("es", "🇪🇸", "스페인어", "Spanish", "Español", "es-ES", Locale("es", "ES")),
             SupportedLanguage("fr", "🇫🇷", "프랑스어", "French", "Français", "fr-FR", Locale.FRANCE),
             SupportedLanguage("de", "🇩🇪", "독일어", "German", "Deutsch", "de-DE", Locale.GERMANY),
@@ -56,8 +56,16 @@ data class SupportedLanguage(
             SupportedLanguage("cs", "🇨🇿", "체코어", "Czech", "Čeština", "cs-CZ", Locale("cs", "CZ"))
         )
 
-        val DEFAULT_A: SupportedLanguage = ALL[0] // Korean
-        val DEFAULT_B: SupportedLanguage = ALL[1] // Russian
+        val DEFAULT_A: SupportedLanguage = ALL[0] // Korean (ko)
+        val DEFAULT_B: SupportedLanguage = ALL[1] // English (en)
+
+        fun defaultForeignForHome(homeCode: String): SupportedLanguage {
+            return if (homeCode.equals("en", ignoreCase = true)) {
+                DEFAULT_A // Korean
+            } else {
+                DEFAULT_B // English
+            }
+        }
 
         fun findByCode(code: String?, fallback: SupportedLanguage): SupportedLanguage {
             if (code.isNullOrBlank()) return fallback
