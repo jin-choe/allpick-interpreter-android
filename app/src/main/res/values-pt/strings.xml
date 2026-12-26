@@ -111,7 +111,7 @@
 
     <string name="plan_pro_yearly_title">PRO Anual</string>
     <string name="plan_pro_yearly_badge">MELHOR · -32%</string>
-    <string name="price_pro_yearly_default">₩39,900 / ano</string>
+    <string name="price_pro_yearly_default">₩40,000 / ano</string>
     <string name="plan_pro_yearly_desc">Economize 32% em relação ao plano mensal. Cancele quando quiser no Google Play.</string>
 
     <string name="btn_restore_purchases">Restaurar</string>

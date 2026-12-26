@@ -7,7 +7,7 @@ import java.util.UUID
 /**
  * Fair-Use & Anti-Abuse Quota Manager:
  * - Free tier: max 30 turns/day, max 80 characters/turn
- * - Pro subscription (₩4,900/mo or ₩29,000/yr): max 120 turns/day, 1,500 turns/month, max 150 characters/turn
+ * - Pro subscription (₩4,900/mo or ₩40,000/yr): max 120 turns/day, 1,500 turns/month, max 150 characters/turn
  * Guarantees unit-economics profitability even under extreme heavy usage.
  */
 object InterpreterQuotaManager {

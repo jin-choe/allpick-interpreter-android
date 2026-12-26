@@ -1,8 +1,8 @@
 /**
- * Allpick Interpreter - Online AI Translation Proxy v3.0 (Cloudflare Worker -> OpenAI)
+ * Allpick Interpreter - Online AI Translation Proxy v3.1 (Cloudflare Worker -> OpenAI gpt-6-luna, reasoning OFF)
  *
  * Cost & Anti-Abuse Protections:
- *  - Engine: OpenAI Chat Completions API (default: gpt-4o-mini, $0.15/1M in, $0.60/1M out)
+ *  - Engine: OpenAI Chat Completions API (default: gpt-6-luna with reasoning_effort="none", $0.10/1M in, $0.50/1M out)
  *    * Zero accidental Gemini billing (OpenAI prepaid credit hard-cap friendly!)
  *  - 24h Cloudflare Edge Cache for repeated phrases (₩0 API cost on cache HIT)
  *  - Requires X-App-Client: allpick-interpreter-android header (+ optional APP_SHARED_SECRET)
@@ -25,10 +25,10 @@
  *  - OPENAI_API_KEY (required, Secret)
  *  - ADMIN_TOKEN (optional, Secret for /api/admin/stats)
  *  - APP_SHARED_SECRET (optional, Secret)
- *  - OPENAI_MODEL (optional, defaults to "gpt-4o-mini")
+ *  - OPENAI_MODEL (optional, defaults to "gpt-6-luna")
  */
 
-const DEFAULT_OPENAI_MODEL = "gpt-4o-mini";
+const DEFAULT_OPENAI_MODEL = "gpt-6-luna";
 const FALLBACK_OPENAI_MODEL = "gpt-5.4-nano";
 const OPENAI_API_URL = "https://api.openai.com/v1/chat/completions";
 const ALLOWED_CLIENT = "allpick-interpreter-android";
@@ -43,10 +43,10 @@ const PER_CLIENT_PER_HOUR = 60;
 const PER_IP_PER_HOUR = 80;
 const GLOBAL_ISOLATE_PER_HOUR = 400;
 
-// Conservative pricing constants for real-time spend visibility (KRW @ 1450/$)
+// Conservative pricing constants for real-time spend visibility (KRW @ 1450/$, gpt-6-luna short context)
 const KRW_PER_USD = 1450;
-const COST_IN_PER_1M_USD = 0.15;
-const COST_OUT_PER_1M_USD = 0.60;
+const COST_IN_PER_1M_USD = 0.10;
+const COST_OUT_PER_1M_USD = 0.50;
 
 // In-memory isolate sliding-window & telemetry stores
 const clientBuckets = new Map();
@@ -65,18 +65,20 @@ const telemetry = {
   callers: new Map(), // key -> { ip, country, deviceId, tier, reqs, openaiCalls, cacheHits, inTok, outTok, lastSeen }
 };
 
-function corsHeaders(cacheStatus = "BYPASS") {
-  return {
+function corsHeaders(cacheStatus = "BYPASS", modelUsed = "") {
+  const h = {
     "Access-Control-Allow-Origin": "*",
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, X-App-Client, X-App-Secret, X-Device-Id, X-Admin-Token",
     "Content-Type": "application/json; charset=utf-8",
     "X-Allpick-Cache": cacheStatus,
   };
+  if (modelUsed) h["X-Allpick-Model"] = modelUsed;
+  return h;
 }
 
-function jsonResponse(data, status = 200, cacheStatus = "BYPASS") {
-  return new Response(JSON.stringify(data), { status, headers: corsHeaders(cacheStatus) });
+function jsonResponse(data, status = 200, cacheStatus = "BYPASS", modelUsed = "") {
+  return new Response(JSON.stringify(data), { status, headers: corsHeaders(cacheStatus, modelUsed) });
 }
 
 function parseCsvSet(raw) {
@@ -199,7 +201,7 @@ async function sha256Hex(str) {
 }
 
 async function callOpenAi(apiKey, model, systemPrompt, userPrompt, maxTokens, jsonMode) {
-  const isGpt5 = /^gpt-5/i.test(model);
+  const isReasoningFamily = /^gpt-[56]/i.test(model);
   const payload = {
     model,
     messages: [
@@ -208,9 +210,12 @@ async function callOpenAi(apiKey, model, systemPrompt, userPrompt, maxTokens, js
     ],
   };
 
-  if (isGpt5) {
+  if (isReasoningFamily) {
     payload.reasoning_effort = "none";
     payload.max_completion_tokens = maxTokens;
+    if (/^gpt-6/i.test(model)) {
+      payload.temperature = 0.1;
+    }
   } else {
     payload.temperature = 0.1;
     payload.max_tokens = maxTokens;
@@ -256,9 +261,10 @@ export default {
       return jsonResponse({
         ok: true,
         service: "allpick-interpreter-api",
-        version: "3.0",
+        version: "3.1",
         provider: "openai",
         model: activeModel,
+        reasoningEffort: /^gpt-[56]/i.test(activeModel) ? "none" : "n/a",
         hasOpenAi: Boolean(env.OPENAI_API_KEY),
         emergencyShutdown: String(env.EMERGENCY_SHUTDOWN || "").toLowerCase() === "true",
         limits: {
@@ -294,7 +300,7 @@ export default {
       const totalReqs = Math.max(1, telemetry.openaiCalls + telemetry.cacheHits);
       return jsonResponse({
         ok: true,
-        version: "3.0",
+        version: "3.1",
         provider: "openai",
         model: activeModel,
         startedAt: telemetry.startedAt,
@@ -391,7 +397,7 @@ export default {
 
     // 3. 24-Hour Cloudflare Edge Cache check (₩0 OpenAI cost on repeated travel phrases!)
     const cacheSig = await sha256Hex(
-      `v3|${activeModel}|${sourceName}|${targetName}|${tone}|${includePronunciation ? 1 : 0}|${cleanText.toLowerCase()}`
+      `v4|${activeModel}|${sourceName}|${targetName}|${tone}|${includePronunciation ? 1 : 0}|${cleanText.toLowerCase()}`
     );
     const cacheReq = new Request(`https://cache.allpick-interpreter.internal/t/${cacheSig}`, { method: "GET" });
     const cache = caches.default;
@@ -542,7 +548,7 @@ export default {
         }
       }
 
-      return jsonResponse({ ...resultPayload, truncated }, 200, "MISS");
+      return jsonResponse({ ...resultPayload, truncated }, 200, "MISS", ai.usedModel);
     } catch (err) {
       telemetry.errorCount += 1;
       logEvent({ event: "exception", ip, country, deviceId: devId, error: String(err).slice(0, 120) });

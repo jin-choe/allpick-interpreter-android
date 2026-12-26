@@ -88,7 +88,7 @@ object ProPlanDialog {
         )
         root.addView(monthlyCard)
 
-        // Card 2: Yearly PRO (₩29,000 / year — ~50% OFF BEST)
+        // Card 2: Yearly PRO (₩40,000 / year — 32% OFF BEST)
         val yearlyCard = createPlanCard(
             activity = activity,
             title = activity.getString(R.string.plan_pro_yearly_title),

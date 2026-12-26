@@ -111,7 +111,7 @@
 
     <string name="plan_pro_yearly_title">年度 PRO</string>
     <string name="plan_pro_yearly_badge">推荐 · 6.8折</string>
-    <string name="price_pro_yearly_default">₩39,900 / 年</string>
+    <string name="price_pro_yearly_default">₩40,000 / 年</string>
     <string name="plan_pro_yearly_desc">相比月付立省 32%，畅享全部 PRO 权益，随时可在 Google Play 取消。</string>
 
     <string name="btn_restore_purchases">恢复购买</string>

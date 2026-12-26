@@ -111,8 +111,8 @@
 
     <string name="plan_pro_yearly_title">Yearly PRO</string>
     <string name="plan_pro_yearly_badge">BEST · 32% OFF</string>
-    <string name="price_pro_yearly_default">₩39,900 / year</string>
-    <string name="plan_pro_yearly_desc">Save 32% vs monthly (~₩3,325/month). Cancel anytime on Google Play.</string>
+    <string name="price_pro_yearly_default">₩40,000 / year</string>
+    <string name="plan_pro_yearly_desc">Save 32% vs monthly (~₩3,333/month). Cancel anytime on Google Play.</string>
 
     <string name="btn_restore_purchases">Restore</string>
     <string name="restore_success">Your subscription has been restored!</string>

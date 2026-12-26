@@ -111,7 +111,7 @@
 
     <string name="plan_pro_yearly_title">PRO รายปี</string>
     <string name="plan_pro_yearly_badge">คุ้มที่สุด · ลด 32%</string>
-    <string name="price_pro_yearly_default">₩39,900 / ปี</string>
+    <string name="price_pro_yearly_default">₩40,000 / ปี</string>
     <string name="plan_pro_yearly_desc">ประหยัด 32% เทียบกับรายเดือน ครบทุกสิทธิ์ PRO ยกเลิกได้ตลอดเวลาใน Google Play</string>
 
     <string name="btn_restore_purchases">กู้คืนการซื้อ</string>

@@ -19,11 +19,11 @@ import com.android.billingclient.api.QueryPurchasesParams
 import java.util.concurrent.CopyOnWriteArrayList
 
 /**
- * Google Play Billing Manager (Play Billing Library 7.1.1) — Sustainable Subscription Model:
+ * Google Play Billing Manager (Play Billing Library 8.0.0) — Sustainable Subscription Model:
  * - Product ID: `allpick_interpreter_pro` (SUBS)
  * - Base plans:
  *     - `monthly`: ₩4,900 / month
- *     - `yearly`:  ₩39,900 / year (~32% discount)
+ *     - `yearly`:  ₩40,000 / year (~32% discount)
  * - Benefits: Zero ads, 1,500 turns/month (120/day), up to 150 chars/turn, phonetic pronunciation guide.
  */
 object InterpreterBillingManager {

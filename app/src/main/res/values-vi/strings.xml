@@ -111,7 +111,7 @@
 
     <string name="plan_pro_yearly_title">PRO Hàng năm</string>
     <string name="plan_pro_yearly_badge">TỐT NHẤT · -32%</string>
-    <string name="price_pro_yearly_default">₩39,900 / năm</string>
+    <string name="price_pro_yearly_default">₩40,000 / năm</string>
     <string name="plan_pro_yearly_desc">Tiết kiệm 32% so với gói tháng với toàn bộ quyền lợi PRO. Hủy bất cứ lúc nào trên Google Play.</string>
 
     <string name="btn_restore_purchases">Khôi phục</string>
