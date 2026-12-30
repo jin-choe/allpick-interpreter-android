@@ -38,6 +38,7 @@ class InterpreterRuntimeTest {
         InterpreterBillingManager.setProForState(context, false)
         InterpreterAdManager.resetAllCountersForTests(context)
         InterpreterQuotaManager.resetForTests(context)
+        AppFeedbackHelper.resetForTest(context)
         ConversationHistoryStore.clear(context)
         context.getSharedPreferences(MainActivity.PREFS_UI, Context.MODE_PRIVATE).edit().clear().commit()
     }
@@ -346,5 +347,40 @@ class InterpreterRuntimeTest {
         assertNotNull(parsed)
         assertEquals("今天午饭吃了什么？", parsed!!.translatedText)
         assertEquals("진티엔 우판 츠 선머 러?", parsed.pronunciation)
+    }
+
+    @Test
+    fun feedbackHelper_enforces30DayCooldownBugReportIntentAndCleanPhrasebookSubtitle() {
+        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        val activity = controller.get()
+
+        // Bug report link is visible and clickable on MainActivity
+        val bugLink = activity.findViewById<TextView>(R.id.tvBugReportLink)
+        assertNotNull(bugLink)
+        assertEquals(View.VISIBLE, bugLink.visibility)
+
+        // Play In-App Review threshold (>= 2 successes) and 30-day cooldown
+        val dayMs = 24L * 60L * 60L * 1000L
+        val t0 = 1_700_000_000_000L
+        assertFalse(AppFeedbackHelper.recordSuccessAndMaybePrompt(activity, t0))
+        assertTrue(AppFeedbackHelper.recordSuccessAndMaybePrompt(activity, t0 + 1_000L))
+        assertFalse(AppFeedbackHelper.recordSuccessAndMaybePrompt(activity, t0 + 29L * dayMs))
+        assertTrue(AppFeedbackHelper.recordSuccessAndMaybePrompt(activity, t0 + 30L * dayMs + 2_000L))
+
+        // Diagnostic bug report intent routes cleanly to contact@allpick.org
+        val intent = AppFeedbackHelper.buildBugReportIntent(activity)
+        val emails = intent.getStringArrayExtra(android.content.Intent.EXTRA_EMAIL)
+        assertNotNull(emails)
+        assertEquals(AppFeedbackHelper.SUPPORT_EMAIL, emails!![0])
+        val body = intent.getStringExtra(android.content.Intent.EXTRA_TEXT).orEmpty()
+        assertTrue(body.contains(activity.packageName))
+        assertTrue(body.contains(BuildConfig.VERSION_NAME))
+
+        // Escaped 100%% format in phrasebook_subtitle formats safely without FormatConversionException
+        val formattedSubtitle = activity.getString(R.string.phrasebook_subtitle, "KO", "EN")
+        assertTrue(formattedSubtitle.contains("KO"))
+        assertTrue(formattedSubtitle.contains("EN"))
+
+        controller.destroy()
     }
 }

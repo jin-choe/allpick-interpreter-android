@@ -76,7 +76,7 @@
     <string name="quota_pro_monthly_message">मासिक PRO सीमा (%1$d) पूरी हुई। अगले माह 1 तारीख को रीसेट होगा।</string>
 
     <string name="phrasebook_title">ऑफ़लाइन आपातकालीन वाक्यांश (50)</string>
-    <string name="phrasebook_subtitle">100% ऑफ़लाइन · %1$s → %2$s</string>
+    <string name="phrasebook_subtitle">100%% ऑफ़लाइन · %1$s → %2$s</string>
     <string name="cat_basic">बुनियादी</string>
     <string name="cat_airport">एयरपोर्ट</string>
     <string name="cat_taxi">टैक्सी</string>
@@ -122,4 +122,10 @@
 
     <string name="billing_not_ready">Google Play भुगतान तैयार हो रहा है। थोड़ी देर बाद प्रयास करें।</string>
     <string name="billing_launch_failed">Google Play चेकआउट नहीं खुल सका।</string>
+
+    <!-- In-App Feedback & Bug Report -->
+    <string name="btn_bug_report">बग रिपोर्ट / फ़ीडबैक</string>
+    <string name="bug_report_email_subject">बग रिपोर्ट / सुझाव</string>
+    <string name="bug_report_email_body_hint">कृपया नीचे अपनी समस्या या सुझाव लिखें:</string>
+    <string name="bug_report_no_email_app">कोई ईमेल ऐप नहीं मिला। सहायता ईमेल कॉपी किया गया: %1$s</string>
 </resources>

@@ -76,7 +76,7 @@
     <string name="quota_pro_monthly_message">Límite mensual PRO (%1$d) alcanzado. Se reinicia el día 1.</string>
 
     <string name="phrasebook_title">Frases de emergencia (50)</string>
-    <string name="phrasebook_subtitle">100% sin conexión · %1$s → %2$s</string>
+    <string name="phrasebook_subtitle">100%% sin conexión · %1$s → %2$s</string>
     <string name="cat_basic">Básico</string>
     <string name="cat_airport">Aeropuerto</string>
     <string name="cat_taxi">Taxi</string>
@@ -122,4 +122,10 @@
 
     <string name="billing_not_ready">Preparando pagos de Google Play. Inténtalo pronto.</string>
     <string name="billing_launch_failed">No se pudo abrir Google Play.</string>
+
+    <!-- In-App Feedback & Bug Report -->
+    <string name="btn_bug_report">Reportar error / Comentarios</string>
+    <string name="bug_report_email_subject">Reporte de error / Comentarios</string>
+    <string name="bug_report_email_body_hint">Describe el problema o sugerencia a continuación:</string>
+    <string name="bug_report_no_email_app">No se encontró app de correo. Correo copiado: %1$s</string>
 </resources>

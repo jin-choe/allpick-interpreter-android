@@ -122,4 +122,10 @@
 
     <string name="billing_not_ready">Google Play 商品正在准备中，请稍后再试。</string>
     <string name="billing_launch_failed">无法打开 Google Play 支付界面。</string>
+
+    <!-- In-App Feedback & Bug Report -->
+    <string name="btn_bug_report">问题反馈 · 联系我们</string>
+    <string name="bug_report_email_subject">问题反馈 / 建议</string>
+    <string name="bug_report_email_body_hint">请在下方描述您遇到的问题或建议：</string>
+    <string name="bug_report_no_email_app">未找到邮件应用，已复制联系邮箱：%1$s</string>
 </resources>

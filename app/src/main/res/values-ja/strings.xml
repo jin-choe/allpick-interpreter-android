@@ -76,7 +76,7 @@
     <string name="quota_pro_monthly_message">今月のPRO上限(%1$d回)に達しました。来月1日にリセットされます。</string>
 
     <string name="phrasebook_title">オフライン緊急フレーズ (50選)</string>
-    <string name="phrasebook_subtitle">100%オフライン対応 · %1$s → %2$s (タップで再生)</string>
+    <string name="phrasebook_subtitle">100%%オフライン対応 · %1$s → %2$s (タップで再生)</string>
     <string name="cat_basic">基本/買物</string>
     <string name="cat_airport">空港</string>
     <string name="cat_taxi">タクシー</string>
@@ -122,4 +122,10 @@
 
     <string name="billing_not_ready">Google Play決済を準備中です。しばらくしてからお試しください。</string>
     <string name="billing_launch_failed">Google Play決済画面を開けませんでした。</string>
+
+    <!-- In-App Feedback & Bug Report -->
+    <string name="btn_bug_report">不具合報告・お問い合わせ</string>
+    <string name="bug_report_email_subject">不具合報告・ご意見</string>
+    <string name="bug_report_email_body_hint">発生した問題やご意見をご記入ください:</string>
+    <string name="bug_report_no_email_app">メールアプリが見つかりません。アドレスをコピーしました: %1$s</string>
 </resources>

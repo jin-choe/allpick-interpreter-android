@@ -546,6 +546,27 @@
                 app:backgroundTint="@color/side_b_primary"
                 app:cornerRadius="16dp" />
         </LinearLayout>
+
+        <!-- Subtle 1-tap Bug Report / Feedback Footer Link -->
+        <TextView
+            android:id="@+id/tvBugReportLink"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="4dp"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:minHeight="32dp"
+            android:paddingStart="12dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="4dp"
+            android:text="@string/btn_bug_report"
+            android:textColor="@color/text_secondary"
+            android:textSize="11.5sp"
+            android:textStyle="bold" />
     </LinearLayout>
 
     <!-- Bottom AdMob Banner (Hidden automatically for PRO subscribers) -->

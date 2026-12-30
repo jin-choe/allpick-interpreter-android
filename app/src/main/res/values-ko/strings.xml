@@ -76,7 +76,7 @@
     <string name="quota_pro_monthly_message">PRO 월간 한도(%1$d회)에 도달했습니다. 다음 달 1일에 자동으로 초기화됩니다.</string>
 
     <string name="phrasebook_title">오프라인 비상 회화 50선</string>
-    <string name="phrasebook_subtitle">인터넷 없이 100% 작동 · %1$s → %2$s (문장을 누르면 발음 재생)</string>
+    <string name="phrasebook_subtitle">인터넷 없이 100%% 작동 · %1$s → %2$s (문장을 누르면 발음 재생)</string>
     <string name="cat_basic">기본/쇼핑</string>
     <string name="cat_airport">공항</string>
     <string name="cat_taxi">택시/이동</string>
@@ -122,4 +122,10 @@
 
     <string name="billing_not_ready">Google Play 결제 상품을 준비 중입니다. 잠시 후 다시 시도해 주세요.</string>
     <string name="billing_launch_failed">결제 창을 열지 못했습니다.</string>
+
+    <!-- In-App Feedback & Bug Report -->
+    <string name="btn_bug_report">버그 신고 · 문의하기</string>
+    <string name="bug_report_email_subject">버그 신고 / 개선 의견</string>
+    <string name="bug_report_email_body_hint">발생한 문제나 개선 의견을 아래에 적어주세요:</string>
+    <string name="bug_report_no_email_app">이메일 앱이 없어 문의 주소를 복사했습니다: %1$s</string>
 </resources>

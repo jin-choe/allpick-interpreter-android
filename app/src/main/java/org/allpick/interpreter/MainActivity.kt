@@ -84,6 +84,7 @@ class MainActivity : AppCompatActivity(), LiveSpeechEngine.Callback {
     private lateinit var btnSpeakA: MaterialButton
     private lateinit var btnKeyboardInput: ImageButton
     private lateinit var btnSpeakB: MaterialButton
+    private lateinit var tvBugReportLink: TextView
     private lateinit var adBannerContainer: FrameLayout
 
     private lateinit var adapter: ConversationAdapter
@@ -209,6 +210,7 @@ class MainActivity : AppCompatActivity(), LiveSpeechEngine.Callback {
         btnSpeakA = findViewById(R.id.btnSpeakA)
         btnKeyboardInput = findViewById(R.id.btnKeyboardInput)
         btnSpeakB = findViewById(R.id.btnSpeakB)
+        tvBugReportLink = findViewById(R.id.tvBugReportLink)
         adBannerContainer = findViewById(R.id.adBannerContainer)
     }
 
@@ -354,6 +356,7 @@ class MainActivity : AppCompatActivity(), LiveSpeechEngine.Callback {
         btnSpeakA.setOnClickListener { handleSpeakTap(SpeakerSide.A) }
         btnSpeakB.setOnClickListener { handleSpeakTap(SpeakerSide.B) }
         btnKeyboardInput.setOnClickListener { showKeyboardTranslateDialog() }
+        tvBugReportLink.setOnClickListener { AppFeedbackHelper.openBugReportEmail(this) }
 
         // Both outer panes and inner scrollable tap areas trigger mic for their respective side
         faceTopPane.setOnClickListener { handleSpeakTap(SpeakerSide.B) }
@@ -1039,6 +1042,9 @@ class MainActivity : AppCompatActivity(), LiveSpeechEngine.Callback {
                 maybeTriggerPingPong(side)
             }
         } else {
+            if (!engine.isListening() && AppFeedbackHelper.recordSuccessAndMaybePrompt(this)) {
+                return
+            }
             maybeTriggerPingPong(side)
         }
     }

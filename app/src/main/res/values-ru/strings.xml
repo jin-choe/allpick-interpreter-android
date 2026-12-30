@@ -122,4 +122,10 @@
 
     <string name="billing_not_ready">Оплата Google Play готовится. Попробуйте чуть позже.</string>
     <string name="billing_launch_failed">Не удалось открыть оплату Google Play.</string>
+
+    <!-- In-App Feedback & Bug Report -->
+    <string name="btn_bug_report">Сообщить об ошибке / Отзыв</string>
+    <string name="bug_report_email_subject">Сообщение об ошибке / Отзыв</string>
+    <string name="bug_report_email_body_hint">Пожалуйста, опишите проблему или предложение ниже:</string>
+    <string name="bug_report_no_email_app">Почтовое приложение не найдено. Адрес скопирован: %1$s</string>
 </resources>

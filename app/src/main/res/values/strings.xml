@@ -76,7 +76,7 @@
     <string name="quota_pro_monthly_message">Monthly PRO fair-use limit (%1$d turns) reached. Resets on the 1st of next month.</string>
 
     <string name="phrasebook_title">Offline Emergency Phrases (50)</string>
-    <string name="phrasebook_subtitle">Works 100% offline · %1$s → %2$s (Tap to play voice)</string>
+    <string name="phrasebook_subtitle">Works 100%% offline · %1$s → %2$s (Tap to play voice)</string>
     <string name="cat_basic">Basic</string>
     <string name="cat_airport">Airport</string>
     <string name="cat_taxi">Taxi</string>
@@ -122,4 +122,10 @@
 
     <string name="billing_not_ready">Google Play billing products are being prepared. Please try again shortly.</string>
     <string name="billing_launch_failed">Could not open Google Play checkout.</string>
+
+    <!-- In-App Feedback & Bug Report -->
+    <string name="btn_bug_report">Report a Bug / Feedback</string>
+    <string name="bug_report_email_subject">Bug Report / Feedback</string>
+    <string name="bug_report_email_body_hint">Please describe the issue or feedback below:</string>
+    <string name="bug_report_no_email_app">No email app found. Support email copied: %1$s</string>
 </resources>

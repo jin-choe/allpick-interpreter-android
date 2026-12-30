@@ -76,7 +76,7 @@
     <string name="quota_pro_monthly_message">ครบโควตา PRO รายเดือน (%1$d ครั้ง) แล้ว จะรีเซ็ตวันที่ 1 เดือนหน้า</string>
 
     <string name="phrasebook_title">50 ประโยคฉุกเฉินออฟไลน์</string>
-    <string name="phrasebook_subtitle">ใช้งานออฟไลน์ 100% · %1$s → %2$s</string>
+    <string name="phrasebook_subtitle">ใช้งานออฟไลน์ 100%% · %1$s → %2$s</string>
     <string name="cat_basic">พื้นฐาน</string>
     <string name="cat_airport">สนามบิน</string>
     <string name="cat_taxi">แท็กซี่</string>
@@ -122,4 +122,10 @@
 
     <string name="billing_not_ready">กำลังเตรียมระบบชำระเงิน Google Play โปรดลองอีกครั้ง</string>
     <string name="billing_launch_failed">ไม่สามารถเปิดหน้าชำระเงิน Google Play ได้</string>
+
+    <!-- In-App Feedback & Bug Report -->
+    <string name="btn_bug_report">แจ้งปัญหา / ข้อเสนอแนะ</string>
+    <string name="bug_report_email_subject">แจ้งปัญหา / ข้อเสนอแนะ</string>
+    <string name="bug_report_email_body_hint">กรุณาอธิบายปัญหาหรือข้อเสนอแนะด้านล่าง:</string>
+    <string name="bug_report_no_email_app">ไม่พบแอปอีเมล คัดลอกอีเมลติดต่อแล้ว: %1$s</string>
 </resources>

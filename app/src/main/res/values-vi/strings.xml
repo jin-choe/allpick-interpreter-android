@@ -76,7 +76,7 @@
     <string name="quota_pro_monthly_message">Đã đạt giới hạn PRO tháng này (%1$d lượt). Đặt lại vào ngày 1 tháng sau.</string>
 
     <string name="phrasebook_title">50 câu khẩn cấp ngoại tuyến</string>
-    <string name="phrasebook_subtitle">Hoạt động 100% ngoại tuyến · %1$s → %2$s</string>
+    <string name="phrasebook_subtitle">Hoạt động 100%% ngoại tuyến · %1$s → %2$s</string>
     <string name="cat_basic">Cơ bản</string>
     <string name="cat_airport">Sân bay</string>
     <string name="cat_taxi">Taxi</string>
@@ -122,4 +122,10 @@
 
     <string name="billing_not_ready">Đang chuẩn bị thanh toán Google Play. Thử lại sau.</string>
     <string name="billing_launch_failed">Không thể mở thanh toán Google Play.</string>
+
+    <!-- In-App Feedback & Bug Report -->
+    <string name="btn_bug_report">Báo lỗi / Góp ý</string>
+    <string name="bug_report_email_subject">Báo lỗi / Góp ý</string>
+    <string name="bug_report_email_body_hint">Vui lòng mô tả sự cố hoặc góp ý bên dưới:</string>
+    <string name="bug_report_no_email_app">Không tìm thấy ứng dụng email. Đã sao chép email: %1$s</string>
 </resources>
