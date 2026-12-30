@@ -253,14 +253,13 @@ object InterpreterBillingManager {
     }
 
     private fun ensureConnected(onReady: ((Boolean) -> Unit)? = null) {
-        val client: BillingClient?
-        synchronized(connectionLock) {
-            client = billingClient
-            if (client == null) {
+        val client: BillingClient = synchronized(connectionLock) {
+            val c = billingClient
+            if (c == null) {
                 onReady?.invoke(false)
                 return
             }
-            if (client.isReady) {
+            if (c.isReady) {
                 onReady?.invoke(true)
                 return
             }
@@ -269,6 +268,7 @@ object InterpreterBillingManager {
             }
             if (isConnecting) return
             isConnecting = true
+            c
         }
         try {
             client.startConnection(object : BillingClientStateListener {
