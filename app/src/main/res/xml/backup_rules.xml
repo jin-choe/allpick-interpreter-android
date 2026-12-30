@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <exclude domain="sharedpref" path="allpick_interpreter_billing_v2.xml" />
+    <exclude domain="sharedpref" path="allpick_interpreter_ads.xml" />
+    <exclude domain="sharedpref" path="allpick_interpreter_quota.xml" />
+</full-backup-content>

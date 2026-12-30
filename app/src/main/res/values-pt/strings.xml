@@ -128,4 +128,11 @@
     <string name="bug_report_email_subject">Relato de erro / Feedback</string>
     <string name="bug_report_email_body_hint">Descreva o problema ou sugestão abaixo:</string>
     <string name="bug_report_no_email_app">Nenhum app de e-mail encontrado. E-mail copiado: %1$s</string>
+    <string name="price_pro_monthly_fmt">%1$s / mês</string>
+    <string name="price_pro_yearly_fmt">%1$s / ano</string>
+    <string name="billing_purchase_success">Assinatura PRO ativada! Todos os anúncios foram removidos.</string>
+    <string name="billing_purchase_pending">Pagamento pendente de confirmação. O PRO será ativado automaticamente.</string>
+    <string name="billing_already_owned">Sua assinatura PRO já está ativa.</string>
+    <string name="btn_manage_subscription">Gerenciar assinatura (Google Play)</string>
+    <string name="pro_auto_renew_note">Renovação automática. Gerencie ou cancele quando quiser no Google Play.</string>
 </resources>

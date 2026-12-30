@@ -10,6 +10,8 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.test.core.app.ApplicationProvider
+import com.android.billingclient.api.BillingClient
+import com.android.billingclient.api.Purchase
 import com.google.android.material.button.MaterialButton
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -292,6 +294,112 @@ class InterpreterRuntimeTest {
         assertEquals(View.GONE, banner.visibility)
         assertTrue(InterpreterBillingManager.isPro(context))
         assertFalse(InterpreterAdManager.recordCompletedTurn(context))
+
+        controller.destroy()
+    }
+
+    @Test
+    fun billingFlow_purchaseImmediatelyRemovesAdsAndClearsPendingAdAndHandlesPendingRevokeOffline() {
+        NetworkMonitor.forceOfflineForTests = false
+        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        val activity = controller.get()
+        val banner = activity.findViewById<FrameLayout>(R.id.adBannerContainer)
+        assertEquals(View.VISIBLE, banner.visibility)
+
+        // Pre-trip pending_ad_due (6 turns completed while Free)
+        repeat(6) { InterpreterAdManager.recordCompletedTurn(context) }
+        assertTrue(InterpreterAdManager.isPendingAdDue(context))
+
+        // 1. PENDING purchase (JSON purchaseState=4) must NOT unlock Pro and must deliver pending toast
+        val pendingPurchase = Purchase(
+            """{"orderId":"GPA.PEND","packageName":"org.allpick.interpreter","productId":"allpick_interpreter_pro","purchaseTime":1700000000000,"purchaseState":4,"purchaseToken":"tok_pending","acknowledged":false}""",
+            "test-sig"
+        )
+        assertEquals(Purchase.PurchaseState.PENDING, pendingPurchase.purchaseState)
+        var pendingMsg = ""
+        InterpreterBillingManager.handlePurchasesUpdatedForTest(
+            context,
+            BillingClient.BillingResponseCode.OK,
+            listOf(pendingPurchase)
+        ) { pendingMsg = it }
+        Shadows.shadowOf(Looper.getMainLooper()).idle()
+        assertFalse(InterpreterBillingManager.isPro(context))
+        assertEquals(View.VISIBLE, banner.visibility)
+        assertTrue(pendingMsg.isNotBlank())
+
+        // 2. PURCHASED (JSON purchaseState=0) immediately unlocks Pro, hides banner, clears pending_ad_due, and lets translate proceed!
+        val purchased = Purchase(
+            """{"orderId":"GPA.OK","packageName":"org.allpick.interpreter","productId":"allpick_interpreter_pro","purchaseTime":1700000001000,"purchaseState":0,"purchaseToken":"tok_pro_123","acknowledged":false}""",
+            "test-sig"
+        )
+        assertEquals(Purchase.PurchaseState.PURCHASED, purchased.purchaseState)
+        var successMsg = ""
+        InterpreterBillingManager.handlePurchasesUpdatedForTest(
+            context,
+            BillingClient.BillingResponseCode.OK,
+            listOf(purchased)
+        ) { successMsg = it }
+        Shadows.shadowOf(Looper.getMainLooper()).idle()
+        assertTrue(InterpreterBillingManager.isPro(context))
+        assertEquals("tok_pro_123", InterpreterBillingManager.getLastPurchaseToken(context))
+        assertEquals(View.GONE, banner.visibility)
+        assertFalse(InterpreterAdManager.isPendingAdDue(context))
+        assertTrue(successMsg.isNotBlank())
+
+        var proceededAfterBuy = false
+        InterpreterAdManager.gateBeforeTranslate(
+            activity = activity,
+            onProceed = { proceededAfterBuy = true },
+            onBlocked = { }
+        )
+        assertTrue("Pre-existing pending_ad_due must be bypassed immediately after Pro purchase", proceededAfterBuy)
+
+        // 3. Offline query error preserves cached Pro state
+        InterpreterBillingManager.applyQueriedPurchasesForTest(
+            context,
+            BillingClient.BillingResponseCode.SERVICE_UNAVAILABLE,
+            emptyList()
+        )
+        Shadows.shadowOf(Looper.getMainLooper()).idle()
+        assertTrue(InterpreterBillingManager.isPro(context))
+        assertEquals(View.GONE, banner.visibility)
+
+        // 4. Online OK with empty purchases revokes Pro and restores banner
+        InterpreterBillingManager.applyQueriedPurchasesForTest(
+            context,
+            BillingClient.BillingResponseCode.OK,
+            emptyList()
+        )
+        Shadows.shadowOf(Looper.getMainLooper()).idle()
+        assertFalse(InterpreterBillingManager.isPro(context))
+        assertEquals(View.VISIBLE, banner.visibility)
+
+        // 5. Offer selection prefers offerId==null and NEVER falls back from monthly to yearly
+        val yearlyOnly = listOf(
+            InterpreterBillingManager.OfferSnapshot("yearly", null, "tok_yearly", "₩40,000")
+        )
+        assertEquals(null, InterpreterBillingManager.selectPreferredOfferSnapshot(yearlyOnly, "monthly"))
+        val multiOffers = listOf(
+            InterpreterBillingManager.OfferSnapshot("monthly", "promo_1", "tok_promo", "₩0"),
+            InterpreterBillingManager.OfferSnapshot("monthly", null, "tok_base_mo", "₩4,900"),
+            InterpreterBillingManager.OfferSnapshot("yearly", null, "tok_base_yr", "₩40,000")
+        )
+        assertEquals("tok_base_mo", InterpreterBillingManager.selectPreferredOfferSnapshot(multiOffers, "monthly")?.offerToken)
+        assertEquals("tok_base_yr", InterpreterBillingManager.selectPreferredOfferSnapshot(multiOffers, "yearly")?.offerToken)
+
+        // 6. Live Play prices always retain recurring billing period suffix
+        InterpreterBillingManager.setRawPricesForTest("₩4,900", "₩40,000")
+        val moLabel = InterpreterBillingManager.getMonthlyPriceLabel(activity)
+        val yrLabel = InterpreterBillingManager.getYearlyPriceLabel(activity)
+        assertTrue("Monthly label must include price and period: $moLabel", moLabel.contains("₩4,900") && moLabel.contains("/"))
+        assertTrue("Yearly label must include price and period: $yrLabel", yrLabel.contains("₩40,000") && yrLabel.contains("/"))
+        InterpreterBillingManager.setRawPricesForTest(null, null)
+
+        // 7. ProPlanDialog renders cleanly in both Free and Pro states
+        ProPlanDialog.show(activity)
+        InterpreterBillingManager.setProForState(context, true)
+        Shadows.shadowOf(Looper.getMainLooper()).idle()
+        ProPlanDialog.show(activity)
 
         controller.destroy()
     }

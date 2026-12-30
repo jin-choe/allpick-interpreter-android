@@ -128,4 +128,11 @@
     <string name="bug_report_email_subject">버그 신고 / 개선 의견</string>
     <string name="bug_report_email_body_hint">발생한 문제나 개선 의견을 아래에 적어주세요:</string>
     <string name="bug_report_no_email_app">이메일 앱이 없어 문의 주소를 복사했습니다: %1$s</string>
+    <string name="price_pro_monthly_fmt">%1$s / 월</string>
+    <string name="price_pro_yearly_fmt">%1$s / 연</string>
+    <string name="billing_purchase_success">PRO 구독이 즉시 적용되었습니다! 모든 광고가 제거되었습니다.</string>
+    <string name="billing_purchase_pending">결제 승인 대기 중입니다. 승인이 완료되면 자동으로 적용됩니다.</string>
+    <string name="billing_already_owned">이미 PRO 구독을 이용 중입니다.</string>
+    <string name="btn_manage_subscription">구독 관리 · 해지 (Google Play)</string>
+    <string name="pro_auto_renew_note">구독은 자동 갱신되며, Google Play 계정에서 언제든 해지할 수 있습니다.</string>
 </resources>

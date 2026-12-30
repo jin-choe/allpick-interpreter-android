@@ -128,4 +128,11 @@
     <string name="bug_report_email_subject">Bug Report / Feedback</string>
     <string name="bug_report_email_body_hint">Please describe the issue or feedback below:</string>
     <string name="bug_report_no_email_app">No email app found. Support email copied: %1$s</string>
+    <string name="price_pro_monthly_fmt">%1$s / month</string>
+    <string name="price_pro_yearly_fmt">%1$s / year</string>
+    <string name="billing_purchase_success">PRO subscription activated! All ads have been removed.</string>
+    <string name="billing_purchase_pending">Payment is pending approval. PRO will activate automatically once confirmed.</string>
+    <string name="billing_already_owned">PRO subscription is already active on your account.</string>
+    <string name="btn_manage_subscription">Manage Subscription (Google Play)</string>
+    <string name="pro_auto_renew_note">Auto-renews until canceled. Manage or cancel anytime in Google Play.</string>
 </resources>

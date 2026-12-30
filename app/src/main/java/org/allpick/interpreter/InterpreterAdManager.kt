@@ -131,8 +131,16 @@ object InterpreterAdManager {
         clearPendingWait()
     }
 
-    fun clearCachedAd() {
+    fun clearCachedAd(context: Context? = null) {
         interstitialAd = null
+        val waitingProceed = pendingWaitOnProceed
+        clearPendingWait()
+        if (context != null) {
+            markAdWatchedAndReset(context)
+        }
+        if (waitingProceed != null) {
+            mainHandler.post { waitingProceed() }
+        }
     }
 
     fun attachBanner(activity: Activity, container: ViewGroup?): AdView? {
@@ -188,6 +196,9 @@ object InterpreterAdManager {
                             retryCount = 0
                             if (InterpreterBillingManager.isAdFree(appCtx)) {
                                 interstitialAd = null
+                                val waitingProceed = pendingWaitOnProceed
+                                clearPendingWait()
+                                waitingProceed?.invoke()
                                 return
                             }
                             interstitialAd = ad

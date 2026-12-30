@@ -128,4 +128,11 @@
     <string name="bug_report_email_subject">不具合報告・ご意見</string>
     <string name="bug_report_email_body_hint">発生した問題やご意見をご記入ください:</string>
     <string name="bug_report_no_email_app">メールアプリが見つかりません。アドレスをコピーしました: %1$s</string>
+    <string name="price_pro_monthly_fmt">%1$s / 月</string>
+    <string name="price_pro_yearly_fmt">%1$s / 年</string>
+    <string name="billing_purchase_success">PRO が有効になりました！すべての広告が非表示になります。</string>
+    <string name="billing_purchase_pending">お支払いの承認待ちです。完了次第、自動的に適用されます。</string>
+    <string name="billing_already_owned">すでに PRO サブスクリプションをご利用中です。</string>
+    <string name="btn_manage_subscription">定期購入の管理 (Google Play)</string>
+    <string name="pro_auto_renew_note">定期購入は自動更新されます。Google Play でいつでも管理・解約できます。</string>
 </resources>

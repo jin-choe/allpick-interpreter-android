@@ -71,10 +71,13 @@ jobs:
           ADMOB_BANNER_ID: ${{ secrets.ADMOB_BANNER_ID }}
           ADMOB_INTERSTITIAL_ID: ${{ secrets.ADMOB_INTERSTITIAL_ID }}
           AI_PROXY_URL: ${{ secrets.AI_PROXY_URL }}
+          AI_APP_SECRET: ${{ secrets.AI_APP_SECRET }}
         run: |
           gradle testDebugUnitTest assembleRelease bundleRelease --no-daemon --stacktrace
 
       - name: Verify Built Release APK Manifest, AdMob ID, Billing & Signature
+        env:
+          HAS_RELEASE_KEYSTORE: ${{ secrets.RELEASE_KEYSTORE_BASE64 != '' }}
         run: |
           BUILD_TOOLS_DIR=$(find "${ANDROID_HOME}/build-tools" -maxdepth 1 -mindepth 1 -type d | sort -V | tail -n 1)
           echo "Using build-tools: $BUILD_TOOLS_DIR"
@@ -84,6 +87,10 @@ jobs:
           echo "$MANIFEST_DUMP" | grep -A 3 "com.google.android.gms.ads.APPLICATION_ID"
           if ! echo "$MANIFEST_DUMP" | grep -A 3 "com.google.android.gms.ads.APPLICATION_ID" | grep -q "ca-app-pub-"; then
             echo "ERROR: com.google.android.gms.ads.APPLICATION_ID is missing!"
+            exit 1
+          fi
+          if [ "$HAS_RELEASE_KEYSTORE" = "true" ] && echo "$MANIFEST_DUMP" | grep -q "3940256099942544"; then
+            echo "ERROR: Google test AdMob ID leaked into signed release APK!"
             exit 1
           fi
           if ! echo "$MANIFEST_DUMP" | grep -q "com.android.vending.BILLING"; then

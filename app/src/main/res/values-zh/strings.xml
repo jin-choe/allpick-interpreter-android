@@ -128,4 +128,11 @@
     <string name="bug_report_email_subject">问题反馈 / 建议</string>
     <string name="bug_report_email_body_hint">请在下方描述您遇到的问题或建议：</string>
     <string name="bug_report_no_email_app">未找到邮件应用，已复制联系邮箱：%1$s</string>
+    <string name="price_pro_monthly_fmt">%1$s / 月</string>
+    <string name="price_pro_yearly_fmt">%1$s / 年</string>
+    <string name="billing_purchase_success">PRO 订阅已立即生效！所有广告已移除。</string>
+    <string name="billing_purchase_pending">付款正在等待确认，确认后将自动生效。</string>
+    <string name="billing_already_owned">您的账户已订阅 PRO 会员。</string>
+    <string name="btn_manage_subscription">管理订阅 (Google Play)</string>
+    <string name="pro_auto_renew_note">订阅将自动续订，可随时在 Google Play 账户中管理或取消。</string>
 </resources>

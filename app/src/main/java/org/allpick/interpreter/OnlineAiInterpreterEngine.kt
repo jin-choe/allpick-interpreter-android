@@ -118,6 +118,7 @@ object OnlineAiInterpreterEngine {
         }
 
         val deviceId = InterpreterQuotaManager.getDeviceId(context)
+        val purchaseToken = if (isPro) InterpreterBillingManager.getLastPurchaseToken(context) else ""
         val payload = buildTranslatePayload(
             text = text,
             sourceLang = sourceLang,
@@ -146,7 +147,8 @@ object OnlineAiInterpreterEngine {
                     val (code, body) = postJsonWithCode(
                         endpointUrl = endpoint,
                         jsonBody = payload,
-                        deviceId = deviceId
+                        deviceId = deviceId,
+                        purchaseToken = purchaseToken
                     )
                     if (code in 200..299) {
                         val parsed = parseTranslateResponse(body)
@@ -177,7 +179,8 @@ object OnlineAiInterpreterEngine {
     private fun postJsonWithCode(
         endpointUrl: String,
         jsonBody: String,
-        deviceId: String
+        deviceId: String,
+        purchaseToken: String = ""
     ): Pair<Int, String> {
         val conn = (URL(endpointUrl).openConnection() as HttpURLConnection).apply {
             requestMethod = "POST"
@@ -188,6 +191,12 @@ object OnlineAiInterpreterEngine {
             setRequestProperty("User-Agent", "AllpickInterpreter/${BuildConfig.VERSION_NAME}")
             setRequestProperty("X-App-Client", "allpick-interpreter-android")
             setRequestProperty("X-Device-Id", deviceId)
+            if (BuildConfig.AI_APP_SECRET.isNotBlank()) {
+                setRequestProperty("X-App-Secret", BuildConfig.AI_APP_SECRET)
+            }
+            if (purchaseToken.isNotBlank()) {
+                setRequestProperty("X-Play-Purchase-Token", purchaseToken)
+            }
         }
         try {
             conn.outputStream.use { os ->

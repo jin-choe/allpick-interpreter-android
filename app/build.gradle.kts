@@ -11,8 +11,8 @@ android {
         applicationId = "org.allpick.interpreter"
         minSdk = 24
         targetSdk = 36
-        versionCode = 9
-        versionName = "1.4.4"
+        versionCode = 10
+        versionName = "1.4.5"
 
         // Google official AdMob test IDs by default (real IDs injected via CI secrets).
         val admobAppId = System.getenv("ADMOB_APP_ID")?.trim().takeUnless { it.isNullOrEmpty() }
@@ -22,6 +22,7 @@ android {
         val admobInterstitialId = System.getenv("ADMOB_INTERSTITIAL_ID")?.trim().takeUnless { it.isNullOrEmpty() }
             ?: "ca-app-pub-3940256099942544/1033173712"
         val aiProxyUrl = System.getenv("AI_PROXY_URL")?.trim() ?: ""
+        val aiAppSecret = System.getenv("AI_APP_SECRET")?.trim() ?: ""
 
         require(admobAppId.startsWith("ca-app-pub-")) {
             "Invalid ADMOB_APP_ID ('$admobAppId'). Must start with ca-app-pub-."
@@ -37,6 +38,7 @@ android {
         buildConfigField("String", "ADMOB_BANNER_ID", "\"$admobBannerId\"")
         buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"$admobInterstitialId\"")
         buildConfigField("String", "AI_PROXY_URL", "\"$aiProxyUrl\"")
+        buildConfigField("String", "AI_APP_SECRET", "\"$aiAppSecret\"")
     }
 
     signingConfigs {

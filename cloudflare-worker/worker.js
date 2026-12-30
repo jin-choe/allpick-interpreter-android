@@ -38,10 +38,17 @@ const PRO_MAX_CHARS = 150;
 const MAX_BODY_BYTES = 2500;
 const EDGE_CACHE_TTL_SEC = 86400; // 24 hours
 
-const PER_CLIENT_PER_MIN = 10;
-const PER_CLIENT_PER_HOUR = 60;
-const PER_IP_PER_HOUR = 80;
-const GLOBAL_ISOLATE_PER_HOUR = 400;
+const FREE_CLIENT_PER_MIN = 10;
+const FREE_CLIENT_PER_HOUR = 60;
+const FREE_IP_PER_HOUR = 80;
+const FREE_GLOBAL_ISOLATE_PER_HOUR = 400;
+
+const PRO_CLIENT_PER_MIN = 30;
+const PRO_CLIENT_PER_HOUR = 180;
+const PRO_IP_PER_HOUR = 240;
+const PRO_GLOBAL_ISOLATE_PER_HOUR = 1200;
+const PLAY_PACKAGE_NAME = "org.allpick.interpreter";
+const PLAY_VERIFY_CACHE_TTL_SEC = 21600; // 6 hours edge cache (₩0 cost)
 
 // Conservative pricing constants for real-time spend visibility (KRW @ 1450/$, gpt-6-luna short context)
 const KRW_PER_USD = 1450;
@@ -51,7 +58,8 @@ const COST_OUT_PER_1M_USD = 0.50;
 // In-memory isolate sliding-window & telemetry stores
 const clientBuckets = new Map();
 const ipOnlyBuckets = new Map();
-let globalHourTimestamps = [];
+let globalFreeHourTimestamps = [];
+let globalProHourTimestamps = [];
 
 const telemetry = {
   startedAt: new Date().toISOString(),
@@ -69,7 +77,7 @@ function corsHeaders(cacheStatus = "BYPASS", modelUsed = "") {
   const h = {
     "Access-Control-Allow-Origin": "*",
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type, X-App-Client, X-App-Secret, X-Device-Id, X-Admin-Token",
+    "Access-Control-Allow-Headers": "Content-Type, X-App-Client, X-App-Secret, X-Device-Id, X-Admin-Token, X-Play-Purchase-Token",
     "Content-Type": "application/json; charset=utf-8",
     "X-Allpick-Cache": cacheStatus,
   };
@@ -133,46 +141,168 @@ function logEvent(payload) {
   console.log(JSON.stringify({ ts: new Date().toISOString(), ...payload }));
 }
 
-function checkAndRecordRateLimit(clientKey, ip) {
+function checkAndRecordRateLimit(clientKey, ip, tier) {
   const now = Date.now();
   const oneMinAgo = now - 60_000;
   const oneHourAgo = now - 3_600_000;
+  const isPro = tier === "pro";
 
-  // 1. Global emergency circuit breaker
-  globalHourTimestamps = globalHourTimestamps.filter((ts) => ts > oneHourAgo);
-  if (globalHourTimestamps.length >= GLOBAL_ISOLATE_PER_HOUR) {
-    return { allowed: false, status: 503, reason: "global_circuit_breaker", error: "Server busy. Please try again shortly." };
+  const maxPerMin = isPro ? PRO_CLIENT_PER_MIN : FREE_CLIENT_PER_MIN;
+  const maxPerHour = isPro ? PRO_CLIENT_PER_HOUR : FREE_CLIENT_PER_HOUR;
+  const maxIpPerHour = isPro ? PRO_IP_PER_HOUR : FREE_IP_PER_HOUR;
+  const maxGlobalPerHour = isPro ? PRO_GLOBAL_ISOLATE_PER_HOUR : FREE_GLOBAL_ISOLATE_PER_HOUR;
+
+  // 1. Separate Free vs Pro global circuit breakers so Free spikes never throttle paying Pro subscribers
+  if (isPro) {
+    globalProHourTimestamps = globalProHourTimestamps.filter((ts) => ts > oneHourAgo);
+    if (globalProHourTimestamps.length >= maxGlobalPerHour) {
+      return { allowed: false, status: 503, reason: "pro_global_circuit_breaker", error: "Server busy. Please try again shortly." };
+    }
+  } else {
+    globalFreeHourTimestamps = globalFreeHourTimestamps.filter((ts) => ts > oneHourAgo);
+    if (globalFreeHourTimestamps.length >= maxGlobalPerHour) {
+      return { allowed: false, status: 503, reason: "free_global_circuit_breaker", error: "Server busy. Please try again shortly." };
+    }
   }
 
   // Prevent unbounded map growth
   if (clientBuckets.size > 5000) clientBuckets.clear();
   if (ipOnlyBuckets.size > 5000) ipOnlyBuckets.clear();
 
-  // 2. Per-IP-only hourly guard (stops app reinstall / DeviceId spoofing)
-  const ipPrev = ipOnlyBuckets.get(ip) || [];
+  // 2. Per-IP-only hourly guard (higher cap for Pro on shared hotel/airport Wi-Fi)
+  const ipKey = `${tier}:${ip}`;
+  const ipPrev = ipOnlyBuckets.get(ipKey) || [];
   const ipWithinHour = ipPrev.filter((ts) => ts > oneHourAgo);
-  if (ipWithinHour.length >= PER_IP_PER_HOUR) {
+  if (ipWithinHour.length >= maxIpPerHour) {
     return { allowed: false, status: 429, reason: "ip_hourly_limit", error: "Hourly IP translation limit reached." };
   }
 
   // 3. Per-Client (IP + Device) minute & hourly guard
-  const prev = clientBuckets.get(clientKey) || [];
+  const bucketKey = `${tier}:${clientKey}`;
+  const prev = clientBuckets.get(bucketKey) || [];
   const withinHour = prev.filter((ts) => ts > oneHourAgo);
   const withinMin = withinHour.filter((ts) => ts > oneMinAgo);
 
-  if (withinMin.length >= PER_CLIENT_PER_MIN) {
+  if (withinMin.length >= maxPerMin) {
     return { allowed: false, status: 429, reason: "client_min_limit", error: "Too many requests per minute. Please slow down." };
   }
-  if (withinHour.length >= PER_CLIENT_PER_HOUR) {
+  if (withinHour.length >= maxPerHour) {
     return { allowed: false, status: 429, reason: "client_hour_limit", error: "Hourly translation rate limit reached." };
   }
 
   withinHour.push(now);
-  clientBuckets.set(clientKey, withinHour);
+  clientBuckets.set(bucketKey, withinHour);
   ipWithinHour.push(now);
-  ipOnlyBuckets.set(ip, ipWithinHour);
-  globalHourTimestamps.push(now);
+  ipOnlyBuckets.set(ipKey, ipWithinHour);
+  if (isPro) {
+    globalProHourTimestamps.push(now);
+  } else {
+    globalFreeHourTimestamps.push(now);
+  }
   return { allowed: true };
+}
+
+function base64UrlEncodeBytes(bytes) {
+  let binary = "";
+  for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function base64UrlEncodeJson(obj) {
+  return base64UrlEncodeBytes(new TextEncoder().encode(JSON.stringify(obj)));
+}
+
+async function importPkcs8PrivateKey(pem) {
+  const b64 = pem.replace(/-----[^-]+-----/g, "").replace(/\s+/g, "");
+  const bin = atob(b64);
+  const buf = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+  return crypto.subtle.importKey(
+    "pkcs8",
+    buf.buffer,
+    { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+}
+
+async function getGooglePlayAccessToken(saJson) {
+  const sa = JSON.parse(saJson);
+  const nowSec = Math.floor(Date.now() / 1000);
+  const header = base64UrlEncodeJson({ alg: "RS256", typ: "JWT" });
+  const claim = base64UrlEncodeJson({
+    iss: sa.client_email,
+    scope: "https://www.googleapis.com/auth/androidpublisher",
+    aud: "https://oauth2.googleapis.com/token",
+    iat: nowSec,
+    exp: nowSec + 3600,
+  });
+  const unsigned = `${header}.${claim}`;
+  const key = await importPkcs8PrivateKey(sa.private_key);
+  const sig = new Uint8Array(
+    await crypto.subtle.sign("RSASSA-PKCS1-v1_5", key, new TextEncoder().encode(unsigned))
+  );
+  const jwt = `${unsigned}.${base64UrlEncodeBytes(sig)}`;
+  const res = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: `grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer&assertion=${encodeURIComponent(jwt)}`,
+  });
+  if (!res.ok) return null;
+  const data = await res.json();
+  return data.access_token || null;
+}
+
+/**
+ * Optional Google Play Developer API subscriptionsv2 receipt validation.
+ * Activated automatically when GOOGLE_PLAY_SERVICE_ACCOUNT_JSON secret is configured.
+ * Cached in Cloudflare Edge Cache for 6 hours per SHA-256(purchaseToken) (₩0 runtime cost).
+ */
+async function verifyPlayProSubscription(purchaseToken, env, ctx) {
+  if (!env.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON) {
+    return { verified: true, mode: "unconfigured_passthrough" };
+  }
+  const cleanToken = String(purchaseToken || "").trim();
+  if (!cleanToken) {
+    return { verified: false, mode: "missing_token" };
+  }
+  const tokenHash = await sha256Hex(`play_sub_v2|${PLAY_PACKAGE_NAME}|${cleanToken}`);
+  const cacheReq = new Request(`https://cache.allpick-interpreter.internal/play/${tokenHash}`, { method: "GET" });
+  const cache = caches.default;
+  const cached = await cache.match(cacheReq);
+  if (cached) {
+    const data = await cached.json();
+    return { verified: Boolean(data?.active), mode: "edge_cache" };
+  }
+  try {
+    const accessToken = await getGooglePlayAccessToken(env.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON);
+    if (!accessToken) return { verified: false, mode: "oauth_error" };
+    const apiUrl = `https://androidpublisher.googleapis.com/androidpublisher/v3/applications/${encodeURIComponent(PLAY_PACKAGE_NAME)}/purchases/subscriptionsv2/tokens/${encodeURIComponent(cleanToken)}`;
+    const res = await fetch(apiUrl, {
+      headers: { Authorization: `Bearer ${accessToken}` },
+    });
+    if (!res.ok) {
+      return { verified: false, mode: `play_http_${res.status}` };
+    }
+    const sub = await res.json();
+    const state = String(sub?.subscriptionState || "");
+    const active = state === "SUBSCRIPTION_STATE_ACTIVE" || state === "SUBSCRIPTION_STATE_IN_GRACE_PERIOD";
+    const cacheRes = new Response(JSON.stringify({ active, state }), {
+      status: 200,
+      headers: {
+        "Content-Type": "application/json",
+        "Cache-Control": `public, max-age=${active ? PLAY_VERIFY_CACHE_TTL_SEC : 300}`,
+      },
+    });
+    if (ctx && ctx.waitUntil) {
+      ctx.waitUntil(cache.put(cacheReq, cacheRes));
+    } else {
+      await cache.put(cacheReq, cacheRes);
+    }
+    return { verified: active, mode: "play_api" };
+  } catch {
+    return { verified: false, mode: "play_exception" };
+  }
 }
 
 function sanitizeTone(raw) {
@@ -261,19 +391,22 @@ export default {
       return jsonResponse({
         ok: true,
         service: "allpick-interpreter-api",
-        version: "3.1",
+        version: "3.2",
         provider: "openai",
         model: activeModel,
         reasoningEffort: /^gpt-[56]/i.test(activeModel) ? "none" : "n/a",
         hasOpenAi: Boolean(env.OPENAI_API_KEY),
+        hasPlayReceiptVerifier: Boolean(env.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON),
         emergencyShutdown: String(env.EMERGENCY_SHUTDOWN || "").toLowerCase() === "true",
         limits: {
           freeMaxChars: FREE_MAX_CHARS,
           proMaxChars: PRO_MAX_CHARS,
-          perMin: PER_CLIENT_PER_MIN,
-          perHour: PER_CLIENT_PER_HOUR,
-          perIpHour: PER_IP_PER_HOUR,
-          globalHour: GLOBAL_ISOLATE_PER_HOUR,
+          freePerMin: FREE_CLIENT_PER_MIN,
+          freePerHour: FREE_CLIENT_PER_HOUR,
+          freeIpHour: FREE_IP_PER_HOUR,
+          proPerMin: PRO_CLIENT_PER_MIN,
+          proPerHour: PRO_CLIENT_PER_HOUR,
+          proIpHour: PRO_IP_PER_HOUR,
           edgeCacheHours: EDGE_CACHE_TTL_SEC / 3600,
         },
       });
@@ -382,7 +515,14 @@ export default {
 
     const sourceName = String(tBody?.sourceName || "Korean").slice(0, 40).trim();
     const targetName = String(tBody?.targetName || "English").slice(0, 40).trim();
-    const tier = tBody?.tier === "pro" ? "pro" : "free";
+    let tier = tBody?.tier === "pro" ? "pro" : "free";
+    if (tier === "pro") {
+      const playToken = request.headers.get("X-Play-Purchase-Token") || "";
+      const playCheck = await verifyPlayProSubscription(playToken, env, ctx);
+      if (!playCheck.verified) {
+        tier = "free";
+      }
+    }
     const tone = sanitizeTone(tBody?.tone);
     const includePronunciation = tier === "pro" && Boolean(tBody?.includePronunciation);
 
@@ -424,9 +564,9 @@ export default {
       return jsonResponse({ ...cachedData, truncated }, 200, "HIT");
     }
 
-    // 4. Dual Rate Limiting (only enforced on cache MISS -> protects OpenAI wallet!)
+    // 4. Dual Rate Limiting (separated Free vs Pro buckets -> never throttles paying Pro subscribers!)
     const rateKey = devId ? `${ip}:${devId}` : ip;
-    const rate = checkAndRecordRateLimit(rateKey, ip);
+    const rate = checkAndRecordRateLimit(rateKey, ip, tier);
     if (!rate.allowed) {
       telemetry.blockedCount += 1;
       logEvent({

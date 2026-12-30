@@ -128,4 +128,11 @@
     <string name="bug_report_email_subject">แจ้งปัญหา / ข้อเสนอแนะ</string>
     <string name="bug_report_email_body_hint">กรุณาอธิบายปัญหาหรือข้อเสนอแนะด้านล่าง:</string>
     <string name="bug_report_no_email_app">ไม่พบแอปอีเมล คัดลอกอีเมลติดต่อแล้ว: %1$s</string>
+    <string name="price_pro_monthly_fmt">%1$s / เดือน</string>
+    <string name="price_pro_yearly_fmt">%1$s / ปี</string>
+    <string name="billing_purchase_success">เปิดใช้งาน PRO แล้ว! ลบโฆษณาทั้งหมดทันที</string>
+    <string name="billing_purchase_pending">กำลังรอการยืนยันการชำระเงิน ระบบจะเปิดใช้งาน PRO อัตโนมัติ</string>
+    <string name="billing_already_owned">บัญชีของคุณเปิดใช้งาน PRO อยู่แล้ว</string>
+    <string name="btn_manage_subscription">จัดการการสมัครสมาชิก (Google Play)</string>
+    <string name="pro_auto_renew_note">ต่ออายุอัตโนมัติ จัดการหรือยกเลิกได้ตลอดเวลาใน Google Play</string>
 </resources>

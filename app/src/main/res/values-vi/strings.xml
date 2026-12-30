@@ -128,4 +128,11 @@
     <string name="bug_report_email_subject">Báo lỗi / Góp ý</string>
     <string name="bug_report_email_body_hint">Vui lòng mô tả sự cố hoặc góp ý bên dưới:</string>
     <string name="bug_report_no_email_app">Không tìm thấy ứng dụng email. Đã sao chép email: %1$s</string>
+    <string name="price_pro_monthly_fmt">%1$s / tháng</string>
+    <string name="price_pro_yearly_fmt">%1$s / năm</string>
+    <string name="billing_purchase_success">Đã kích hoạt gói PRO! Toàn bộ quảng cáo đã được tắt.</string>
+    <string name="billing_purchase_pending">Thanh toán đang chờ xác nhận. PRO sẽ tự động kích hoạt khi hoàn tất.</string>
+    <string name="billing_already_owned">Gói PRO đã được kích hoạt trên tài khoản của bạn.</string>
+    <string name="btn_manage_subscription">Quản lý gói đăng ký (Google Play)</string>
+    <string name="pro_auto_renew_note">Tự động gia hạn. Quản lý hoặc hủy bất cứ lúc nào trên Google Play.</string>
 </resources>

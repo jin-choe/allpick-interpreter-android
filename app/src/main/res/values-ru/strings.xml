@@ -128,4 +128,11 @@
     <string name="bug_report_email_subject">Сообщение об ошибке / Отзыв</string>
     <string name="bug_report_email_body_hint">Пожалуйста, опишите проблему или предложение ниже:</string>
     <string name="bug_report_no_email_app">Почтовое приложение не найдено. Адрес скопирован: %1$s</string>
+    <string name="price_pro_monthly_fmt">%1$s / мес.</string>
+    <string name="price_pro_yearly_fmt">%1$s / год</string>
+    <string name="billing_purchase_success">Подписка PRO активирована! Вся реклама удалена.</string>
+    <string name="billing_purchase_pending">Платёж ожидает подтверждения. PRO активируется автоматически.</string>
+    <string name="billing_already_owned">Подписка PRO уже активна в вашем аккаунте.</string>
+    <string name="btn_manage_subscription">Управление подпиской (Google Play)</string>
+    <string name="pro_auto_renew_note">Подписка продлевается автоматически. Отмена в Google Play в любое время.</string>
 </resources>
